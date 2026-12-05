@@ -3215,7 +3215,7 @@ buffer/index.js:
 */
 </script>
 <style>.voice-tools{margin:12px 0;padding:14px;border:1px solid #b9dedb;border-radius:14px;background:#f3fbfa;color:var(--text);max-width:100%;overflow-wrap:anywhere}.voice-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.voice-tools .btn{min-height:42px;white-space:normal;flex:none}.voice-actions>span{font-size:12px;flex:1;min-width:130px;line-height:1.5}.voice-tools label{font-size:12px;letter-spacing:0;text-transform:none}.voice-tools select,.voice-tools textarea{max-width:100%;box-sizing:border-box}.voice-tools summary{padding:12px 0;font-size:13px;font-weight:700;cursor:pointer}.voice-live{border-left:3px solid #008d8b;padding:10px;background:white;font-size:14px}.voice-help,.voice-review p{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}.voice-review{margin-top:12px;border-top:1px solid #c5dfdd;padding-top:12px}.voice-review h4{margin:0 0 8px;font-size:16px}.voice-review h5{font-size:13px;margin:14px 0 6px}.voice-review ul{padding-left:20px;font-size:14px;line-height:1.7}.voice-review textarea{font-size:16px;line-height:1.5}.voice-tools [hidden]{display:none!important}.voice-review-actions{margin-top:10px}.voice-tools button:disabled{opacity:.55}textarea[readonly]{background:#f3f8f8}.voice-pending-textarea{font-size:16px;line-height:1.6;min-height:160px}.voice-tools .btn[aria-pressed="true"]{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:inset 0 0 0 2px #ffffff55}.voice-tools .btn{transition:background-color .15s ease,color .15s ease,border-color .15s ease}.voice-tools .btn.tap{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}.voice-engine-group{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center} @media(max-width:360px){.voice-tools{padding:10px}.voice-review-actions>.btn{font-size:12px;padding:8px}}
-</style><style data-v1031>
+</style><style data-v1032>
 /* v10.31 — visual suave: profundidade difusa (sem bordas duras), detalhes novos discretos */
 body:not(.dark){background:linear-gradient(180deg,#F1FAF9 0%,#EAF6F4 100%) fixed!important}
 header{border-radius:0 0 28px 28px!important;box-shadow:0 10px 24px -8px rgba(30,58,110,.35)!important;background-image:radial-gradient(80% 90% at 100% 0%,rgba(127,232,219,.22),transparent 60%),linear-gradient(150deg,#1E3A6E 0%,#1A3466 60%,#1F6C86 100%)!important}
@@ -3224,32 +3224,51 @@ header{border-radius:0 0 28px 28px!important;box-shadow:0 10px 24px -8px rgba(30
 .card{border-radius:20px!important;border:1px solid rgba(213,235,233,.95)!important;box-shadow:0 1px 2px rgba(20,40,77,.05),0 10px 22px -10px rgba(20,40,77,.16)!important}
 body:not(.dark) .card:not([style*='background']){background:linear-gradient(180deg,#FFFFFF,#F9FCFC)!important}
 .card[onclick]:active,.pet-card:active{transform:scale(.985)}
-.pet-card{border-radius:22px!important;border:1px solid rgba(213,235,233,.95)!important;box-shadow:0 1px 2px rgba(20,40,77,.05),0 12px 24px -12px rgba(20,40,77,.2)!important}
-body:not(.dark) .pet-card{background:linear-gradient(180deg,#FFFFFF,#F4FAF9)!important}
-.pet-card .emo{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(45,192,174,.13);font-size:30px}
-.pet-add{border-radius:22px!important}
 .evt{border-radius:16px!important;box-shadow:0 1px 2px rgba(20,40,77,.05),0 6px 14px -8px rgba(20,40,77,.14)!important}
 .banner{border-radius:16px!important}
 /* títulos de seção: pontinho discreto */
 .sec-h span{display:inline-flex;align-items:center;gap:7px}
 .sec-h span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);opacity:.85}
 .sec-h button{border-radius:20px!important}
-/* botões: película brilhante (acabamento "gel"), cor original por baixo */
-.btn,.fab{position:relative;overflow:hidden;isolation:isolate}
-.btn:not(.outline):not(.dangero):not(.gray)::after,.fab::after{content:"";position:absolute;left:3px;right:3px;top:2px;height:48%;border-radius:20px 20px 40% 40%/20px 20px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.14) 100%);pointer-events:none;z-index:-1}
-.btn:not(.outline):not(.dangero):not(.gray)>*{position:relative}
-.btn{border-radius:22px!important;text-shadow:none!important;box-shadow:0 7px 16px -6px rgba(20,40,77,.38),inset 0 -2px 3px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.5)!important}
-.btn:not([style*='background']):not(.outline):not(.danger):not(.dangero):not(.success):not(.warn):not(.gray):not(.rx){background:linear-gradient(180deg,#33C4B2,#22A998)!important;box-shadow:0 8px 18px -6px rgba(45,192,174,.6),inset 0 -2px 3px rgba(0,60,55,.18),inset 0 1px 0 rgba(255,255,255,.5)!important}
-.btn.outline,.btn.dangero,.btn.gray{box-shadow:0 3px 8px -4px rgba(20,40,77,.18),inset 0 1px 0 #fff!important}
+/* botões: um só desenho (igual ao "Animais / Tutores"): cor chapada + leve luz no topo; secundário = pílula branca */
+.btn,.fab{position:relative;overflow:hidden;isolation:isolate;border-radius:22px!important;text-shadow:none!important;box-shadow:0 5px 12px -5px rgba(20,40,77,.38),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.btn:not(.outline):not(.dangero):not(.gray)::after,.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 62%);pointer-events:none;z-index:-1}
+.btn:not([style*='background']):not(.outline):not(.danger):not(.dangero):not(.success):not(.warn):not(.gray):not(.rx){box-shadow:0 5px 12px -5px rgba(45,192,174,.6),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.btn.danger{box-shadow:0 5px 12px -5px rgba(224,82,82,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.btn.success{box-shadow:0 5px 12px -5px rgba(45,179,122,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.btn.rx{box-shadow:0 5px 12px -5px rgba(124,92,228,.55),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.btn.outline,.btn.dangero,.btn.gray{background:#fff!important;border:1.5px solid var(--border)!important;box-shadow:0 3px 8px -4px rgba(20,40,77,.16)!important}
+.btn.outline{color:#168B7D!important}
+.btn.gray{color:var(--muted)!important}
+body.dark .btn.outline,body.dark .btn.dangero,body.dark .btn.gray{background:#1E3050!important;border-color:#2F4468!important}
+body.dark .btn.outline{color:#7FE8DB!important}
 .btn:active{transform:translateY(1px) scale(.98)!important}
+/* Agenda: os dois botões grandes mantêm o acabamento brilhante da 10.31 (aprovado) */
+.btn[onclick*="openApptPicker"],.btn[onclick*="openRota"]{box-shadow:0 8px 18px -6px rgba(20,40,77,.4),inset 0 -2px 3px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.btn[onclick*="openApptPicker"]{background:linear-gradient(180deg,#33C4B2,#22A998)!important;box-shadow:0 8px 18px -6px rgba(45,192,174,.6),inset 0 -2px 3px rgba(0,60,55,.18),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.btn[onclick*="openApptPicker"]::after,.btn[onclick*="openRota"]::after{inset:auto!important;left:3px;right:3px;top:2px;height:48%;border-radius:20px 20px 40% 40%/20px 20px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.14) 100%)!important}
 .chip{border-radius:20px!important;box-shadow:0 2px 6px -3px rgba(20,40,77,.18)!important}
-.chip.on{box-shadow:0 5px 12px -5px rgba(45,192,174,.6),inset 0 1px 0 rgba(255,255,255,.45)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)!important}
-nav button.on .nic{background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)!important}
+.chip.on{box-shadow:0 5px 12px -5px rgba(45,192,174,.6),inset 0 1px 0 rgba(255,255,255,.45)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 62%)!important}
+nav button.on .nic{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 60%)!important}
+/* cartões dos animais: acabamento elegante e sutil */
+
+.pet-card{position:relative;overflow:hidden;border-width:1.5px!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(20,40,77,.05),0 16px 26px -16px rgba(20,40,77,.32)!important}
+.pet-card::before,.card[onclick^="openPet("]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 46%);pointer-events:none}
+.card[onclick^="openPet("]{position:relative;overflow:hidden}
+.pet-card>*{position:relative}
+.pet-card .emo{display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important;font-size:30px;width:54px!important;height:54px!important;margin-top:2px;background:radial-gradient(circle at 32% 26%,#fff 0%,rgba(255,255,255,.6) 42%,rgba(45,192,174,.14) 100%)!important;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 8px 14px -6px rgba(20,40,77,.35)!important}
+.pet-card .nm{letter-spacing:.1px}
+body.dark .pet-card::before,body.dark .card[onclick^="openPet("]::before{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 46%)}
+body.dark .pet-card .emo{background:radial-gradient(circle at 32% 26%,#34507A,#1E3350 80%)!important;box-shadow:0 0 0 3px rgba(255,255,255,.08),0 8px 14px -6px rgba(0,0,0,.5)!important}
+/* "Novo paciente" */
+.pet-add{border:1.5px dashed rgba(45,192,174,.6)!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(45,192,174,.07))!important;color:#168B7D!important;box-shadow:0 12px 22px -16px rgba(20,40,77,.25)}
+.pet-add .plus{width:40px!important;height:40px!important;background:linear-gradient(180deg,#3FD0BE,#25AE9D)!important;color:#fff!important;font-size:24px!important;box-shadow:0 8px 14px -6px rgba(45,192,174,.7),inset 0 1px 0 rgba(255,255,255,.5),0 0 0 4px rgba(45,192,174,.12)}
+body.dark .pet-add{background:rgba(45,192,174,.06)!important;color:#7FE8DB!important}
 /* campos: fundo levemente tingido, borda fina, halo suave */
-input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{border-radius:14px!important;border:1.5px solid var(--border)!important;box-shadow:none!important}
-body:not(.dark) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),body:not(.dark) select,body:not(.dark) textarea{background:#F6FBFA!important}
-input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--primary)!important;box-shadow:0 0 0 4px rgba(45,192,174,.15)!important}
-body:not(.dark) input:not([type=checkbox]):not([type=radio]):focus,body:not(.dark) select:focus,body:not(.dark) textarea:focus{background:#fff!important}
+:not(.access-field):not(.access-card)>input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{border-radius:14px!important;border:1.5px solid var(--border)!important;box-shadow:none!important}
+body:not(.dark) :not(.access-field):not(.access-card)>input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),body:not(.dark) select,body:not(.dark) textarea{background:#F6FBFA!important}
+:not(.access-field):not(.access-card)>input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{border-color:var(--primary)!important;box-shadow:0 0 0 4px rgba(45,192,174,.15)!important}
+body:not(.dark) :not(.access-field):not(.access-card)>input:not([type=checkbox]):not([type=radio]):focus,body:not(.dark) select:focus,body:not(.dark) textarea:focus{background:#fff!important}
 /* barra inferior perolada flutuante */
 nav{left:10px!important;right:10px!important;bottom:10px!important;max-width:460px!important;border-radius:26px!important;border:1px solid var(--border)!important;box-shadow:0 10px 26px -8px rgba(20,40,77,.25)!important;padding:7px 4px 8px!important}
 body:not(.dark) nav{background:linear-gradient(180deg,#FFFFFF,#F6F3EC)!important}
@@ -3259,15 +3278,68 @@ nav button.on .nic{background:rgba(45,192,174,.2)!important;width:46px!important
 .modal .sheet::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:3px;background:var(--border)}
 .modal .mh{padding-top:22px!important}
 body:not(.dark) .card[style*='rgba(45,192,174,.08)']{background:#fff!important}
-body.dark .card:not([style*='background']),body.dark .pet-card{background:linear-gradient(180deg,#1F3150,#1A2A44)!important;border-color:#2A3D5C!important}
-body.dark .pet-card .emo{background:rgba(45,192,174,.16)}
-body.dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),body.dark select,body.dark textarea{background:#13213A!important}
+body.dark .card:not([style*='background']){background:linear-gradient(180deg,#1F3150,#1A2A44)!important;border-color:#2A3D5C!important}
+body.dark :not(.access-field):not(.access-card)>input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),body.dark select,body.dark textarea{background:#13213A!important}
 body.dark nav{background:linear-gradient(180deg,#22365A,#1A2A44)!important}
 @media(min-width:768px){nav{max-width:780px!important}}
 body{padding-bottom:90px}
-/* botões de contorno dentro do título de seção (ex.: "+ Novo item"): sem preenchimento nem brilho */
+/* botões de contorno dentro do título de seção (ex.: "+ Novo item") — mesmo desenho do secundário */
+.sec-h button.btn:not(#a):not(#b):not(#c){background:#fff!important;color:#168B7D!important;border:1.5px solid var(--border)!important;background-image:none!important;box-shadow:0 3px 8px -4px rgba(20,40,77,.16)!important}
+body.dark .sec-h button.btn:not(#a):not(#b):not(#c){background:#1E3050!important;color:#7FE8DB!important;border-color:#2F4468!important}
+/* barra inferior encostada na tela (sem flutuar): ocupa a largura toda, cantos de cima suaves, fundo sólido */
+nav,body.dark nav{left:0!important;right:0!important;bottom:0!important;max-width:480px!important;margin:0 auto!important;border-radius:18px 18px 0 0!important;border:0!important;border-top:1px solid var(--border)!important;box-shadow:0 -2px 10px -4px rgba(20,40,77,.14)!important;padding:7px 0 calc(8px + env(safe-area-inset-bottom))!important}
+body:not(.dark) nav{background:#FBF9F4!important}
+body.dark nav{background:#1A2A44!important;border-top-color:#2A3D5C!important}
+body{padding-bottom:78px!important}
+@media(min-width:768px){nav,body.dark nav{max-width:800px!important}}
+
+/* avatar da lista de pacientes: halo na cor do animal */
+.card[onclick^="openPet("]>div:first-child{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 14px -6px rgba(20,40,77,.3)}
+body.dark .card[onclick^="openPet("]>div:first-child{box-shadow:0 0 0 3px rgba(255,255,255,.06),0 8px 14px -6px rgba(0,0,0,.5)}
 .sec-h button.btn::after{display:none!important}
-.sec-h button.btn:not(#a):not(#b):not(#c){background:var(--surface)!important;color:var(--primary)!important;border:1.5px solid var(--primary)!important;box-shadow:0 3px 8px -4px rgba(20,40,77,.18)!important}
+body.dark .card{border-color:#2A3D5C!important}
+
+/* ===== Tela de cadastro inicial (v10.32) ===== */
+#splash.reg-single .reg-card{max-width:430px;border-radius:30px;padding:0 0 22px;overflow:hidden;box-shadow:0 24px 60px -12px rgba(5,35,55,.45)}
+#splash.reg-single .reg-head{margin:0 0 6px;padding:22px 22px 18px;background:linear-gradient(150deg,#1E3A6E,#1A3466 55%,#1F6C86);position:relative}
+#splash.reg-single .reg-head::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(127,232,219,.35),transparent 70%)}
+#splash.reg-single .reg-head img{width:52px;height:52px;border-radius:16px;background:#fff;padding:4px;box-shadow:0 6px 14px -4px rgba(0,0,0,.35);z-index:1}
+#splash.reg-single .reg-head h1{color:#fff;font-size:22px;z-index:1;position:relative}
+#splash.reg-single .reg-head p{color:#BFE9E3;font-size:13px;z-index:1;position:relative}
+#splash.reg-single .reg-head .reg-time{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#0F5C53;background:#BDF1E8;border-radius:20px;padding:3px 10px}
+#splash.reg-single .reg-fields,#splash.reg-single .reg-trial,#splash.reg-single .reg-invite,#splash.reg-single .reg-submit,#splash.reg-single .reg-link,#splash.reg-single .reg-err{margin-left:20px;margin-right:20px}
+#splash.reg-single .reg-sec{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#5c8695;margin:10px 2px 0;display:flex;align-items:center;gap:8px}
+#splash.reg-single .reg-sec::before{content:"";width:6px;height:6px;border-radius:50%;background:#2DC0AE}
+#splash.reg-single .reg-sec::after{content:"";flex:1;height:1px;background:#E1EEF0}
+#splash.reg-single input,#splash.reg-single select{padding:14px 10px 14px 40px;border-radius:16px;border:1.5px solid #D9E8EB;background-color:#F6FBFA!important;background-repeat:no-repeat!important;background-position:12px 50%!important;background-size:19px!important}
+#splash.reg-single select{background-position:14px 50%!important;-webkit-appearance:none;appearance:none}
+#splash.reg-single input:focus,#splash.reg-single select:focus{background-color:#fff!important;border-color:#2DC0AE;box-shadow:0 0 0 4px rgba(45,192,174,.16)}
+#splash.reg-single #regNome{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regIdade{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M8 3v4M16 3v4M3 10h18'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regSexo{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='9' r='3.5'/%3E%3Ccircle cx='16' cy='15' r='3.5'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-position:12px 50%,calc(100% - 10px) 50%!important;background-size:19px,18px!important}
+#splash.reg-single #regCPF{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Cpath d='M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h4M15 14h3'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regUser{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.6 7.2'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regEmail{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M3.5 7l8.5 6 8.5-6'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regPass,#splash.reg-single #regPass2,#splash.reg-single #regHint{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='3'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E")!important}
+#splash.reg-single #regHint{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2373A5B0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z'/%3E%3C/svg%3E")!important}
+#splash.reg-single .reg-toggle{background:#F1FAF8;border:1.5px solid #D5EBE9;border-radius:18px}
+#splash.reg-single .reg-strength{display:flex;align-items:center;gap:10px;margin-top:-2px}
+#splash.reg-single .reg-strength .bar{flex:1;height:5px;border-radius:5px;background:#E3EEF0;overflow:hidden}
+#splash.reg-single .reg-strength .bar i{display:block;height:100%;width:0;border-radius:5px;background:#E05252;transition:width .25s,background .25s}
+#splash.reg-single .reg-strength span{font-size:11px;font-weight:700;color:#5c8695;min-width:64px;text-align:right}
+#splash.reg-single .reg-trial{background:linear-gradient(135deg,#F3FBF9,#E7F7F3);border:1.5px solid #D5EBE9;border-radius:18px;margin-top:14px}
+#splash.reg-single .reg-trial svg{color:#1FA595}
+/* botões da tela: mesmo desenho do app */
+#splash.reg-single .reg-submit{display:block;width:calc(100% - 40px);margin-top:16px;padding:15px;border:none;border-radius:24px;background-color:#2DC0AE!important;background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 62%)!important;color:#fff;font-size:16px;font-weight:800;box-shadow:0 8px 16px -6px rgba(45,192,174,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+#splash.reg-single .reg-link{display:block;width:calc(100% - 40px);margin-top:10px;padding:12px;border-radius:22px;background:#fff;border:1.5px solid #D5EBE9;color:#168B7D;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(20,40,77,.16)}
+/* Variante A — azul-marinho + dourado (premium) */
+#splash.reg-single .reg-submit{background-color:#1E3A6E!important;background-image:linear-gradient(180deg,#2D5AA8 0%,#1E3A6E 100%)!important;color:#fff;box-shadow:0 10px 20px -8px rgba(30,58,110,.7),inset 0 1px 0 rgba(255,255,255,.3)!important;letter-spacing:.2px}
+#splash.reg-single .reg-link{border-color:#D5DCE9;color:#1E3A6E}
+#splash.reg-single .reg-trial{background:linear-gradient(135deg,#FFFBEF,#FFF3D1)!important;border:1.5px solid #E6C972!important;position:relative}
+#splash.reg-single .reg-trial svg{color:#B8860B!important}
+#splash.reg-single .reg-trial b{color:#6B4E0A!important}
+#splash.reg-single .reg-trial p{color:#8A6D2B!important}
+#splash.reg-single .reg-trial::after{content:"GRÁTIS";position:absolute;top:-9px;right:14px;font-size:10px;font-weight:800;letter-spacing:1px;color:#5A4208;background:linear-gradient(180deg,#F6D775,#D9A93A);padding:3px 10px;border-radius:20px;box-shadow:0 3px 8px -3px rgba(150,110,20,.6)}
 </style><style data-v1011>
 .btn,.chip,nav button,.ptabs button,.x{transition:transform .08s ease,filter .08s ease,background-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:rgba(45,192,174,.25);touch-action:manipulation}
 .btn:active,.chip:active,.ptabs button:active,.x:active{transform:scale(.95);filter:brightness(.88)}
@@ -3439,15 +3511,15 @@ if(!vfcHostOK()) vfcCloneLock('boot');
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.31';
+const APP_VER = '10.33';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.31',
+  ver: '10.33',
   titulo: 'Novidades da versão 🚀',
   itens: [
-    ['✨','Visual mais suave e elegante','Ajustamos o visual para ficar agradável de olhar o dia todo: botões com acabamento brilhante e discreto, cards com sombras suaves e uma barra de navegação arredondada em branco perolado. As cores continuam as mesmas, sem cansar a vista. Funciona também no modo escuro.'],
+    ['✨','Visual refinado e confortável','Botões com o mesmo desenho em todo o app, cartões dos animais coloridos com acabamento mais elegante, barra de navegação encostada na tela (sem a tela passando por baixo) e uma tela de cadastro nova, mais bonita e organizada. Cores originais e visual suave, para não cansar a vista. Também no modo escuro.'],
     ['🛟','Aviso de backup que não sumia (Android)','Corrigido: em alguns celulares a faixa vermelha “Seus dados estão em risco” continuava aparecendo depois do backup. Agora o app só diz “anexos dentro do backup” se o arquivo realmente foi salvo, trata o caso em que o celular recusa a tela de salvar, e avisa o motivo se não conseguir gravar a marca do backup. Também há a opção <b>Já salvei o backup</b> na própria faixa.'],
     ['♾️','Plano Pro vitalício','Agora existe o código Pro sem prazo de validade, liberado para sempre no aparelho. Quem recebe esse código não precisa mais renovar.'],
     ['📱','Envio de fotos e exames mais seguro no iPhone','Se o envio de uma foto ou PDF falhar, o aviso agora diz o motivo (sem espaço no aparelho, armazenamento bloqueado pelo Safari, foto que não abre) e o que fazer. O app também tenta reabrir o armazenamento sozinho antes de desistir.'],
@@ -7498,7 +7570,7 @@ function renderPetsList(q=''){
       const statusHTML = p.deceased
         ? '🕊️ Falecido' + (p.deceased.date ? ' · ' + fmtDate(p.deceased.date) : '')
         : (issue ? '⚠ Vacina vencida' : '✓ Em dia');
-      return `<div class="card" style="display:flex;align-items:center;gap:13px;cursor:pointer;border-radius:18px${p.deceased?';filter:grayscale(1);opacity:.6':''}" onclick="openPet('${p.id}')">
+      return `<div class="card" style="display:flex;align-items:center;gap:13px;cursor:pointer;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,${c} 11%,var(--surface)),var(--surface) 62%);border-color:color-mix(in srgb,${c} 32%,var(--border))${p.deceased?';filter:grayscale(1);opacity:.6':''}" onclick="openPet('${p.id}')">
       <div style="width:60px;height:60px;border-radius:50%;background:color-mix(in srgb,${c} 12%,var(--surface));border:3px solid ${c};display:flex;align-items:center;justify-content:center;font-size:27px;flex-shrink:0;overflow:hidden">
         ${p.photo?`<img src="${p.photo}" style="width:100%;height:100%;object-fit:cover">`:petEmoji(p)}</div>
       <div style="flex:1;min-width:0">
@@ -9551,7 +9623,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.31 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.33 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -14018,6 +14090,7 @@ function showEntryRegister(){
       <div>
         <h1>Crie seu acesso</h1>
         <p>Organize sua rotina veterinária</p>
+        <span class="reg-time">⏱ Leva cerca de 1 minuto</span>
       </div>
     </div>
     ${needInvite ? `
@@ -14028,6 +14101,7 @@ function showEntryRegister(){
         style="width:100%;box-sizing:border-box;text-align:center;font-size:16px;font-weight:800;letter-spacing:2px;padding:13px;border-radius:13px;border:1.5px solid #bfeee0;margin-top:8px">
     </div>` : ''}
     <div class="reg-fields">
+      <div class="reg-sec">Seus dados</div>
       <input id="regNome" type="text" placeholder="Nome completo" autocomplete="name">
       <div class="reg-row">
         <input id="regIdade" type="number" min="18" max="120" placeholder="Idade" inputmode="numeric">
@@ -14043,6 +14117,7 @@ function showEntryRegister(){
         <input id="regCPF" type="text" placeholder="CPF" inputmode="numeric" maxlength="14" oninput="maskCPF(this)">
         <input id="regUser" type="text" placeholder="Nome de usuário" autocapitalize="none" autocomplete="username">
       </div>
+      <div class="reg-sec">Acesso e segurança</div>
       <div class="reg-toggle">
         <div>
           <div class="lbl">🔐 Proteger com senha?</div>
@@ -14060,6 +14135,7 @@ function showEntryRegister(){
           <div class="pwwrap"><input id="regPass2" type="password" placeholder="Confirmar" autocomplete="new-password">
             <button type="button" class="eye" onclick="togglePw('regPass2',this)">👁</button></div>
         </div>
+        <div class="reg-strength" id="regStrength"><div class="bar"><i></i></div><span>Força da senha</span></div>
         <input id="regHint" type="text" placeholder="Dica de senha (opcional)" maxlength="80" autocomplete="off">
         <div class="reg-security-note">🔐 Dados criptografados (AES-256) · Guarde bem a senha</div>
       </div>
@@ -14080,6 +14156,9 @@ function showEntryRegister(){
   </div>
   <div class="reg-foot">B&G Systems · Gestão veterinária completa</div>`;
   sp.querySelectorAll('input,select').forEach(x=>{x.setAttribute('aria-label',x.placeholder||'Sexo');});
+  (function(){const pw=document.getElementById('regPass'),box=document.getElementById('regStrength');if(!pw||!box)return;
+    pw.addEventListener('input',()=>{const v=pw.value;let n=0;if(v.length>=6)n++;if(v.length>=9)n++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))n++;if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))n++;
+      const i=box.querySelector('i'),t=box.querySelector('span');i.style.width=(v?Math.max(n,1)*25:0)+'%';i.style.background=['#E05252','#E05252','#F0A500','#2DB37A','#2DB37A'][n];t.textContent=v?['Fraca','Fraca','Razoável','Boa','Forte'][n]:'Força da senha';});})();
   sp.querySelectorAll('.eye').forEach(b=>{b.innerHTML=accessIcon('eye');b.setAttribute('aria-label','Mostrar senha');});
   const toggle=document.getElementById('regSenhaToggle');toggle.setAttribute('role','switch');toggle.tabIndex=0;toggle.setAttribute('aria-label','Proteger com senha');toggle.setAttribute('aria-checked','true');toggle.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleRegSenha();}};
 }
