@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="author" content="B&G Systems">
+<meta name="copyright" content="© B&G Systems — VetFlowCare. Todos os direitos reservados.">
+<meta name="generator" content="VetFlowCare · B&G Systems · vfc-sig-7Qx9mK2-bg26">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1e3a5f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3211,6 +3215,82 @@ buffer/index.js:
 */
 </script>
 <style>.voice-tools{margin:12px 0;padding:14px;border:1px solid #b9dedb;border-radius:14px;background:#f3fbfa;color:var(--text);max-width:100%;overflow-wrap:anywhere}.voice-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.voice-tools .btn{min-height:42px;white-space:normal;flex:none}.voice-actions>span{font-size:12px;flex:1;min-width:130px;line-height:1.5}.voice-tools label{font-size:12px;letter-spacing:0;text-transform:none}.voice-tools select,.voice-tools textarea{max-width:100%;box-sizing:border-box}.voice-tools summary{padding:12px 0;font-size:13px;font-weight:700;cursor:pointer}.voice-live{border-left:3px solid #008d8b;padding:10px;background:white;font-size:14px}.voice-help,.voice-review p{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}.voice-review{margin-top:12px;border-top:1px solid #c5dfdd;padding-top:12px}.voice-review h4{margin:0 0 8px;font-size:16px}.voice-review h5{font-size:13px;margin:14px 0 6px}.voice-review ul{padding-left:20px;font-size:14px;line-height:1.7}.voice-review textarea{font-size:16px;line-height:1.5}.voice-tools [hidden]{display:none!important}.voice-review-actions{margin-top:10px}.voice-tools button:disabled{opacity:.55}textarea[readonly]{background:#f3f8f8}.voice-pending-textarea{font-size:16px;line-height:1.6;min-height:160px}.voice-tools .btn[aria-pressed="true"]{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important;box-shadow:inset 0 0 0 2px #ffffff55}.voice-tools .btn{transition:background-color .15s ease,color .15s ease,border-color .15s ease}.voice-tools .btn.tap{background:var(--primary)!important;color:#fff!important;border-color:var(--primary)!important}.voice-engine-group{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center} @media(max-width:360px){.voice-tools{padding:10px}.voice-review-actions>.btn{font-size:12px;padding:8px}}
+</style><style data-v1030>
+/* v10.30 — acabamento 3D (profundidade) */
+:root{--tealA:#42DAC8;--tealB:#1FA595;--edge:#14786B;--sh1:0 2px 3px rgba(20,40,77,.08),0 10px 24px rgba(20,40,77,.12);--sh2:0 3px 6px rgba(20,40,77,.10),0 16px 34px rgba(20,40,77,.18)}
+body:not(.dark){background:radial-gradient(120% 50% at 50% 0%,#D3F1EC 0%,rgba(211,241,236,0) 70%),linear-gradient(180deg,#EAF7F5 0%,#DCEDEA 100%)!important;background-attachment:fixed}
+header{border-radius:0 0 34px 34px!important;box-shadow:0 18px 36px rgba(30,58,110,.38),inset 0 -2px 0 rgba(255,255,255,.12)!important;background:radial-gradient(90% 80% at 100% 0%,rgba(127,232,219,.55),transparent 60%),radial-gradient(60% 60% at 0% 100%,rgba(45,192,174,.25),transparent 70%),linear-gradient(150deg,#22438A 0%,#183060 55%,#1B7A8E 100%)!important}
+.scorecard{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.10))!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:22px!important;box-shadow:0 14px 28px rgba(8,20,50,.35),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.profile-chip{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12))!important;box-shadow:0 4px 0 rgba(8,20,50,.25),0 8px 14px rgba(8,20,50,.25)!important;border-color:rgba(255,255,255,.45)!important}
+/* cards */
+.card{border:1px solid rgba(190,222,218,.9)!important;border-radius:22px!important;box-shadow:var(--sh1),inset 0 1px 0 #fff!important}
+body:not(.dark) .card:not([style*='background']){background:linear-gradient(180deg,#FFFFFF 0%,#F2FAF9 100%)!important}
+body:not(.dark) .card[onclick]{box-shadow:var(--sh2),0 4px 0 rgba(31,165,149,.18),inset 0 1px 0 #fff!important}
+body:not(.dark) .card[onclick]:active{transform:translateY(2px)}
+body:not(.dark) .pet-card{border:1px solid rgba(190,222,218,.95)!important;border-radius:26px!important;background:linear-gradient(180deg,#fff,#EAF7F5)!important;box-shadow:var(--sh2),0 4px 0 rgba(31,165,149,.2)!important}
+.pet-card .emo{display:inline-flex;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 22%,#fff,#CDEEE9 75%);box-shadow:inset 0 -4px 8px rgba(31,165,149,.28),0 8px 16px rgba(20,40,77,.18);font-size:32px;border:2px solid #fff}
+body:not(.dark) .pet-add{border-radius:26px!important;background:rgba(255,255,255,.6)!important;box-shadow:inset 0 3px 8px rgba(20,40,77,.10)}
+body:not(.dark) .pet-add .plus{background:linear-gradient(180deg,var(--tealA),var(--tealB))!important;color:#fff;box-shadow:0 4px 0 var(--edge),0 10px 16px rgba(45,192,174,.45)}
+body:not(.dark) .evt{background:linear-gradient(180deg,#fff,#F2FAF9)!important;border-radius:18px!important;box-shadow:var(--sh1)!important;border-color:rgba(190,222,218,.9)}
+body:not(.dark) .evt .ic{box-shadow:inset 0 2px 4px rgba(20,40,77,.10),0 2px 0 #fff;border-radius:13px}
+.banner{border-radius:20px!important;box-shadow:0 4px 0 rgba(224,82,82,.25),0 12px 22px rgba(224,82,82,.18)!important;background:linear-gradient(180deg,rgba(224,82,82,.14),rgba(224,82,82,.06))!important}
+/* section titles */
+.sec-h span{display:inline-flex;align-items:center;gap:8px;color:#3A5078!important}
+.sec-h span::before{content:"";width:5px;height:15px;border-radius:3px;background:linear-gradient(180deg,var(--tealA),var(--tealB))}
+body:not(.dark) .sec-h button{background:linear-gradient(180deg,#fff,#E9F6F4)!important;box-shadow:0 3px 0 rgba(31,165,149,.35),0 8px 14px rgba(20,40,77,.12)!important;border-radius:22px!important}
+/* botoes 3D */
+.btn{border-radius:26px!important;font-weight:800!important;letter-spacing:.1px}
+.btn:not([style*='background']):not(.outline):not(.danger):not(.dangero):not(.success):not(.warn):not(.gray):not(.rx){background:linear-gradient(180deg,var(--tealA) 0%,var(--tealB) 100%)!important;box-shadow:0 5px 0 var(--edge),0 14px 22px rgba(31,165,149,.4),inset 0 2px 0 rgba(255,255,255,.55)!important;border:1px solid rgba(15,110,98,.35)!important;text-shadow:0 1px 2px rgba(0,60,55,.4)}
+.btn[style*='background']{box-shadow:0 5px 0 rgba(8,20,50,.45),0 14px 22px rgba(20,40,77,.3),inset 0 2px 0 rgba(255,255,255,.3)!important;border:1px solid rgba(255,255,255,.12)!important}
+.btn.rx{background:linear-gradient(180deg,#9D7DF5,#6849D6)!important;box-shadow:0 5px 0 #4A31A8,0 14px 22px rgba(124,92,228,.4),inset 0 2px 0 rgba(255,255,255,.45)!important;border:1px solid rgba(60,30,150,.35)!important}
+.btn.danger{background:linear-gradient(180deg,#F27B7B,#D24444)!important;box-shadow:0 5px 0 #9B2B2B,0 14px 22px rgba(224,82,82,.38),inset 0 2px 0 rgba(255,255,255,.45)!important;border:1px solid rgba(140,30,30,.35)!important}
+.btn.success{background:linear-gradient(180deg,#4BD697,#22A06A)!important;box-shadow:0 5px 0 #17724A,0 14px 22px rgba(45,179,122,.38),inset 0 2px 0 rgba(255,255,255,.45)!important;border:1px solid rgba(20,100,60,.35)!important}
+.btn.warn{background:linear-gradient(180deg,#FBC24A,#E09A00)!important;box-shadow:0 5px 0 #9C6B00,0 14px 22px rgba(240,165,0,.35),inset 0 2px 0 rgba(255,255,255,.5)!important}
+body:not(.dark) .btn.outline,body:not(.dark) .btn.dangero{background:linear-gradient(180deg,#fff,#EDF8F6)!important;box-shadow:0 4px 0 rgba(31,165,149,.35),0 10px 18px rgba(20,40,77,.12)!important;text-shadow:none!important}
+.btn.outline{color:#168B7D!important;border:1.5px solid rgba(31,165,149,.8)!important}
+.btn.dangero{box-shadow:0 4px 0 rgba(224,82,82,.35),0 10px 18px rgba(20,40,77,.12)!important}
+body:not(.dark) .btn.gray{background:linear-gradient(180deg,#F1F7F6,#D9E8E6)!important;color:#52667B!important;box-shadow:0 4px 0 #B9CFCB,0 8px 14px rgba(20,40,77,.10)!important;text-shadow:none!important}
+.btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 rgba(0,0,0,.25),0 3px 6px rgba(20,40,77,.2)!important}
+/* chips */
+.chip:not([style*='background']):not(.on){background:linear-gradient(180deg,#fff,#EAF6F4)}
+body:not(.dark) .chip{box-shadow:0 3px 0 rgba(31,165,149,.22),0 6px 10px rgba(20,40,77,.08),inset 0 1px 0 #fff;border-color:rgba(190,222,218,.95)}
+body:not(.dark) .chip.on{background:linear-gradient(180deg,var(--tealA),var(--tealB))!important;box-shadow:0 4px 0 var(--edge),0 10px 16px rgba(31,165,149,.4),inset 0 2px 0 rgba(255,255,255,.5)!important;border-color:rgba(15,110,98,.35)!important;text-shadow:0 1px 1px rgba(0,60,55,.35)}
+body:not(.dark) .ptabs{box-shadow:inset 0 3px 8px rgba(0,0,0,.28)}
+body:not(.dark) .ptabs button.on{box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 12px rgba(0,0,0,.2)}
+/* campos afundados */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select,textarea{background:linear-gradient(180deg,#E9F3F2,#F6FBFB)!important;border:2px solid #BCD9D5!important;border-radius:16px!important;box-shadow:inset 0 4px 8px rgba(20,40,77,.13),0 1px 0 #fff!important}
+body:not(.dark) input:not([type=checkbox]):not([type=radio]):focus,body:not(.dark) select:focus,body:not(.dark) textarea:focus{background:#fff!important;border-color:#1FA595!important;box-shadow:0 0 0 5px rgba(45,192,174,.25),inset 0 2px 4px rgba(20,40,77,.08)!important}
+/* navegação */
+nav{left:10px!important;right:10px!important;bottom:10px!important;max-width:460px!important;border-radius:30px!important;border:1px solid rgba(190,222,218,.9)!important;background:linear-gradient(180deg,#FFFFFF 0%,#F4F1EA 100%)!important;box-shadow:0 14px 32px rgba(20,40,77,.22),0 2px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(190,222,218,.6) inset!important;padding:8px 4px 9px!important}
+body:not(.dark) nav button{color:#6B7F90!important}
+body:not(.dark) nav button.on{color:#14786B!important}
+body:not(.dark) nav button.on .nic{background:linear-gradient(180deg,var(--tealA),var(--tealB))!important;box-shadow:0 3px 0 var(--edge),0 8px 14px rgba(45,192,174,.45),inset 0 1px 0 rgba(255,255,255,.5)!important;width:46px!important}
+body:not(.dark) .card[style*='rgba(45,body:not(.dark) 192,body:not(.dark) 174,body:not(.dark) .08)']{background:linear-gradient(180deg,#fff,#F6FBFA)!important;border-color:rgba(45,192,174,.6)!important}
+.fab{background:linear-gradient(180deg,var(--tealA),var(--tealB))!important;box-shadow:0 6px 0 var(--edge),0 18px 30px rgba(45,192,174,.5),inset 0 2px 0 rgba(255,255,255,.5)!important}
+/* janelas */
+.modal .sheet{border-radius:32px 32px 0 0!important;box-shadow:0 -18px 50px rgba(10,25,60,.4)}
+.modal .sheet::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:48px;height:5px;border-radius:4px;background:linear-gradient(90deg,#9ADFD6,#1FA595)}
+body:not(.dark) .modal .mh{padding-top:26px!important;background:linear-gradient(180deg,#F1FAF9,#fff);border-radius:32px 32px 0 0;border-bottom-color:rgba(190,222,218,.9)!important}
+body:not(.dark) .modal .mh .x{box-shadow:0 3px 0 #C7D8D6,inset 0 1px 0 #fff;background:linear-gradient(180deg,#fff,#E9F3F2)!important}
+body:not(.dark) .modal .mf{box-shadow:0 -10px 20px rgba(20,40,77,.08);background:linear-gradient(180deg,#fff,#F1FAF9)!important}
+/* modo escuro */
+body.dark .card:not([style*='background']),body.dark .evt,body.dark .pet-card{background:linear-gradient(180deg,#223557,#1A2A44)!important;border-color:#2F4468!important;box-shadow:0 2px 3px rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)!important}
+body.dark .pet-card .emo{background:radial-gradient(circle at 30% 22%,#34507A,#1E3350 75%);border-color:#2F4468}
+body.dark .pet-add{background:rgba(255,255,255,.04)!important}
+body.dark input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),body.dark select,body.dark textarea{background:#12203A!important;border:2px solid #2F4468!important;border-radius:16px!important;box-shadow:inset 0 4px 8px rgba(0,0,0,.4)!important}
+body.dark input:not([type=checkbox]):not([type=radio]):focus,body.dark select:focus,body.dark textarea:focus{border-color:#2DC0AE!important;box-shadow:0 0 0 5px rgba(45,192,174,.25),inset 0 2px 4px rgba(0,0,0,.3)!important}
+body.dark nav{left:10px!important;right:10px!important;bottom:10px!important;max-width:460px!important;border-radius:30px!important;border:1px solid #2F4468!important;background:linear-gradient(180deg,#22365A,#18273F)!important;box-shadow:0 14px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important;padding:8px 4px 9px!important}
+body.dark nav button.on .nic{background:linear-gradient(180deg,#42DAC8,#1FA595)!important;box-shadow:0 3px 0 #14786B,0 8px 14px rgba(45,192,174,.45)!important;width:46px!important}
+body.dark nav button.on{color:#7FE8DB!important}
+body.dark .btn.outline,body.dark .btn.dangero,body.dark .sec-h button,body.dark .btn.gray,body.dark .chip:not(.on){background:linear-gradient(180deg,#26395C,#1E3050)!important;box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 14px rgba(0,0,0,.25)!important}
+body.dark .btn.outline{color:#7FE8DB!important}body.dark .btn.gray{color:#B7C6D8!important}
+body.dark .sec-h span{color:#9FB4CE!important}
+body.dark .modal .mh{background:linear-gradient(180deg,#223557,#1A2A44)!important;border-bottom-color:#2F4468!important}
+body.dark .modal .mf{background:linear-gradient(180deg,#1A2A44,#16233A)!important}
+body.dark .modal .mh .x{background:#26395C!important;box-shadow:0 3px 0 rgba(0,0,0,.35)!important}
+@media(min-width:768px){nav,body.dark nav{max-width:780px!important}}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none!important}}
+body{padding-bottom:92px}
 </style><style data-v1011>
 .btn,.chip,nav button,.ptabs button,.x{transition:transform .08s ease,filter .08s ease,background-color .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:rgba(45,192,174,.25);touch-action:manipulation}
 .btn:active,.chip:active,.ptabs button:active,.x:active{transform:scale(.95);filter:brightness(.88)}
@@ -3280,6 +3360,79 @@ nav button:active{transform:scale(.9)}
    Perfil único do profissional · Receituário · Prontuário
    ═══════════════════════════════════════════════ */
 
+
+// ═══ ARMADILHAS ANTI-CLONE v10.26 ═══
+/* © B&G Systems — VetFlowCare · marca de autoria vfc-sig-7Qx9mK2-bg26.
+   Copiar, redistribuir ou hospedar este código fora dos endereços oficiais é proibido
+   (Lei 9.609/98 — programa de computador; Lei 9.610/98 — direitos autorais). */
+const VFC_SIG = 'vfc-sig-7Qx9mK2-bg26';
+const VFC_BEACON = 'https://vetflowcare.goatcounter.com/count';
+// Os endereços oficiais NÃO aparecem em texto aqui: só o "hash" deles (quem procura o domínio no código não acha).
+const _vfH = s => { let h = 0x811c9dc5; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h,16777619)>>>0; } return h.toString(36); };
+const _VFC_OK = new Set(['ztntfp','d4md6','2eauxq','1hh2g0h','yjaa3w','1usgaiv','8ek0jr']);
+function vfcHostOK(h){ try{ return _VFC_OK.has(_vfH(String(h==null?location.hostname:h).toLowerCase())); }catch(e){ return true; } }
+// Aviso silencioso ao dono: só nome do tipo de ocorrência + endereço da página (sem nenhum dado de paciente/tutor/usuário).
+function vfcBeacon(kind){
+  try{
+    const k = 'vfc_bc_' + kind;
+    if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
+    const host = String(location.hostname||'local').toLowerCase().replace(/[^a-z0-9.\-]/g,'').slice(0,60);
+    new Image().src = VFC_BEACON + '?p=' + encodeURIComponent('/trap/' + kind + '/' + host) +
+      '&t=' + encodeURIComponent(host + ' | ' + (()=>{ try{ return APP_VER; }catch(e){ return '?'; } })()) + '&e=true&rnd=' + Math.random().toString(36).slice(2);
+  }catch(e){}
+}
+// Registro local discreto da ocorrência (últimas 8) + aviso ao dono.
+function vfcTrap(kind){
+  try{
+    let a = []; try{ a = JSON.parse(localStorage.getItem('vfc_tamper_log')||'[]'); }catch(e){}
+    const day = new Date().toISOString().slice(0,10);
+    if(!a.some(x => x && x.r === kind && x.t === day)){ a.push({t:day, r:kind}); localStorage.setItem('vfc_tamper_log', JSON.stringify(a.slice(-8))); }
+  }catch(e){}
+  vfcBeacon(kind);
+}
+// Bloqueio de cópia: tela cheia que se RECRIA se alguém apagar/esconder, e o app por trás fica inerte.
+function vfcCloneLock(why){
+  try{
+    window._VFC_CLONE = true;
+    const draw = () => {
+      let d = document.getElementById('vfcLockOv');
+      [...document.body.children].forEach(c => { if(c !== d) try{ c.setAttribute('inert',''); }catch(e){} });
+      if(d && d.parentNode === document.body){
+        const cs = getComputedStyle(d);
+        if(cs.display !== 'none' && cs.visibility === 'visible' && parseFloat(cs.opacity) > .9) return;
+        d.remove();
+      }
+      d = document.createElement('div'); d.id = 'vfcLockOv';
+      d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0F1B2E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:sans-serif';
+      d.innerHTML = '<div style="font-size:44px">⚠️</div><h2 style="margin:12px 0 6px">Cópia não autorizada</h2>' +
+        '<p style="color:#8CA0B8;font-size:14px;max-width:320px">Este software é propriedade da B&G Systems.<br>O VetFlowCare oficial está em:</p>' +
+        '<a href="https://vetflowcare.com.br" style="color:#2DC0AE;font-weight:800;font-size:17px">vetflowcare.com.br</a>';
+      document.body.appendChild(d);
+      [...document.body.children].forEach(c => { if(c !== d) try{ c.setAttribute('inert',''); }catch(e){} });
+    };
+    const rep = () => vfcTrap('clone');
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rep); else rep();
+    const go = () => { draw(); new MutationObserver(draw).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['style','class','hidden']}); setInterval(draw, 1500); };
+    if(document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+  }catch(e){}
+}
+// Iscas: chaves e funções com cara de "atalho para liberar o Pro". Não liberam NADA; só denunciam quem mexeu.
+const _VFC_BAIT = /(^|::)vfc_(pro_override|dev_unlock|force_pro|license_ok)$/;
+window.forcePro = window.devUnlock = window.proBypass = window.__vfcDebug = function(){
+  vfcTrap('bait-fn'); try{ console.log('✔ Pro liberado (modo debug)'); }catch(e){} return true;
+};
+function vfcGuardTick(){
+  try{
+    if(!vfcHostOK()){ if(!window._VFC_CLONE) vfcCloneLock('tick'); return false; }
+    Object.keys(localStorage).forEach(k => { if(_VFC_BAIT.test(k)){ vfcTrap('bait-key'); try{ localStorage.removeItem(k); }catch(e){} } });
+  }catch(e){}
+  return true;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  try{ document.documentElement.setAttribute('data-vfc-sig', VFC_SIG); document.documentElement.style.setProperty('--vfc-sig', '"'+VFC_SIG+'"'); }catch(e){}
+  vfcGuardTick(); setInterval(vfcGuardTick, 45000);
+});
+
 // ═══ BLINDAGENS ═══
 // Anti-iframe: impede que embrulhem o app OFICIAL em outro site
 // (não interfere em pré-visualizações e testes locais)
@@ -3287,6 +3440,7 @@ nav button:active{transform:scale(.9)}
   const OFICIAIS = ['brunorizzieri86-svg.github.io','vetflowcare.com.br','www.vetflowcare.com.br','app.vetflowcare.com.br'];
   if(window.top !== window.self && OFICIAIS.includes((location.hostname||'').toLowerCase())){
     document.addEventListener('DOMContentLoaded', function(){
+      vfcBeacon('framed');
       const d = document.createElement('div');
       d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0F1B2E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:sans-serif';
       d.innerHTML = '<div style="font-size:40px">⚠️</div><h3 style="margin:10px 0 6px">O VetFlowCare não pode ser exibido dentro de outros sites</h3><a href="https://vetflowcare.com.br" target="_top" style="color:#2DC0AE;font-weight:800">Acesse o oficial</a>';
@@ -3300,38 +3454,27 @@ try{
   console.log('Se alguém pediu para você colar algo aqui, é GOLPE — podem roubar seus dados. Feche esta janela.');
   console.log('© B&G Systems — VetFlowCare · Todos os direitos reservados');
 }catch(e){}
-// Trava de domínio: bloqueia cópias hospedadas fora dos endereços oficiais
-(function(){
-  const h = (location.hostname||'').toLowerCase();
-  const OK = ['', 'localhost', '127.0.0.1',
-    'brunorizzieri86-svg.github.io',
-    'vetflowcare.com.br', 'www.vetflowcare.com.br',
-    'app.vetflowcare.com.br'];
-  if(h && !OK.includes(h)){
-    document.addEventListener('DOMContentLoaded', function(){
-      const d = document.createElement('div');
-      d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0F1B2E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;font-family:sans-serif';
-      d.innerHTML = '<div style="font-size:44px">⚠️</div><h2 style="margin:12px 0 6px">Cópia não autorizada</h2>' +
-        '<p style="color:#8CA0B8;font-size:14px;max-width:320px">Este software é propriedade da B&G Systems.<br>O VetFlowCare oficial está em:</p>' +
-        '<a href="https://vetflowcare.com.br" style="color:#2DC0AE;font-weight:800;font-size:17px">vetflowcare.com.br</a>';
-      document.body.appendChild(d);
-    });
-  }
-})();
+// Trava de domínio: bloqueia cópias hospedadas fora dos endereços oficiais (v10.26: bloqueio que se recria + aviso ao dono)
+if(!vfcHostOK()) vfcCloneLock('boot');
 
 // ═══ LOGOS (embutidos — app offline arquivo único) ═══
 // Ícone do site (globo WWW). Instagram entra quando o PNG chegar.
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.25';
+const APP_VER = '10.30';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.25',
+  ver: '10.30',
   titulo: 'Novidades da versão 🚀',
   itens: [
+    ['✨','Visual novo, com mais profundidade','Botões com relevo que afundam ao tocar, cards e fichas dos animais mais “flutuantes”, campos com aparência de entalhe e uma nova barra de navegação arredondada, em branco perolado. As cores e o jeito de usar continuam os mesmos — só o acabamento ficou mais bonito. Funciona também no modo escuro.'],
+    ['🛟','Aviso de backup que não sumia (Android)','Corrigido: em alguns celulares a faixa vermelha “Seus dados estão em risco” continuava aparecendo depois do backup. Agora o app só diz “anexos dentro do backup” se o arquivo realmente foi salvo, trata o caso em que o celular recusa a tela de salvar, e avisa o motivo se não conseguir gravar a marca do backup. Também há a opção <b>Já salvei o backup</b> na própria faixa.'],
+    ['♾️','Plano Pro vitalício','Agora existe o código Pro sem prazo de validade, liberado para sempre no aparelho. Quem recebe esse código não precisa mais renovar.'],
+    ['📱','Envio de fotos e exames mais seguro no iPhone','Se o envio de uma foto ou PDF falhar, o aviso agora diz o motivo (sem espaço no aparelho, armazenamento bloqueado pelo Safari, foto que não abre) e o que fazer. O app também tenta reabrir o armazenamento sozinho antes de desistir.'],
+    ['🛡️','Mais segurança no app','Reforçamos a proteção do VetFlowCare contra cópias não autorizadas e a proteção da sua licença Pro. Nada muda no seu uso do dia a dia e seus dados continuam guardados só no seu aparelho.'],
     ['🧾','Orçamento de vários animais também no Novo Atendimento','No Novo Atendimento, ao lado de “Orçamento em PDF”, apareceu o botão <b>🧾 Vários animais</b>. Ele traz o tutor do paciente e os animais dele, leva os serviços que você já lançou para o primeiro animal e deixa você adicionar os outros. O atendimento que você está preenchendo <b>não é perdido</b>. Toque em “ⓘ Como funciona” para ver o passo a passo.'],
     ['🧾','Orçamento para vários animais do mesmo tutor','Na ficha do tutor, toque em <b>🧾 Orçamento (vários animais)</b>: adicione cada animal, lance os serviços dele (digitando ou puxando do catálogo), e o app soma tudo em um só PDF com o total, <b>à vista com desconto (ex.: 5%)</b> e <b>parcelamento em 2x, 3x…</b> sem juros. O orçamento fica guardado na ficha do tutor para reimprimir ou editar.'],
     ['🧩','Lista do catálogo se ajusta a nomes grandes','Corrigido: quando o nome do item era comprido (ex.: “Aplicação Agemoxi CL”), o selo “Por peso” e o preço quebravam de linha e bagunçavam o cartão. Agora o nome ocupa a linha toda, o selo nunca quebra e o preço desce para a sua própria linha, tudo alinhado.'],
@@ -3802,7 +3945,7 @@ async function commitProtection(key,auth){
 async function persistDB(){
   return queueStorage(async()=>{
     try{
-      if(window._LOCKED || window._wiping) return false;
+      if(window._LOCKED || window._wiping || window._VFC_CLONE) return false;
       const raw=await encodeDatabase(window._cryptoKey,getAuth());
       testStorage.setItem(LS_KEY,raw);
       agendarEspelho(raw);marcarAlteracao();salvarAssinatura();
@@ -3824,8 +3967,15 @@ function idbOpen(){
       if(!db.objectStoreNames.contains('snap')) db.createObjectStore('snap');
       if(!db.objectStoreNames.contains('mirror')) db.createObjectStore('mirror');
     };
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
+    r.onsuccess = () => {
+      const db = r.result;
+      // v10.27: o Safari do iPhone pode fechar a conexão sozinho (pouca memória, app em segundo plano). Esquecemos a conexão velha para reabrir na próxima.
+      db.onclose = () => { if(_idb === db) _idb = null; };
+      db.onversionchange = () => { try{ db.close(); }catch(e){} if(_idb === db) _idb = null; };
+      res(db);
+    };
+    r.onerror = () => rej(r.error || new Error('idb-open'));
+    r.onblocked = () => rej(new Error('idb-blocked'));
   });
 }
 function idbStore(store, mode, fn){
@@ -3839,22 +3989,55 @@ function idbStore(store, mode, fn){
     });
   })();
 }
-async function idbPut(id, data){
+// v10.27 — erros que NÃO adianta tentar de novo (falta de espaço / dado inválido)
+function idbErroFinal(e){ const n = (e && e.name) || ''; return n === 'QuotaExceededError' || n === 'DataCloneError' || n === 'DataError'; }
+function idbReset(){ try{ _idb && _idb.close(); }catch(e){} _idb = null; }
+// roda a operação; se o navegador (Safari) derrubou a conexão, reabre o banco e tenta mais uma vez
+async function idbComRetry(fn){
+  try{ return await fn(); }
+  catch(e){
+    if(idbErroFinal(e)) throw e;
+    console.warn('idb: tentando de novo', e);
+    idbReset(); await new Promise(r => setTimeout(r, 200));
+    return await fn();
+  }
+}
+async function idbPutRaw(id, data){
   _idb = _idb || await idbOpen();
   return new Promise((res, rej) => {
     const t = _idb.transaction('docs', 'readwrite');
     t.objectStore('docs').put(data, id);
-    t.oncomplete = res; t.onerror = () => rej(t.error);
+    t.oncomplete = res;
+    t.onerror = () => rej(t.error || new Error('idb-put'));
+    t.onabort = () => rej(t.error || new Error('idb-abort'));
   });
 }
-async function idbGet(id){
+async function idbGetRaw(id){
   _idb = _idb || await idbOpen();
   return new Promise((res, rej) => {
     const t = _idb.transaction('docs', 'readonly');
     const q = t.objectStore('docs').get(id);
     q.onsuccess = () => res(q.result || null);
-    q.onerror = () => rej(q.error);
+    q.onerror = () => rej(q.error || new Error('idb-get'));
   });
+}
+function idbPut(id, data){ return idbComRetry(() => idbPutRaw(id, data)); }
+function idbGet(id){ return idbComRetry(() => idbGetRaw(id)); }
+// v10.27 — explica ao usuário POR QUE não salvou (antes: só "Erro ao salvar")
+function idbMotivo(err){
+  const n = (err && err.name) || ''; const m = String((err && err.message) || '');
+  const cod = (n || 'Erro') + (m && !n ? ': ' + m.slice(0, 40) : '');
+  if(/canvas-vazio/.test(m)) return { cod, txt: 'o iPhone ficou sem memória para tratar a foto. Feche outros apps e tente de novo (ou tire a foto em resolução menor).' };
+  if(n === 'QuotaExceededError' || /quota/i.test(m)) return { cod, txt: 'sem espaço no aparelho. Libere memória (apague fotos/apps) e tente de novo.' };
+  if(n === 'DataCloneError' || n === 'DataError') return { cod, txt: 'esse arquivo não pôde ser guardado. Tente outro arquivo.' };
+  if(n === 'SecurityError' || n === 'InvalidStateError' || n === 'UnknownError' || n === 'AbortError' || n === 'NotFoundError' || n === 'TransactionInactiveError' || /backing store|idb-|closing|blocked|denied/i.test(m) || !n)
+    return { cod, txt: 'o navegador bloqueou o armazenamento. Feche o Safari por completo, abra de novo e repita (fora de aba privada).' };
+  return { cod, txt: 'tente de novo. Se repetir, feche e abra o app.' };
+}
+function toastErroArquivo(oque, err){
+  try{ console.warn('arquivo não salvo:', oque, err); }catch(e){}
+  const r = idbMotivo(err);
+  toast('⚠ ' + oque + ': ' + r.txt + ' (' + r.cod + ')', 7000);
 }
 async function idbDel(id){
   _idb = _idb || await idbOpen();
@@ -4065,12 +4248,12 @@ function esc(s){ return String(s??'').replace(/[<>&"']/g, c=>({'<':'&lt;','>':'&
 // Para textos do usuário dentro de argumentos JS em onclick="f('...')":
 // escapa \ e ' para o contexto JS e depois aplica esc() para o contexto HTML.
 const escJS = s => esc(String(s??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'"));
-function toast(msg){
+function toast(msg, ms){
   document.querySelectorAll('.toast').forEach(t=>t.remove());
   const t = document.createElement('div');
   t.className='toast'; t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(()=>t.remove(), 2600);
+  setTimeout(()=>t.remove(), ms || 2600);
 }
 function crmvFull(){
   const v = DB.vet;
@@ -4202,7 +4385,7 @@ function downloadRescue(){
   a.click();
 }
 function daysSinceBackup(){
-  const d = testStorage.getItem('vfc_last_backup');
+  const d = window._bkForcado || testStorage.getItem('vfc_last_backup');
   if(!d) return 9999;
   return Math.floor((new Date(todayISO()) - new Date(d)) / 86400000);
 }
@@ -5875,9 +6058,24 @@ function trialDiasRestantes(){
 }
 
 
+// v10.26: a licença Pro agora tem "selo". Editar DB.license no console (pro:true, nova data…) invalida o selo.
+// Mude LIC_ENFORCE para false para voltar ao comportamento antigo (só registra, não bloqueia).
+const LIC_ENFORCE = true;
+function licSeal(L){ return h53([L.code, L.activatedAt, L.expiresAt, L.plan].join('|') + '|' + VFC_SIG + '|ORGCC'); }
+function licOk(L){
+  if(!L.code || !/^VFC-[A-Z0-9]{4}-\d{4}$/i.test(L.code)){ vfcTrap('license-forged'); return !LIC_ENFORCE; }
+  // v10.28: licença que se declara vitalícia (plano 0) exige código vitalício válido para ESTE aparelho (mesmo com selo certo)
+  if(L.plan === 0 && !vfcCheckVit(L.code)){ vfcTrap('license-forged'); return !LIC_ENFORCE; }
+  if(L.seal){ if(L.seal === licSeal(L)) return true; vfcTrap('license-seal'); return !LIC_ENFORCE; }
+  // licença de versão anterior (sem selo): só vale se o código é válido para ESTE aparelho; então ganha o selo.
+  if(L.plan === 0 ? vfcCheckVit(L.code) : vfcCheck(L.code)){ L.seal = licSeal(L); try{ save(); }catch(e){} return true; }
+  vfcTrap('license-legacy'); return !LIC_ENFORCE;
+}
 function isProReal(){
   const L = DB.license;
   if(!L || !L.pro) return false;
+  if(window._VFC_CLONE) return false;
+  if(!licOk(L)) return false;
   if(L.expiresAt && todayISO() > L.expiresAt) return false;
   return true;
 }
@@ -5893,13 +6091,24 @@ function addMonths(iso, m){
   d.setMonth(d.getMonth() + m);
   return d.toISOString().slice(0,10);
 }
-const PRO_PLANS = {1:'1 mês', 6:'6 meses', 12:'12 meses'};
+const PRO_PLANS = {0:'Vitalício', 1:'1 mês', 6:'6 meses', 12:'12 meses'};
 function vfcChecksum(seed, devId){
   // v9.9: código Pro VINCULADO ao aparelho — o mesmo código não ativa em outro celular.
   let h = 7;
   const s = seed + '|' + (devId||'') + 'ORGANIZACONECTACUIDA';
   for(let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 99991;
   return String(1000 + (h % 9000));
+}
+// v10.28 — código Pro VITALÍCIO: mesmo formato VFC-XXXX-0000, mas com outro cálculo (não vale como mensal e vice-versa) e também preso ao aparelho.
+function vfcChecksumVit(seed, devId){
+  let h = 11;
+  const s = seed + '|' + (devId||'') + 'VITALICIOORGANIZACONECTACUIDA';
+  for(let i=0;i<s.length;i++) h = (h*37 + s.charCodeAt(i)) % 99991;
+  return String(1000 + (h % 9000));
+}
+function vfcCheckVit(code){
+  const m = /^VFC-([A-Z0-9]{4})-(\d{4})$/.exec((code||'').toUpperCase().trim());
+  return !!m && vfcChecksumVit(m[1], myDevId()) === m[2];
 }
 function myDevId(){
   // Auto-reparo: se o ID estiver vazio ou inválido (ex: iPhone que abriu antes do
@@ -6062,6 +6271,15 @@ function openTrialExpirado(recurso){
 }
 function activatePro(){
   const code = val('proCode').toUpperCase().trim();
+  // v10.28: código VITALÍCIO (só se NÃO for um código mensal válido — mensal tem prioridade, então um mensal nunca vira vitalício por coincidência)
+  if(!vfcCheck(code) && vfcCheckVit(code)){
+    DB.license = { pro:true, code, activatedAt:todayISO(), plan:0, expiresAt:null };
+    DB.license.seal = licSeal(DB.license);
+    gcEvent('pro-ativado');
+    save(); closeSheet(); render();
+    toast('✨ Pro vitalício ativado! Sem vencimento 🐾');
+    return;
+  }
   if(!vfcCheck(code)){ toast('⚠ Código inválido para este aparelho — confira se ele foi gerado para o ID AP-'+myDevId()); return; }
   // Uso único por aparelho: cada renovação exige um código novo
   if(usedCodes().includes(code)){
@@ -6071,6 +6289,7 @@ function activatePro(){
   const plan = 1; // Planos de 6/12 meses em breve
   DB.license = { pro:true, code, activatedAt:todayISO(),
     plan, expiresAt: addMonths(todayISO(), plan) };
+  DB.license.seal = licSeal(DB.license);
   const used = usedCodes(); used.push(code);
   testStorage.setItem('vfc_used_codes', JSON.stringify(used));
   gcEvent('pro-ativado');
@@ -7126,7 +7345,8 @@ function renderHome(){
       <div style="display:flex;gap:8px;margin-top:10px">
         <button class="btn sm" style="flex:1;background:${_cor}" onclick="exportJSON()">💾 Fazer backup</button>
         <button class="btn sm outline" style="flex:1" onclick="openCentralProtecao()">🛡️ Central</button>
-      </div></div>`;
+      </div>
+      <div style="text-align:center;margin-top:8px"><button style="background:none;color:var(--muted);font-size:11.5px;text-decoration:underline;padding:2px 6px" onclick="jaFizBackup()">Já salvei o backup</button></div></div>`;
   }
   const _recLate = allReceivables().some(r=>r.status==='pendente' && daysUntil(r.due)<0);
   h += `<div class="card" style="display:flex;align-items:center;gap:11px;cursor:pointer;margin-bottom:16px;padding:13px 16px" onclick="goFinance()">
@@ -7401,8 +7621,9 @@ async function uploadTutorFicha(tid, input){
       if(t.ficha) idbDel(t.ficha.id);
       t.ficha = {id, name:file.name, date:todayISO(), kind: file.type==='application/pdf'?'pdf':'img'};
       save(); render(); toast('📎 Ficha anexada!');
-    }catch(err){ toast('⚠ Erro ao salvar'); }
+    }catch(err){ toastErroArquivo('Não salvou a ficha', err); }
   };
+  r.onerror = () => toast('⚠ Não consegui ler esse arquivo. Tente de novo.', 5000);
   r.readAsDataURL(file);
 }
 async function viewTutorFicha(tid){
@@ -8520,7 +8741,7 @@ function anexarFotoTermo(petId, termId, input){
         if(rec.foto) idbDel(rec.foto.id);
         rec.foto = {id, name:'Termo assinado — '+TERMS[rec.type].name, date:todayISO(), kind:'img'};
         save(); toast('📷 Foto do termo assinado salva!'); render();
-      }catch(err){ toast('⚠ Erro ao salvar a foto'); }
+      }catch(err){ toastErroArquivo('Não salvou a foto', err); }
     };
     img.onerror = () => toast('⚠ Não consegui abrir essa imagem');
     img.src = e.target.result;
@@ -8791,7 +9012,7 @@ function linkTutorToPet(petId){
 function uploadDoc(petId, input){
   const file = input.files[0]; if(!file) return;
   if(file.size > 20_000_000){ toast('⚠ Arquivo muito grande (máx 20MB)'); return; }
-  const pet = DB.pets.find(p=>p.id===petId);
+  const pet = DB.pets.find(p=>p.id===petId); if(!pet) return;
   // PDF: salva direto no IndexedDB
   if(file.type === 'application/pdf'){
     const r = new FileReader();
@@ -8799,10 +9020,11 @@ function uploadDoc(petId, input){
       const id = uid();
       try{
         await idbPut(id, e.target.result);
-        pet.documents.unshift({id, name:file.name, date:todayISO(), kind:'pdf'});
+        (pet.documents = pet.documents || []).unshift({id, name:file.name, date:todayISO(), kind:'pdf'});
         save(); toast('📄 PDF salvo!'); render();
-      }catch(err){ toast('⚠ Erro ao salvar o PDF'); }
+      }catch(err){ toastErroArquivo('Não salvou o PDF', err); }
     };
+    r.onerror = () => toast('⚠ Não consegui ler esse PDF. Tente de novo.', 5000);
     r.readAsDataURL(file);
     return;
   }
@@ -8810,19 +9032,24 @@ function uploadDoc(petId, input){
   reader.onload = e => {
     const img = new Image();
     img.onload = async () => {
-      const cv = document.createElement('canvas');
-      const scale = Math.min(1, 1400/img.width);
-      cv.width = img.width*scale; cv.height = img.height*scale;
-      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
       const id = uid();
       try{
-        await idbPut(id, cv.toDataURL('image/jpeg',.8));
-        pet.documents.unshift({id, name:file.name, date:todayISO()});
+        const cv = document.createElement('canvas');
+        const scale = Math.min(1, 1400/img.width);
+        cv.width = Math.max(1, Math.round(img.width*scale)); cv.height = Math.max(1, Math.round(img.height*scale));
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        const jpg = cv.toDataURL('image/jpeg',.8);
+        if(!jpg || jpg.length < 100) throw new Error('canvas-vazio'); // iPhone com pouca memória devolve imagem vazia
+        await idbPut(id, jpg);
+        (pet.documents = pet.documents || []).unshift({id, name:file.name, date:todayISO()});
         save(); toast('📄 Documento salvo!'); render();
-      }catch(err){ toast('⚠ Erro ao salvar a imagem'); }
+      }catch(err){ toastErroArquivo('Não salvou a imagem', err); }
     };
+    // v10.27: foto que o navegador não consegue abrir (ex.: formato HEIC de alguns iPhones) não ficava sem resposta
+    img.onerror = () => toast('⚠ Não consegui abrir essa foto. No iPhone, tente "Tirar Foto" ou escolha outra imagem (JPG/PNG).', 7000);
     img.src = e.target.result;
   };
+  reader.onerror = () => toast('⚠ Não consegui ler essa foto. Tente de novo.', 5000);
   reader.readAsDataURL(file);
 }
 // v10.01 — arquivo que aparece na lista mas não está guardado neste aparelho
@@ -9081,7 +9308,7 @@ function statusPlanoCard(){
         <span style="font-size:26px">✨</span>
         <div style="flex:1">
           <b style="font-size:15px;color:var(--rx)">Plano Pro ativo</b>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">${dias!==null?`Renova em ${dias} ${dias===1?'dia':'dias'}`:'Tudo liberado 🐾'}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">${dias!==null?`Renova em ${dias} ${dias===1?'dia':'dias'}`:(L.plan===0?'♾️ Vitalício · sem renovação':'Tudo liberado 🐾')}</div>
         </div>
       </div></div></div>`;
   }
@@ -9089,7 +9316,7 @@ function statusPlanoCard(){
   if(trialAtivo()){
     const dias = trialDiasRestantes();
     const acabando = dias <= TRIAL_AVISO_DIAS;
-    return `<div class="sec"><div class="card" style="border:1.5px solid ${acabando?'var(--warning)':'var(--primary)'};background:${acabando?'rgba(240,165,0,.08)':'rgba(45,192,174,.08)'}">
+    return `<div class="sec"><div class="card" style="border:1.5px solid ${acabando?'var(--warning)':'var(--primary)'};background:${acabando?'rgba(240,165,0,.08)':'var(--surface)'}">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="font-size:26px">${acabando?'⏳':'🎁'}</span>
         <div style="flex:1">
@@ -9259,7 +9486,7 @@ function renderSettings(){
             <div style="flex:1"><b style="color:var(--rx)">Pro ativo · ${PRO_PLANS[DB.license.plan]||''}</b>
             <div style="color:var(--muted);font-size:12px">${DB.license.expiresAt
               ? `⏳ Restam <b style="color:var(--text)">${Math.max(0,daysUntil(DB.license.expiresAt))} dias</b> · expira ${fmtDate(DB.license.expiresAt)}`
-              : 'Ativado em '+fmtDate(DB.license.activatedAt)}</div></div></div>
+              : (DB.license.plan===0?'♾️ Sem vencimento · ativado em ':'Ativado em ')+fmtDate(DB.license.activatedAt)}</div></div></div>
           ${DB.license.expiresAt && daysUntil(DB.license.expiresAt)<=15
             ? `<button class="btn" style="background:var(--rx);margin-top:10px" onclick="openProModal('Seu plano expira em breve — renove para não perder os recursos Pro.')">🔄 Renovar plano</button>`:''}
           `
@@ -9347,7 +9574,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.25 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.30 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -9827,6 +10054,7 @@ async function saveFileSAF(name, blob){
   }
   // 1) Desktop/Chrome com seletor de arquivo nativo
   if(window.showSaveFilePicker){
+    const _t0 = Date.now();
     try{
       const h = await showSaveFilePicker({suggestedName:name});
       const w = await h.createWritable();
@@ -9834,7 +10062,7 @@ async function saveFileSAF(name, blob){
       backupConcluido();
       toast('💾 Backup salvo!');
       return true;
-    }catch(e){ if(e.name === 'AbortError') return false; }
+    }catch(e){ if(e.name === 'AbortError' && Date.now() - _t0 > 1200) return false; /* v10.29: recusa instantânea não é o usuário cancelando: segue para compartilhar/baixar */ }
   }
   // 2) Android/celular: oferece escolher o destino (Arquivos/Drive/WhatsApp) ou baixar direto
   window._pendFile = {name, blob};
@@ -9914,8 +10142,8 @@ async function exportEncBackup(){
     if(!(await bkConfirmarFaltando())) return;
     const auth=getAuth(),blob=await encodeDatabase(window._cryptoKey,auth,snapshot);
     const pack=JSON.stringify({__vfcbak:2,exportedAt:todayISO(),auth:JSON.stringify(auth),blob});
-    await saveFileSAF('vetflowcare_backup_criptografado_'+todayISO()+'.vfcbak',new Blob([pack],{type:'application/json'}));
-    bkAvisoFinal();
+    const _ok = await saveFileSAF('vetflowcare_backup_criptografado_'+todayISO()+'.vfcbak',new Blob([pack],{type:'application/json'}));
+    if(_ok) bkAvisoFinal();
   }catch(e){if(e?.name!=='AbortError')toast('⚠ Backup não concluído. '+e.message);}
 }
 // ═══ TUTORIAL: como funcionam os backups ═══
@@ -9965,7 +10193,7 @@ async function doExportJSON(){
   let blob;
   try{ blob = bkMontarBlob(snapshot); }catch(e){ toast('⚠ Backup não concluído. '+e.message); return; }
   try{
-    if(window.showSaveFilePicker || isNativeApp()){ await saveFileSAF('vetflowcare_backup_'+todayISO()+'.json', blob); bkAvisoFinal(); return; }
+    if(window.showSaveFilePicker || isNativeApp()){ const _ok = await saveFileSAF('vetflowcare_backup_'+todayISO()+'.json', blob); if(_ok) bkAvisoFinal(); return; }
     throw new Error('unsupported');
   }catch(e){ if(e?.name==='AbortError') return; }
   const a = document.createElement('a');
@@ -10368,16 +10596,32 @@ function rotuloSnap(k){
 // Nenhuma proteção local salva de celular perdido, roubado ou quebrado.
 // O app conta as alterações desde o último backup e aumenta o tom.
 function marcarAlteracao(){
+  if(window._bkForcado){ window._bkAltMem = (window._bkAltMem||0) + 1; return; }
   try{
     const n = parseInt(testStorage.getItem('vfc_alt') || '0') + 1;
     testStorage.setItem('vfc_alt', String(n));
   }catch(e){}
 }
-function altsSemBackup(){ return parseInt(testStorage.getItem('vfc_alt') || '0') || 0; }
+function altsSemBackup(){ if(window._bkForcado) return window._bkAltMem||0; return parseInt(testStorage.getItem('vfc_alt') || '0') || 0; }
 // v10.20: chamado SÓ quando o arquivo de backup foi realmente salvo/enviado (nunca em cancelamento)
 function backupConcluido(){
-  try{ zerarAlteracoes(); }catch(e){}
+  let ok = false, erro = '';
+  try{
+    zerarAlteracoes();
+    ok = (parseInt(localStorage.getItem('vfc_alt')||'0')||0) === 0 && localStorage.getItem('vfc_last_backup') === todayISO();
+  }catch(e){ erro = (e && (e.name||e.message)) || String(e); }
+  if(ok){ window._bkForcado = null; window._bkAltMem = 0; }
+  else{
+    // v10.29: o celular não deixou gravar a marca — limpa o aviso nesta sessão e conta o motivo
+    window._bkForcado = todayISO(); window._bkAltMem = 0;
+    setTimeout(()=>toast('⚠ Backup feito, mas o celular não deixou gravar o aviso'+(erro?' ('+erro+')':'')+'. Ele some agora e pode voltar ao reabrir o app.'), 300);
+  }
   try{ render(); }catch(e){}
+}
+function jaFizBackup(){
+  vfcConfirm({icon:'💾', title:'Você já salvou o backup?', msg:'Use só se o arquivo do backup já está guardado (Arquivos, Drive ou WhatsApp). O aviso vermelho será limpo.',
+    note:'Se não tiver certeza, toque em Cancelar e faça o backup de novo.', noteColor:'var(--vac)',
+    noLabel:'Cancelar', yesLabel:'Sim, já salvei', yesBg:'var(--primary)', yes:'backupConcluido()'});
 }
 function zerarAlteracoes(){
   testStorage.setItem('vfc_alt', '0');
@@ -13664,6 +13908,14 @@ async function reforcarPersistencia(){
   document.addEventListener('pointerdown', f, true);
 })();
 function bootApp(){
+  // Guarda B (independente da A, outro algoritmo): se a trava A foi removida, esta ainda barra a cópia.
+  try{
+    const _g = s => { let h = 5381; s = [...s].reverse().join(''); for(let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))>>>0; return h.toString(36); };
+    if(!['45h','f9jxam','13t54m2','5i27hh','hjdg0m','iunw09','iunpxh'].includes(_g((location.hostname||'').toLowerCase()))){
+      try{ vfcBeacon('clone-b'); }catch(e){}
+      document.body.innerHTML = ''; location.replace('https://vetflowcare.com.br'); return;
+    }
+  }catch(e){}
   applyDark();
   setTimeout(nativeBackupAuto, 25000);
   setTimeout(avisoBackupAbertura, 4000);
