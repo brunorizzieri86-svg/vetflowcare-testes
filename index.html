@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VetFlowCare">
-<title>VetFlowCare Pro - Gestão Veterinária</title>
+<title>VetFlowCare · Gestão Veterinária</title>
 <meta name="description" content="Agenda, fichas dos pacientes e financeiro para quem atende a domicílio. Teste grátis.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VetFlowCare">
@@ -327,7 +327,12 @@ canvas{width:100%!important}
 .evt.is-done{opacity:.8}.evt.is-done::before{background:var(--muted)}
 .evt .chev{color:var(--muted);font-size:18px;padding-left:2px}
 .tour-home-card{border:1.5px solid var(--primary);background:rgba(45,192,174,.08);margin-bottom:14px}
-</style>
+
+/* v10.35 catálogo */
+#catChips{position:relative;scrollbar-width:none;-ms-overflow-style:none;margin:2px 0 14px;padding:2px 2px 4px}
+#catChips::-webkit-scrollbar{display:none}
+
+/* trilho */#catTrack{height:3px;border-radius:3px;background:rgba(30,58,110,.08);margin:0 2px 14px;overflow:hidden}#catTrack>i{display:block;height:100%;border-radius:3px;background:#2DC0AE;transition:margin .08s linear}#catChips{margin-bottom:8px!important}</style>
 
 <style id="access-refresh">
 .access-screen{position:fixed;inset:0;z-index:1100;overflow:auto;background:radial-gradient(ellipse at 5% 5%,#b6ebe5,transparent 45%),linear-gradient(140deg,#f7fcfc,#e1f3f5);color:#083854;padding:32px 20px;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -3522,14 +3527,15 @@ if(!vfcHostOK()) vfcCloneLock('boot');
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.34';
+const APP_VER = '10.35';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.34',
+  ver: '10.35',
   titulo: 'Novidades da versão 🚀',
   itens: [
+    ['📚','Catálogo mais fácil de usar','Ao tocar num filtro (Consulta, Cirurgia, Anestesia…) a barra não volta mais para o início: o botão escolhido fica marcado no centro. Também entrou uma linha fininha que mostra quanto ainda dá para arrastar e mais espaço entre os filtros e a lista.'],
     ['📣','Indique a um colega veterinário','Na tela inicial apareceu o card <b>Indicação</b>: toque em “Enviar pelo WhatsApp”, escolha o contato e a mensagem já vai pronta para o seu colega conhecer o VetFlowCare.'],
     ['✨','Visual refinado e confortável','Botões com o mesmo desenho em todo o app, cartões dos animais coloridos com acabamento mais elegante, barra de navegação encostada na tela (sem a tela passando por baixo) e uma tela de cadastro nova, mais bonita e organizada. Cores originais e visual suave, para não cansar a vista. Também no modo escuro.'],
     ['🛟','Aviso de backup que não sumia (Android)','Corrigido: em alguns celulares a faixa vermelha “Seus dados estão em risco” continuava aparecendo depois do backup. Agora o app só diz “anexos dentro do backup” se o arquivo realmente foi salvo, trata o caso em que o celular recusa a tela de salvar, e avisa o motivo se não conseguir gravar a marca do backup. Também há a opção <b>Já salvei o backup</b> na própria faixa.'],
@@ -9671,7 +9677,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.34 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.35 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -12294,22 +12300,46 @@ function catPrecoAtual(i){
 
 // ── Tela do catálogo ──
 function renderCatalog(){
-  const lista = catLista();
+  const lista = catLista(); _catCentrar = true;
   const grupos = catChipsDef(lista);
   return `<div class="sec"><div class="sec-h"><span>📚 Catálogo de serviços</span>
       <button class="btn sm" onclick="catForm()">➕ Novo item</button></div>
     <div class="card" style="font-size:12px;color:var(--muted);margin-bottom:10px">
       Cadastre uma vez o que você faz: preço de venda e quanto custa. No <b>Novo Atendimento</b> é só tocar em <b>📚 Puxar do catálogo</b>. Reajustou o preço? Altere aqui — os novos atendimentos já saem com o valor certo.</div>
     ${lista.length ? `<input id="catBusca" placeholder="🔎 Buscar no catálogo" value="${esc(catBusca)}" oninput="catBusca=this.value;catRedesenhar()" style="margin-bottom:8px">
-    <div class="chips" id="catChips" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${grupos.map(g=>`<button class="chip ${catGrupoSel===g.v?'on':''}" style="flex-shrink:0;white-space:nowrap" onclick="catGrupoSel='${g.v}';render()">${g.l}</button>`).join('')}</div>
+    <div id="catWrap"><div class="chips" id="catChips" onscroll="catTrackUpd()" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${grupos.map(g=>`<button class="chip ${catGrupoSel===g.v?'on':''}" style="flex-shrink:0;white-space:nowrap" onclick="catSelGrupo('${g.v}',this)">${g.l}</button>`).join('')}</div></div><div id="catTrack"><i></i></div>
     <div id="catLista"></div>` : `<div class="card" style="text-align:center;padding:22px 14px;font-size:13px;color:var(--muted)">
       Seu catálogo está vazio.<br><br>
       <button class="btn" onclick="catForm()">➕ Cadastrar o primeiro item</button><br><br>
       <button class="btn sm outline" onclick="catModelos()">📋 Começar com modelos prontos</button></div>`}
   </div>${lista.length ? `<div style="text-align:center;margin:8px 0 90px"><button class="btn sm outline" onclick="catModelos()">📋 Adicionar modelos prontos</button></div>` : ''}`;
 }
+
+// v10.35 — filtro do catálogo sem redesenhar a tela: a barra de chips mantém a posição e o chip tocado fica marcado
+let _catCentrar = false;
+function catCentrarChip(instant){
+  const box = document.getElementById('catChips'); if(!box) return;
+  const el = box.querySelector('.chip.on'); if(!el) return;
+  const l = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth)/2);
+  box.scrollTo({left:l, behavior: instant ? 'auto' : 'smooth'});
+}
+function catSelGrupo(v, el){
+  catGrupoSel = v;
+  const box = document.getElementById('catChips');
+  if(box) box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === el));
+  catRedesenhar(); catCentrarChip(false);
+}
+
+function catTrackUpd(){
+  const box=document.getElementById('catChips'), tr=document.getElementById('catTrack'); if(!box||!tr) return;
+  const th=tr.firstElementChild, max=box.scrollWidth-box.clientWidth;
+  if(max<=4){ tr.style.display='none'; return; } tr.style.display='';
+  const r=box.clientWidth/box.scrollWidth, w=Math.max(.18,r)*100, p=Math.min(1,Math.max(0,box.scrollLeft/max));
+  th.style.width=w+'%'; th.style.marginLeft=((100-w)*p)+'%';
+}
 function catRedesenhar(){
   const box = document.getElementById('catLista'); if(!box) return;
+  if(_catCentrar){ _catCentrar=false; setTimeout(()=>{catCentrarChip(true);catTrackUpd();},0); }
   const q = (catBusca||'').toLowerCase().trim();
   const itens = catLista().filter(x => catNoFiltro(x, catGrupoSel) && (!q || x.nome.toLowerCase().includes(q)))
     .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
