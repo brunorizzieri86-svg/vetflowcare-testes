@@ -3602,15 +3602,15 @@ if(!vfcHostOK()) vfcCloneLock('boot');
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.38';
+const APP_VER = '10.39';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.38',
+  ver: '10.39',
   titulo: 'Novidades da versão 🚀',
   itens: [
-    ['✅','Atendimento feito sai das pendências','Ao preencher o prontuário, o atendimento é finalizado na hora. Os que você já tinha preenchido e continuavam pendentes foram acertados.'],
+    ['📅','Consulta feita sai da tela inicial e continua na Agenda','Preencheu o prontuário ou marcou o pagamento como recebido? Ela sai sozinha da primeira tela. Na Agenda, continua no dia dela: é só tocar para abrir.'],
     ['🩺','Novo Atendimento em 5 passos','Os campos são os mesmos, agora divididos e explicados: atendimento, serviços, pagamento, prontuário e retorno.'],
     ['🧾','Orçamento direto na ficha','Na aba <b>Orçam.</b> do paciente, toque em <b>Novo orçamento</b>. Ele já abre com o animal escolhido.'],
     ['🐾','Ficha com o nome em destaque','Espécie e tutor ficam logo abaixo do nome. Raça, sexo, peso e idade aparecem em um quadro fácil de ler.'],
@@ -5400,7 +5400,8 @@ function markPaid(kind, id){
   }
   else if(kind==='avulso'){ r.status='pago'; r.paidAt = todayISO(); }
   else { r.payStatus='pago'; r.paidAt = todayISO(); }
-  save(); render(); toast('✅ Pagamento recebido!');
+  const _fim = kind !== 'avulso' && finalizarPorPagamento(r.__parc ? r.a : r);
+  save(); render(); toast(_fim ? '✅ Pagamento recebido e atendimento finalizado!' : '✅ Pagamento recebido!');
 }
 function undoPaid(kind, id){
   const r = findRec(kind, id); if(!r) return;
@@ -7437,7 +7438,7 @@ function executarBusca(q){
           <div style="font-size:22px">${petEmoji(pet)}</div>
           <div style="flex:1">
             <div style="font-weight:800;color:#fff;font-size:13px">${hl(a.title||'Atendimento')}</div>
-            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">${hl(pet.name)} · ${d}${a.done?` · <span style="color:#22C55E">✓ Concluído</span>`:''}</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px">${hl(pet.name)} · ${d}</div>
             ${a.record?`<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${hl(a.record.slice(0,80))}</div>`:''}
           </div>
           <div style="color:rgba(255,255,255,.3);font-size:18px">›</div>
@@ -7557,9 +7558,12 @@ function evtRow(e){
   const t = TYPE_CFG[e.type] || TYPE_CFG.vet;
   const tp = `<span class="tp">${t.label}</span>`;
   const style = `--evc:${t.c};--evb:${t.bg}`;
-  if(e.done){
-    const d = e.due ? fmtDate(e.due) : '';
-    return `<div class="evt is-done" style="${style}"><div class="ic">${t.emo}</div><div class="tx">${tp}<div class="t1">${e.emo||'🐾'} ${esc(e.pet)} — ${esc(e.title)}</div><div class="t2">${d} <span class="sp done">✓ Concluído</span></div></div></div>`;
+  if(e.done){   // v10.39: consulta já feita aparece como qualquer outra — sem selo — e o toque abre o atendimento
+    const id = e.id.slice(2), ab = `${e.phone?'openPhoneForm':'openApptForm'}('${e.petId}','${id}')`;
+    return `<div class="evt" style="${style}"><div class="ic" onclick="${ab}">${t.emo}</div>
+      <div class="tx" onclick="${ab}">${tp}<div class="t1">${e.emo||'🐾'} ${esc(e.pet)} — ${esc(e.title)}</div><div class="t2">${e.due ? fmtDate(e.due) : ''}${e.time?' às '+esc(e.time):''}</div></div>
+      <button class="btn sm outline" style="padding:5px 8px;flex-shrink:0" onclick="event.stopPropagation();${ab}" title="Abrir">✏️</button>
+      <button class="btn sm dangero" style="padding:5px 8px;flex-shrink:0" onclick="event.stopPropagation();delApptAgenda('${e.petId}','${id}')" title="Excluir">🗑</button></div>`;
   }
   const od = e.daysLeft<0, today = e.daysLeft===0 || (e.due===todayISO() && e.type==='medication');
   const sp = od ? `<span class="sp od">⚠ ${Math.abs(e.daysLeft)}d de atraso</span>` : today ? `<span class="sp today">Hoje</span>` : `<span class="sp soon">em ${e.daysLeft}d</span>`;
@@ -9657,7 +9661,7 @@ function renderCalendar(){
         const k = dt.getDate();
         if(!(byDay[k]||[]).some(e=>e.id==='a-'+a.id))
           (byDay[k]=byDay[k]||[]).push({petId:pet.id,pet:pet.name,emo:petEmoji(pet),
-            id:'a-'+a.id,type:'vet',title:a.title,due:a.date,daysLeft:daysUntil(a.date),priority:'done',done:true});
+            id:'a-'+a.id,type:'vet',title:a.title,due:a.date,time:a.time||'',phone:a.phone,daysLeft:daysUntil(a.date),priority:'done',done:true});
       }
     });
   });
@@ -9668,13 +9672,14 @@ function renderCalendar(){
     const isSel = d===calSelDay;
     const de = (byDay[d]||[]).filter(e=>calTypeOk(e));
     const hasOD = de.some(e=>e.priority==='overdue');
-    const kinds = ['vaccine','vet','medication','pay'].filter(k=>de.some(e=>!e.done && e.type===k));
-    if(de.some(e=>e.done)) kinds.push('done');
+    const kinds = ['vaccine','vet','medication','pay'].filter(k=>de.some(e=>e.type===k));
     grid += `<button class="cal-day ${isToday?'today':''} ${isSel?'sel':''} ${hasOD?'od':''}" onclick="calSelect(${d})">${d}
       <div class="dots">${kinds.slice(0,4).map(k=>`<i class="t-${k}"></i>`).join('')}</div></button>`;
   }
-  const sel = calSelDay ? [...(byDay[calSelDay]||[])].filter(calTypeOk).sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.daysLeft-b.daysLeft) : evts.filter(e=>e.daysLeft>=0 && calTypeOk(e)).slice(0,6);
-  const cnt = k => Object.values(byDay).flat().filter(e=>!e.done && e.type===k).length;
+  // v10.39: as consultas de hoje já feitas continuam na lista
+  const hojeFeitas = (y===now.getFullYear() && m===now.getMonth() ? byDay[now.getDate()]||[] : []).filter(e=>e.done && calTypeOk(e));
+  const sel = calSelDay ? [...(byDay[calSelDay]||[])].filter(calTypeOk).sort((a,b)=>a.daysLeft-b.daysLeft) : [...hojeFeitas, ...evts.filter(e=>e.daysLeft>=0 && calTypeOk(e)).slice(0,6)];
+  const cnt = k => Object.values(byDay).flat().filter(e=>e.type===k).length;
   const chips = [['all','Todos',''],['vaccine','Vacina',cnt('vaccine')],['vet','Atendimento',cnt('vet')],['medication','Medicação',cnt('medication')],['pay','Pagamento',cnt('pay')]]
     .map(([k,l,n])=>`<button class="cal-chip ${k==='all'?'':'t-'+k} ${calTypeFilter===k?'on':''}" onclick="calSetType('${k}')">${k==='all'?'':'<i></i>'}${l}${n!==''?` <b>${n}</b>`:''}</button>`).join('');
   // "top" = calendário, botões de ação e o rótulo "Próximos eventos" — fica fixo no topo.
@@ -10040,7 +10045,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.38 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.39 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -12279,11 +12284,13 @@ function recalcParcelas(){
 }
 // ═══ v10.38 — quando um atendimento está FINALIZADO ═══
 // Passado: sempre. Futuro: nunca. Hoje: se já estava, se tem prontuário ou se o veterinário confirmar.
+// v10.39: recebeu o pagamento (inteiro ou uma parcela) de um atendimento de hoje ou passado: está feito
+function finalizarPorPagamento(a){ if(a && !a.done && a.date && a.date <= todayISO()){ a.done = 1; return true; } return false; }
 function apptFinalizado(date, record, antes){ const h = todayISO(); return date < h ? 1 : date > h ? 0 : (record || antes) ? 1 : 0; }
 // Atendimentos preenchidos em versões antigas ficavam pendentes: acerta sozinho, sem mexer em mais nada
 function acertarFinalizados(){
   let n = 0; const h = todayISO();
-  (DB.pets||[]).forEach(p => (p.appointments||[]).forEach(a => { if(!a.done && a.date && a.date <= h && (a.record||'').trim()){ a.done = 1; n++; } }));
+  (DB.pets||[]).forEach(p => (p.appointments||[]).forEach(a => { if(!a.done && a.date && ((a.date <= h && (a.record||'').trim()) || (a.date < h && apptRecebido(a)))){ a.done = 1; n++; } }));
   if(n) save(); return n;
 }
 // Preencheu um atendimento novo, mas havia um agendado esperando: oferece finalizar o agendado
@@ -12363,9 +12370,10 @@ function saveAppt(petId, force){
   // v10.38: já foi feito? (antes, só contava como finalizado no dia seguinte e com prontuário)
   const _antes = window._apptEdit ? pet.appointments.find(x=>x.id===window._apptEdit) : null;
   let feito = apptFinalizado(date, val('fPRecord'), _antes && _antes.done);
+  if(!feito && date === todayISO() && valor > 0 && payStatus === 'pago') feito = 1;   // já recebeu: não precisa perguntar
   if(!feito && date === todayISO() && valor > 0){
     if(window._apptFeito == null){
-      vfcConfirm({icon:'🩺', title:'Este atendimento já foi feito?', msg:'Se já foi, ele sai das pendências. Se ainda vai acontecer, continua na agenda.',
+      vfcConfirm({icon:'🩺', title:'Este atendimento já foi feito?', msg:'O pagamento ainda está em aberto. Se o atendimento já aconteceu, ele sai das pendências da tela inicial.<br><br>Se não, ele finaliza sozinho quando você marcar o pagamento como <b>Recebido</b>.',
         noLabel:'Ainda não', no:`window._apptFeito=0;saveAppt('${petId}',${force?1:0})`, yesLabel:'✓ Sim, finalizar', yesBg:'var(--primary)', yes:`window._apptFeito=1;saveAppt('${petId}',${force?1:0})`});
       return;
     }
