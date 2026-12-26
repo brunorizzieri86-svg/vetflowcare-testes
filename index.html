@@ -705,6 +705,39 @@ nav button{min-width:0}
 @media(max-height:600px){#splash.reg-single{justify-content:flex-start}#splash.reg-single .reg-card{padding:18px 18px}}
 
 </style>
+<script>/* v10.37 — SOCORRO: roda sozinho, antes e separado do app. Se o app não abrir, explica e deixa baixar os dados. */
+(function(){
+  var erro='',pronto=0,K='vetflowcare_v5';
+  addEventListener('error',function(e){if(!erro&&e.message)erro=String(e.message)});
+  function abriu(){return window._vfcAbriu||document.querySelector('#appHeader:not(.hidden),#petHero:not(.hidden),.access-screen,#lgpdGate,#regNome,#modals2 .modal,#modals .modal')}
+  function lerBanco(cb){var fim=0,f=function(v){if(!fim){fim=1;cb(v||[])}};setTimeout(f,6000);try{var r=indexedDB.open('vetflowcare');r.onupgradeneeded=function(){try{r.transaction.abort()}catch(e){}};r.onerror=function(){f()};r.onsuccess=function(){try{var q=r.result.transaction('mirror').objectStore('mirror').getAll();q.onsuccess=function(){f(q.result);r.result.close()};q.onerror=function(){f()}}catch(e){f()}}}catch(e){f()}}
+  function lerCofre(cb){try{if(!window.caches)return cb();caches.open('vfc-cofre').then(function(c){return c.match('./__vfc_cofre__')}).then(function(r){return r?r.json():null}).then(cb,function(){cb()})}catch(e){cb()}}
+  function serve(raw){try{var o=JSON.parse(raw);return o&&!o.__princ&&((o.__enc&&o.ct)||Array.isArray(o.pets))?o:null}catch(e){return null}}
+  function baixar(){var b=document.getElementById('vfcSocBaixar');b.textContent='Procurando…';
+    lerBanco(function(l){lerCofre(function(c){
+      var melhor=serve(localStorage.getItem(K)),at='';
+      if(!melhor)l.concat(c||[]).forEach(function(x){var o=x&&serve(x.raw);if(o&&String(x.at)>at){melhor=o;at=String(x.at)}});
+      if(!melhor){var cru=localStorage.getItem(K);b.textContent=cru?'Baixar cópia dos meus dados':'Nenhuma cópia encontrada';if(!cru)return;salva(cru,'vetflowcare_resgate.json');return}
+      b.textContent='Baixar cópia dos meus dados';
+      if(melhor.__enc)salva(JSON.stringify({__vfcbak:2,auth:JSON.stringify(melhor.__auth),blob:JSON.stringify({__enc:1,iv:melhor.iv,ct:melhor.ct})}),'vetflowcare_socorro.vfcbak');
+      else salva(JSON.stringify(melhor),'vetflowcare_socorro.json');
+    })})}
+  function salva(t,n){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/octet-stream'}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+  function tela(){if(document.getElementById('vfcSocorro'))return;var d=document.createElement('div');d.id='vfcSocorro';
+    d.style.cssText='position:fixed;inset:0;z-index:99999;background:#F2F7F9;display:flex;align-items:center;justify-content:center;padding:22px;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1A2F5A;overflow:auto';
+    var bt='display:block;width:100%;border-radius:14px;padding:15px;font-size:15.5px;font-weight:700;margin-top:10px;cursor:pointer;';
+    d.innerHTML='<div style="background:#fff;border:1px solid #DCE8EC;border-radius:22px;padding:28px 22px;max-width:380px;width:100%;text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:#E4F4F1;color:#168B7D;margin:0 auto 14px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.7 7 9.5 4.1-1.8 7-5.1 7-9.5V6zM9 12l2.2 2.2L15.2 10"/></svg></div><b style="font-size:20px">O app não abriu direito</b><p style="font-size:14.5px;line-height:1.5;color:#52637B;margin:8px 0 16px">O app não apagou nada: seus dados ficam guardados neste aparelho. Confira a internet e tente de novo.<br><b>Não limpe os dados do navegador.</b></p><button id="vfcSocTentar" style="'+bt+'background:#168B7D;color:#fff;border:0">Tentar de novo</button><button id="vfcSocBaixar" style="'+bt+'background:#fff;color:#168B7D;border:1.5px solid #9BD3CB">Baixar cópia dos meus dados</button><a href="https://wa.me/5511912659906?text='+encodeURIComponent('Olá! O VetFlowCare não abriu no meu aparelho. '+(erro?'Detalhe: '+erro.slice(0,120):''))+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;color:#52637B;font-size:13.5px">Falar com o suporte</a></div>';
+    (document.body||document.documentElement).appendChild(d);
+    document.getElementById('vfcSocTentar').onclick=function(){location.reload()};document.getElementById('vfcSocBaixar').onclick=baixar}
+  var iv=setInterval(function(){
+    var s=document.getElementById('vfcSocorro');
+    if(abriu()){if(s)s.remove();clearInterval(iv);return}
+    if(document.readyState!=='complete')return;
+    pronto++;
+    if((erro&&pronto>=8)||pronto>=22)tela();
+  },500);
+})();
+</script>
 <script>const testStorage=(()=>{const raw=window.localStorage,prefix='';const keys=()=>Object.keys(raw).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));const api={getItem:k=>raw.getItem(prefix+k),setItem:(k,v)=>raw.setItem(prefix+k,v),removeItem:k=>raw.removeItem(prefix+k),clear:()=>keys().forEach(k=>raw.removeItem(prefix+k)),key:i=>keys()[i]||null};return new Proxy({},{get:(_,k)=>k==='length'?keys().length:api[k],ownKeys:keys,getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});})();</script><script data-bundled="ui-updates.js">
 /* Referências oficiais recebidas: arte intacta e controles HTML sobrepostos. */
 // Mostra o erro de validação do cadastro diretamente no campo (borda vermelha + foco), em vez de
@@ -3371,6 +3404,25 @@ nav button:active{transform:scale(.9)}
 .srow.novo{animation:vfcNovo 1.4s ease}
 @keyframes vfcNovo{0%{background:rgba(45,192,174,.35)}100%{background:transparent}}
 </style>
+<style>.rxsub{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+.rxf>label,.rxf .rx2 label,.rxf .rxdt label{font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:700;color:var(--text);margin:16px 0 6px}
+.rxf .rxg{font-size:17px;font-weight:800;margin:20px 0 1px}.rxleg{font-size:12.5px;line-height:1.45;color:var(--muted);margin:6px 0 0}.rxg+.rxleg{margin-bottom:8px}
+.rxpac{background:#1E3A6E;color:#fff;border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}.rxpac small{font-size:11px;font-weight:700;letter-spacing:.6px;opacity:.8}.rxpac b{font-size:21px;line-height:1.2}.rxpac span{font-size:13.5px;opacity:.92}
+.rxpac.b{flex-direction:row;align-items:center;gap:12px;padding:11px 14px}.rxpac.b i{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:23px;flex:none;overflow:hidden}.rxpac.b i img{width:100%;height:100%;object-fit:cover}.rxpac.b div{min-width:0;display:flex;flex-direction:column}.rxpac.b b{font-size:18px}.rxpac.b span{font-size:13px}
+.rx2{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}.rxf .rx2 select{font-size:14.5px;padding-left:12px}.rxf .rx2 input{padding:0 9px;font-size:14.5px}.rx2 label{margin-bottom:6px}.rxf select,.rxf input[type=date]{height:50px;padding:0 12px;font-size:15.5px;width:100%}.rxf select{appearance:none;-webkit-appearance:none;padding-right:28px;text-overflow:ellipsis}.rxsel{position:relative}.rxsel::after{content:'';position:absolute;right:14px;top:50%;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.rxav{display:flex;gap:10px;background:#EEF7F5;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:13px;line-height:1.5;color:#33466A}.rxav[hidden]{display:none}.rxav svg{flex:none;color:#168B7D;margin-top:-1px}.rxav button{background:none;color:#168B7D;font-weight:700;text-decoration:underline;padding:0;font-size:13px}.rxav.at{background:#FFF3EC}.rxav.at svg{color:#C4572B}
+.rxseg{display:flex;gap:4px;background:#E4F1EF;border-radius:14px;padding:4px}.rxseg button{flex:1;min-height:46px;border-radius:11px;background:transparent;color:#4B5D78;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px 8px}.rxseg button.on{background:#fff;color:#168B7D;font-weight:800;box-shadow:0 1px 4px rgba(20,40,77,.14)}
+.rxdt{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}.rxf .rxdt label{margin:0}.rxf .rxdt input{width:176px;height:46px}
+.rxbox{border:1.5px solid #9BD3CB;border-radius:18px;overflow:hidden;background:var(--surface)}.rxbox:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px rgba(45,192,174,.13)}.rxf .rxbox>textarea{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:14px 16px;display:block;resize:none;line-height:1.5}
+.rxf .voice-tools{margin:0;border:0;border-top:1px solid #CFE7E3;border-radius:0;background:#F6FBFA;padding:12px}.rxf .voice-actions{display:grid;grid-template-columns:1fr 1.9fr;gap:8px}.rxf .voice-engine-group{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}.rxf .voice-actions>.btn,.rxf .voice-engine-group .btn{padding:0 6px;min-height:44px;font-size:13.5px;white-space:normal;line-height:1.2;width:100%}
+.rxf .voice-actions>.btn{background:#17907F!important;color:#fff!important;border-color:#17907F!important}.rxf .voice-engine-group .btn[aria-pressed="true"]{background:#DDF3EF!important;color:#0F6F63!important;border-color:#2DC0AE!important;box-shadow:none!important}
+.rxf .voice-actions>span[role=status]{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.rxf .voice-actions>span[role=status]::before{content:"";width:9px;height:9px;border-radius:50%;background:#2DB37A;flex:none}
+.rxdit summary{font-size:12.5px!important;font-weight:600!important;color:#168B7D;padding:8px 0 0!important}.rxdit p{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:6px}
+.rxobs{margin-top:16px;border:1.5px solid var(--border);border-radius:16px;padding:0 14px}.rxobs summary{display:flex;align-items:center;gap:11px;padding:12px 0;cursor:pointer;list-style:none;color:var(--muted)}.rxobs summary::-webkit-details-marker{display:none}.rxobs summary span{flex:1}.rxobs summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0}.rxobs[open] summary::after{transform:rotate(225deg);margin-top:4px}.rxobs b{display:block;font-size:14px;color:var(--text)}.rxobs small{font-size:12.5px}.rxobs textarea{margin-bottom:14px}
+.modal .mf:has(.rxok){flex-wrap:nowrap}.modal .mf .btn.rxok{flex:1.7 1 0;gap:8px;white-space:nowrap;padding:12px 10px}.modal .mf:has(.rxok) .btn.gray{flex:1 1 0;padding:12px 8px}.rxf .voice-engine-group .btn:not([aria-pressed="true"]) .pt{display:none}.rxf .voice-actions .btn{gap:6px}
+@media(max-width:350px){.rxf .voice-actions>.btn,.rxf .voice-engine-group .btn{font-size:12.5px;padding:0 3px}.rxf .voice-tools{padding:10px 8px}.rx2{grid-template-columns:1fr}.rxf .rx2>div+div label{margin-top:0}.rxseg.s button{flex-direction:column;gap:2px;font-size:13px}}
+body.dark .rxav{background:#16324A;color:#D5E4EE}body.dark .rxav svg,body.dark .rxav button,body.dark .rxdit summary{color:#7FE8DB}body.dark .rxav.at{background:#4A2C22;color:#FFE3D6}body.dark .rxav.at svg,body.dark .rxav.at button{color:#FFB59B}body.dark .rxseg{background:#13213A}body.dark .rxseg button{color:#9FB2C8}body.dark .rxseg button.on{background:#2A3D5C;color:#7FE8DB}body.dark .rxbox{border-color:#2F5F66}body.dark .rxf .voice-tools{background:#16253D;border-color:#2A3D5C}body.dark .rxf .voice-engine-group .btn[aria-pressed="true"]{background:#1C4A4C!important;color:#9FF0E5!important}body.dark .rxpac{background:#2A4A82}
+</style>
 </head>
 <body>
 
@@ -3527,14 +3579,19 @@ if(!vfcHostOK()) vfcCloneLock('boot');
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.35';
+const APP_VER = '10.37';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.35',
+  ver: '10.37',
   titulo: 'Novidades da versão 🚀',
   itens: [
+    ['📝','Receituário novo','Tipo e assinatura agora são escolhidos com um toque, e cada opção explica o que faz. A assinatura pode ser <b>Imagem</b> ou <b>ICP-Brasil + Imagem</b>.'],
+    ['🛡️','Seus dados ainda mais protegidos','O app guarda mais cópias de segurança no aparelho e recupera sozinho se algo der errado. Continue fazendo o backup para fora do celular.'],
+    ['🗄️','Seu histórico pode crescer à vontade','O app agora guarda atendimentos e prontuários em um espaço muito maior do aparelho. Tudo continua funcionando sem internet e com a mesma senha.'],
+    ['🕘','Data certa também à noite','Entre 21h e meia-noite alguns registros podiam sair com a data do dia seguinte. Corrigido.'],
+    ['⚡','Mais rápido com muitos pacientes','Início, Pacientes, Alertas e Financeiro abrem mais depressa. Em listas longas, toque em <b>Mostrar mais</b>.'],
     ['📚','Catálogo mais fácil de usar','Ao tocar num filtro (Consulta, Cirurgia, Anestesia…) a barra não volta mais para o início: o botão escolhido fica marcado no centro. Também entrou uma linha fininha que mostra quanto ainda dá para arrastar e mais espaço entre os filtros e a lista.'],
     ['📣','Indique a um colega veterinário','Na tela inicial apareceu o card <b>Indicação</b>: toque em “Enviar pelo WhatsApp”, escolha o contato e a mensagem já vai pronta para o seu colega conhecer o VetFlowCare.'],
     ['✨','Visual refinado e confortável','Botões com o mesmo desenho em todo o app, cartões dos animais coloridos com acabamento mais elegante, barra de navegação encostada na tela (sem a tela passando por baixo) e uma tela de cadastro nova, mais bonita e organizada. Cores originais e visual suave, para não cansar a vista. Também no modo escuro.'],
@@ -3750,7 +3807,9 @@ function makeDevId(){
   }
   return out;
 }
-const todayISO = () => new Date().toISOString().slice(0,10);
+// v10.36: data pelo relógio do aparelho. Antes usava o horário de Londres e, das 21h à meia-noite, o app achava que já era amanhã.
+const isoLocal = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayISO = () => isoLocal(new Date());
 
 let DB = loadDB();
 let currentTab = 'home';
@@ -3798,12 +3857,13 @@ function loadDB(){
     if(raw){
       try{
         const parsed = JSON.parse(raw);
+        if(parsed && parsed.__princ){ window._PRINC = true; window._LOCKED = true; return defaultDB(); }  // v10.36: histórico na gaveta grande
         if(parsed && parsed.__enc){ window._LOCKED = true; return defaultDB(); }
         return migrate(parsed);
       }catch(err){
         // Dados ilegíveis: preserva TUDO num resgate antes de qualquer coisa
-        testStorage.setItem('vetflowcare_rescue', raw);
-        window._RESCUE = true;
+        window._RESCUE = true; window._rescueRaw = raw;   // v10.37: marca ANTES de tentar gravar; com a memória cheia, a linha de baixo falhava e o app seguia como se estivesse vazio
+        try{ testStorage.setItem('vetflowcare_rescue', raw); window._rescueOk = true; }catch(e){ console.warn('resgate não coube', e); }
         console.warn('DB corrompido — resgate salvo', err);
         return defaultDB();
       }
@@ -3823,7 +3883,7 @@ function loadDB(){
 
 function migrate(d){
   const base = defaultDB();
-  d = Object.assign(base, d);
+  d = Object.assign(base, arrumarDados(d));
   d.vet = Object.assign(defaultDB().vet, d.vet||{});
   d.settings = Object.assign(defaultDB().settings, d.settings||{});
   d.license = Object.assign(defaultDB().license, d.license||{});
@@ -3963,7 +4023,8 @@ function tutorName(pet){ const t = tutorOf(pet); return t ? t.name : (pet.tutor|
 
 // Persistência (com suporte a criptografia — ver módulo Segurança)
 let _saveTimer = null;
-function save(){ clearTimeout(_saveTimer); _saveTimer = setTimeout(persistDB, 80); }
+let _savePend = false;
+function save(){ _savePend = true; clearTimeout(_saveTimer); _saveTimer = setTimeout(persistDB, 80); }
 let _storageQueue=Promise.resolve();
 function queueStorage(fn){const job=_storageQueue.then(fn,fn);_storageQueue=job.catch(()=>{});return job;}
 // v10.15: textos enormes (fotos, logo, assinatura, certificado) saem da "gaveta" pequena (localStorage, ~2,5 MB no celular)
@@ -3992,40 +4053,213 @@ function hidratarGrandes(){
   _hidrP.then(()=>{_hidrP=null;},()=>{_hidrP=null;});
   return _hidrP;
 }
+// ═══════════ v10.37 — SEGURO DE DADOS: nada é apagado, trocado ou escondido sem antes existir outra cópia ═══════════
+function comPrazo(p, ms, nome){ return new Promise((res, rej) => { const t = setTimeout(() => { const e = new Error(nome||'o armazenamento não respondeu'); e.name = 'TimeoutError'; rej(e); }, ms); Promise.resolve(p).then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); }); }
+// Terceira cópia: fica no "cofre" do modo offline (Cache Storage), separado do localStorage e do IndexedDB.
+const COFRE = 'vfc-cofre', COFRE_URL = './__vfc_cofre__';
+let _cofPend = false;
+async function cofreGravar(raw){
+  if(!window.caches || !raw || raw.length < 200) return false;
+  const c = await caches.open(COFRE);
+  await c.put(COFRE_URL, new Response(JSON.stringify({raw, at:new Date().toISOString(), ver:APP_VER, sig:assinaturaDB()}), {headers:{'Content-Type':'application/json'}}));
+  window._cofEm = Date.now(); _cofPend = false; return true;
+}
+async function cofreLer(){ try{ if(!window.caches || !await caches.has(COFRE)) return null; const r = await (await caches.open(COFRE)).match(COFRE_URL); return r ? await r.json() : null; }catch(e){ return null; } }
+function rawLegivel(raw){ try{ const o = JSON.parse(raw); return !!o && !o.__princ && (!!(o.__enc && o.iv && o.ct) || Array.isArray(o.pets)); }catch(e){ return false; } }
+function rawTemDados(c){ try{ if(c.sig) return !!(c.sig.pets || c.sig.tutors || c.sig.fin || JSON.parse(c.raw).__enc); const o = JSON.parse(c.raw); return !!(o.__enc || o.userProfile || (o.pets||[]).length || (o.tutors||[]).length); }catch(e){ return false; } }
+// procura todas as cópias do aparelho; a mais nova vem primeiro
+async function acharCopias(){
+  const out = [], add = c => { if(c && typeof c.raw === 'string' && rawLegivel(c.raw) && rawTemDados(c)) out.push(c); };
+  const pega = id => comPrazo(idbStore('mirror','readonly', s => s.get(id)), 7000).catch(() => null);
+  add(await pega(PRINC_ID)); add(await pega('atual')); add(await comPrazo(cofreLer(), 7000).catch(() => null));
+  if(!out.length){
+    const ks = (await comPrazo(listSnapshots(), 7000).catch(() => [])).filter(k => /\d{4}-\d{2}-\d{2}/.test(String(k)));
+    ks.sort((a,b) => String(b).match(/\d{4}-\d{2}-\d{2}/)[0].localeCompare(String(a).match(/\d{4}-\d{2}-\d{2}/)[0]));
+    for(const k of ks){ const raw = await comPrazo(idbStore('snap','readonly', s => s.get(k)), 7000).catch(() => null); add({raw, at:String(k).match(/\d{4}-\d{2}-\d{2}/)[0]+'T12:00:00'}); if(out.length) break; }
+  }
+  return out.sort((a,b) => String(b.at).localeCompare(String(a.at)));
+}
+function oferecerCopia(c, porque, seNao){
+  window._espRaw = c.raw; window._seNao = seNao || (() => {});
+  const q = new Date(c.at), hm = String(q.getHours()).padStart(2,'0')+':'+String(q.getMinutes()).padStart(2,'0');
+  vfcConfirm({icon:'🛟', title:'Encontramos seus dados!',
+    msg:`${porque}<br><br>Mas o app guarda cópias de segurança neste aparelho. A mais nova é de <b>${fmtDate(isoLocal(q))} às ${hm}</b>${c.sig ? `, com <b>${c.sig.pets}</b> paciente${c.sig.pets===1?'':'s'} e <b>${c.sig.atend}</b> atendimento${c.sig.atend===1?'':'s'}` : ''}.`,
+    note:'Recupere agora e depois faça um backup.', noteColor:'var(--success)',
+    noLabel:'Agora não', no:'window._seNao()', yesLabel:'🛟 Recuperar tudo', yesBg:'var(--success)', yes:'doRecuperarEspelho()'});
+}
+// Um ponto de restauração do que está gravado AGORA (antes de atualização, queda brusca ou conflito)
+async function guardarPonto(pref){
+  const raw = await comPrazo(lerPrincipal(), 8000); if(!raw || !rawLegivel(raw) || raw.length < 200) return false;
+  await comPrazo(idbStore('snap','readwrite', s => s.put(raw, pref + todayISO() + ' ' + new Date().toTimeString().slice(0,8))), 15000);
+  return true;
+}
+// Roda uma vez ao abrir, ANTES da senha, do cadastro e de qualquer gravação
+let _segFeito = false;
+async function segurancaNaAbertura(seguir){
+  const raw = testStorage.getItem(LS_KEY);
+  if(window._RESCUE){
+    // texto ilegível: guarda o original também no banco interno, porque a memória pequena pode estar cheia
+    try{ await comPrazo(idbStore('mirror','readwrite', s => s.put({raw:window._rescueRaw, at:new Date().toISOString(), ver:APP_VER}, 'resgate')), 8000); window._rescueOk = true; }catch(e){ console.warn('resgate', e); }
+  }
+  if(window._RESCUE || !raw || raw.length < 60){
+    const c = (await acharCopias())[0];
+    if(c){ oferecerCopia(c, window._RESCUE ? 'O arquivo principal deste aparelho está danificado.' : 'A memória principal deste aparelho está vazia. Provavelmente o navegador limpou.', seguir); return; }
+  } else if(testStorage.getItem('vfc_ver_dados') !== APP_VER){
+    try{ if(await guardarPonto('v:')) testStorage.setItem('vfc_ver_dados', APP_VER); }catch(e){ console.warn('ponto antes da atualização', e); }
+  }
+  seguir();
+}
+// O mesmo app aberto em duas janelas: a que ficou para trás não grava por cima da outra
+window.addEventListener('storage', e => {
+  if(e.key !== null && e.key !== LS_KEY) return;
+  if(window._LOCKED || window._wiping || window._RESTAURANDO) return;
+  window._outraJanela = true;
+  if(document.visibilityState === 'hidden' && !_savePend && !document.querySelector('#modals .modal')){ window._RESTAURANDO = true; location.reload(); }
+});
+function avisoOutraJanela(){
+  vfcConfirm({icon:'🪟', title:'App aberto em outra janela', msg:'Os dados foram alterados em <b>outra janela</b> do VetFlowCare. Para não apagar nada, esta ainda <b>não salvou</b>.',
+    note:'Se salvar por aqui, o que estava na outra fica guardado em um ponto de restauração.', noteColor:'var(--vac)',
+    noLabel:'Salvar desta janela', no:'salvarDestaJanela()', yesLabel:'Usar os dados novos', yesBg:'var(--primary)', yes:'window._RESTAURANDO=true;location.reload()'});
+}
+async function salvarDestaJanela(){
+  try{ await guardarPonto('q:'); }catch(e){ console.warn(e); toast('⚠ Não consegui guardar o ponto de restauração. Nada foi alterado.'); return; }
+  window._outraJanela = false; if(await persistDB()) toast('✅ Salvo. A versão da outra janela está em Ajustes → Central de Proteção.', 5000);
+}
+// Um registro estragado não pode esconder os outros: tira só o que não dá para ler (a base original fica no ponto de restauração)
+function arrumarDados(d){
+  if(!d || typeof d !== 'object') return d;
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v), lst = v => Array.isArray(v) ? v.filter(obj) : [];
+  const txt = (o, ks) => ks.forEach(k => { if(o[k] === undefined || typeof o[k] === 'string') return; o[k] = (o[k] === null || typeof o[k] === 'object') ? '' : String(o[k]); });
+  ['pets','tutors','charges','expenses','catalogo'].forEach(k => { if(d[k] !== undefined) d[k] = lst(d[k]); });
+  ['vet','settings','license'].forEach(k => { if(d[k] !== undefined && !obj(d[k])) delete d[k]; });
+  (d.tutors||[]).forEach(t => txt(t, ['name','phone','email','address','bairro','cep','cpf']));
+  (d.charges||[]).forEach(c => { txt(c, ['desc','due','date','status']); if(c.valor !== undefined && !Number.isFinite(Number(c.valor))) c.valor = 0; });
+  (d.expenses||[]).forEach(c => { txt(c, ['desc','date']); if(c.valor !== undefined && !Number.isFinite(Number(c.valor))) c.valor = 0; });
+  (d.pets||[]).forEach(p => {
+    txt(p, ['name','species','breed','gender','tutor','tutorId','birth','notes','chip','registry']);
+    if(p.weight === null || (p.weight !== undefined && !Number.isFinite(Number(p.weight)))) p.weight = 0;
+    ['weightHistory','vaccines','medications','appointments','prescriptions','documents','termos','orcamentos'].forEach(k => { if(p[k] !== undefined) p[k] = lst(p[k]); });
+    [...(p.vaccines||[]), ...(p.medications||[]), ...(p.appointments||[]), ...(p.prescriptions||[]), ...(p.documents||[]), ...(p.termos||[])].forEach(x => txt(x, ['name','title','content','record']));
+  });
+  return d;
+}
+// Se uma tela der erro, as outras continuam funcionando
+function render(){
+  try{ _renderTela(); }
+  catch(e){
+    setTimeout(() => { throw e; }, 0);
+    try{ document.getElementById('mainContent').innerHTML = `<div class="card empty tela-erro"><div class="big">🛟</div><b>Esta tela não abriu direito</b><div style="margin:6px 0 14px">Seus dados continuam salvos neste aparelho.</div><button class="btn" onclick="exportJSON()">💾 Fazer backup</button><button class="btn outline" style="margin-top:9px" onclick="currentPetId=null;currentTutorId=null;showFinance=false;goTab('home')">Voltar ao Início</button></div>`; }catch(x){}
+  }
+}
 async function encodeDatabase(key,auth,source=DB){
   if(!key)return (await serializarLeve({...source,__auth:null}));
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(await serializarLeve(source)));
   return JSON.stringify({__enc:1,__auth:auth,iv:b64e(iv),ct:b64e(new Uint8Array(ct))});
 }
+// ═══ v10.36 — GAVETA GRANDE: histórico extenso sai do localStorage (~5 milhões de letras) e vai para o IndexedDB ═══
+// Banco pequeno continua exatamente onde sempre esteve. Ao passar do limite, os dados vão para mirror/'principal' e no lugar
+// antigo fica só um ponteiro com as credenciais. O ponteiro tem __enc:1 para que uma versão antiga do app apenas peça a senha,
+// em vez de achar que está vazio e gravar por cima.
+const PRINC_LIM = 1500000, PRINC_ID = 'principal';
+function princNaGaveta(){ const v = testStorage.getItem(LS_KEY); return !!v && v.length < 20000 && v.indexOf('"__princ":1') > 0; }
+function princPonteiro(auth, tam){ testStorage.setItem(LS_KEY, JSON.stringify({__enc:1, __princ:1, __auth:auth||null, iv:'', ct:'', tam, at:new Date().toISOString()})); }
+function princAuth(raw){ try{ return JSON.parse(raw).__auth || null; }catch(e){ return null; } }
+async function _princPut(raw){
+  _idb = _idb || await idbOpen();
+  await new Promise((res, rej) => {
+    let t; try{ t = _idb.transaction('mirror','readwrite',{durability:'strict'}); }catch(e){ if(e && e.name === 'TypeError') t = _idb.transaction('mirror','readwrite'); else throw e; }
+    t.objectStore('mirror').put({raw, at:new Date().toISOString(), ver:APP_VER, sig:assinaturaDB()}, PRINC_ID);
+    t.oncomplete = res; t.onerror = () => rej(t.error || new Error('idb-put')); t.onabort = () => rej(t.error || new Error('idb-abort'));
+  });
+}
+async function _princGet(){
+  _idb = _idb || await idbOpen();
+  return new Promise((res, rej) => { const q = _idb.transaction('mirror','readonly').objectStore('mirror').get(PRINC_ID); q.onsuccess = () => res(q.result || null); q.onerror = () => rej(q.error || new Error('idb-get')); });
+}
+async function lerPrincipal(){
+  if(!princNaGaveta()) return testStorage.getItem(LS_KEY);
+  const m = await idbComRetry(_princGet);
+  if(m && typeof m.raw === 'string') return m.raw;
+  throw new Error('Histórico não encontrado neste aparelho');
+}
+// grava e só devolve depois de o navegador confirmar; se falhar, lança erro e o que estava salvo continua lá
+async function gravarPrincipal(raw, auth){
+  if(auth === undefined) auth = princAuth(raw);
+  if(!princNaGaveta() && raw.length <= PRINC_LIM){
+    try{ testStorage.setItem(LS_KEY, raw); return; }catch(e){ console.warn('gaveta pequena cheia, usando a grande', e); }
+  }
+  try{
+    await idbComRetry(() => _princPut(raw));
+    if(!princNaGaveta()){ const v = await idbComRetry(_princGet); if(!v || v.raw !== raw) throw new Error('conferência da cópia falhou'); }   // v10.37: relê e compara antes de tirar do lugar antigo
+  }
+  catch(e){ testStorage.setItem(LS_KEY, raw); return; }   // IndexedDB indisponível: volta para o lugar antigo, se couber
+  princPonteiro(auth, raw.length);
+}
+// abertura do app quando o histórico está na gaveta grande
+async function abrirPrincipal(){
+  const raw = await lerPrincipal(), o = JSON.parse(raw);
+  if(o && o.__enc){ if(JSON.stringify(getAuth()) !== JSON.stringify(o.__auth||null)) princPonteiro(o.__auth, raw.length); window._LOCKED = true; }
+  else { DB = migrate(o); window._LOCKED = false; }
+  window._PRINC = false;
+}
+// salvar falhou: não pode passar despercebido
+function avisoNaoSalvou(){
+  if(window._naoSalvouEm && Date.now() - window._naoSalvouEm < 300000) return;
+  window._naoSalvouEm = Date.now();
+  vfcConfirm({icon:'🚨', title:'O app não conseguiu salvar', msg:'As últimas alterações estão só na tela e podem se perder se você fechar o app.<br><br><b>Faça um backup agora</b> e libere espaço no aparelho.',
+    note:'Não feche o app antes de salvar o backup.', noLabel:'Fechar', yesLabel:'💾 Fazer backup', yesBg:'var(--primary)', yes:'exportJSON()'});
+}
+document.addEventListener('visibilitychange', async () => {
+  if(document.visibilityState !== 'hidden') return;
+  if(_savePend && !window._outraJanela) await persistDB();
+  if(_cofPend && !window._LOCKED && !window._wiping && !window._RESTAURANDO){ try{ await cofreGravar(await lerPrincipal()); }catch(e){ console.warn('cofre', e); } }
+});
 async function commitProtection(key,auth){
   clearTimeout(_saveTimer);
+  if(window._outraJanela){ avisoOutraJanela(); throw new Error('aberto em outra janela'); }
   return queueStorage(async()=>{
     const raw=await encodeDatabase(key,auth);
     // One atomic testStorage write commits BOTH ciphertext and its credentials.
-    testStorage.setItem(LS_KEY,raw);
+    await gravarPrincipal(raw,auth);
     window._cryptoKey=key;
     try{if(auth)testStorage.setItem(LS_AUTH,JSON.stringify(auth));else testStorage.removeItem(LS_AUTH);}catch(e){/* embedded auth remains authoritative */}
+    window._espEm=0; window._cofEm=0;   // v10.37: ao mudar a senha, as cópias internas são refeitas na hora com a senha nova
     agendarEspelho(raw);
   });
+}
+// os números despencaram desde o último salvamento? guarda um ponto antes de gravar
+function quedaBrusca(){
+  try{ const a = JSON.parse(testStorage.getItem('vfc_sig')||'null'), b = assinaturaDB(); return !!a && !!b && ['pets','tutors','atend','vac','rx','fin'].some(k => (a[k]||0) >= 3 && (b[k]||0) < a[k]*.5); }catch(e){ return false; }
 }
 async function persistDB(){
   return queueStorage(async()=>{
     try{
-      if(window._LOCKED || window._wiping || window._VFC_CLONE) return false;
-      const raw=await encodeDatabase(window._cryptoKey,getAuth());
-      testStorage.setItem(LS_KEY,raw);
+      if(window._LOCKED || window._wiping || window._VFC_CLONE || window._RESTAURANDO) return false;
+      if(window._RESCUE && !window._rescueOk) return false;          // o original ilegível ainda não está a salvo: não grava por cima
+      if(window._outraJanela){ _savePend = true; avisoOutraJanela(); return false; }
+      if(quedaBrusca()){ try{ await guardarPonto('q:'); }catch(e){ console.warn('ponto antes da queda', e); } }
+      _savePend = false;
+      const auth=getAuth(), raw=await encodeDatabase(window._cryptoKey,auth);
+      await gravarPrincipal(raw,auth);
       agendarEspelho(raw);marcarAlteracao();salvarAssinatura();
+      window._naoSalvouEm = 0;
       return true;
-    }catch(e){console.warn('persist',e);toast('Não foi possível salvar. Verifique o armazenamento.');return false;}
+    }catch(e){_savePend = true;console.warn('persist',e);toast('Não foi possível salvar. Verifique o armazenamento.');avisoNaoSalvou();return false;}
   });
 }
-function b64e(u8){ let s=''; u8.forEach(b=>s+=String.fromCharCode(b)); return btoa(s); }
+function b64e(u8){ const p=[]; for(let i=0;i<u8.length;i+=32768) p.push(String.fromCharCode.apply(null,u8.subarray(i,i+32768))); return btoa(p.join('')); }
 function b64d(str){ const s=atob(str); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i); return u; }
 
 // ═══ IndexedDB — arquivos grandes (fotos/PDFs até 20MB) ═══
 let _idb = null;
+// v10.37: em alguns iPhones o banco interno trava e nunca responde. Agora há um prazo, e o app segue pelo outro caminho.
+let _idbTravou = 0;
 function idbOpen(){
+  if(Date.now() - _idbTravou < 30000) return Promise.reject(Object.assign(new Error('idb-travado'), {name:'TimeoutError'}));
+  return comPrazo(_idbAbrir(), 6000, 'idb-travado').catch(e => { if(e.name === 'TimeoutError') _idbTravou = Date.now(); throw e; });
+}
+function _idbAbrir(){
   return new Promise((res, rej) => {
     const r = indexedDB.open('vetflowcare', 3);
     r.onupgradeneeded = () => {
@@ -4053,11 +4287,12 @@ function idbStore(store, mode, fn){
       const out = fn(t.objectStore(store));
       t.oncomplete = () => res(out && out.result !== undefined ? out.result : true);
       t.onerror = () => rej(t.error);
+      t.onabort = () => rej(t.error || new Error('idb-abort'));   // v10.36: sem espaço, a operação abortava e nunca respondia
     });
   })();
 }
 // v10.27 — erros que NÃO adianta tentar de novo (falta de espaço / dado inválido)
-function idbErroFinal(e){ const n = (e && e.name) || ''; return n === 'QuotaExceededError' || n === 'DataCloneError' || n === 'DataError'; }
+function idbErroFinal(e){ const n = (e && e.name) || ''; return n === 'TimeoutError' || n === 'QuotaExceededError' || n === 'DataCloneError' || n === 'DataError'; }
 function idbReset(){ try{ _idb && _idb.close(); }catch(e){} _idb = null; }
 // roda a operação; se o navegador (Safari) derrubou a conexão, reabre o banco e tenta mais uma vez
 async function idbComRetry(fn){
@@ -4286,10 +4521,28 @@ const petEmoji = p => SPECIES_EMOJI[p.species] || '🐾';
 const petColor = p => p.color || COLORS[(p.name||'').length % COLORS.length];
 const UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
+// v10.36: cada data é calculada uma vez por dia (antes eram milhares de contas repetidas por tela)
+const _duMemo = new Map(); let _duDia = '';
 function daysUntil(iso){
   if(!iso) return 9999;
-  const d = new Date(iso+'T00:00:00'), t = new Date(); t.setHours(0,0,0,0);
-  return Math.round((d - t) / 86400000);
+  const h = todayISO(); if(h !== _duDia){ _duDia = h; _duMemo.clear(); }
+  let r = _duMemo.get(iso);
+  if(r === undefined){ r = Math.round((new Date(iso+'T00:00:00') - new Date(h+'T00:00:00')) / 86400000); if(_duMemo.size < 20000) _duMemo.set(iso, r); }
+  return r;
+}
+// v10.36: listas longas aparecem em partes; o resto entra ao tocar em "Mostrar mais"
+const LISTA_PASSO = 60, _fat = {}, _fatN = {};
+function fatia(chave, arr, fn){
+  const n = Math.max(LISTA_PASSO, _fatN[chave]||0); _fat[chave] = {arr, fn, n: Math.min(n, arr.length)};
+  return arr.slice(0, n).map(fn).join('') + (arr.length > n ? fatiaBtn(chave, arr.length - n) : '');
+}
+const fatiaBtn = (chave, resta) => `<button class="btn outline fatia-mais" style="margin:12px 0" onclick="fatiaMais('${chave}',this)">Mostrar mais ${Math.min(LISTA_PASSO, resta)} (faltam ${resta})</button>`;
+function fatiaMais(chave, btn){
+  const f = _fat[chave]; if(!f) return;
+  const ate = Math.min(f.arr.length, f.n + LISTA_PASSO);
+  btn.insertAdjacentHTML('beforebegin', f.arr.slice(f.n, ate).map(f.fn).join(''));
+  f.n = _fatN[chave] = ate;
+  if(ate < f.arr.length) btn.outerHTML = fatiaBtn(chave, f.arr.length - ate); else btn.remove();
 }
 function fmtDate(iso){
   if(!iso) return '—';
@@ -4379,7 +4632,7 @@ function protocolLabelFor(v){
 }
 function addDays(iso, n){
   const d = new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n);
-  return d.toISOString().slice(0,10);
+  return isoLocal(d);
 }
 
 // ═══ PROTEÇÃO DE DADOS: persistência + snapshots + resgate ═══
@@ -4407,7 +4660,7 @@ async function initDataProtection(){
   }
 }
 async function dailySnapshot(){
-  const raw = testStorage.getItem(LS_KEY);
+  const raw = await lerPrincipal();
   if(!raw || raw.length < 60) return; // nada relevante para proteger
   const today = todayISO();
   const keys = await listSnapshots();
@@ -4421,7 +4674,7 @@ function listSnapshots(){
   return idbStore('snap', 'readonly', s => s.getAllKeys()).catch(()=>[]);
 }
 async function makeSnapshotNow(){
-  const raw = testStorage.getItem(LS_KEY);
+  const raw = await lerPrincipal();
   if(!raw){ toast('⚠ Nada para salvar ainda'); return; }
   await idbStore('snap','readwrite', s => s.put(raw, todayISO()+' '+new Date().toTimeString().slice(0,5)));
   window._snapList = await listSnapshots();
@@ -4435,16 +4688,22 @@ function restoreSnapshot(key){
     yes:`doRestoreSnapshot('${String(key).replace(/'/g,"\\'")}')`});
 }
 async function doRestoreSnapshot(key){
-  const cur = testStorage.getItem(LS_KEY);
+  let cur = null; try{ cur = await lerPrincipal(); }catch(e){ console.warn(e); }
   if(cur) await idbStore('snap','readwrite', s => s.put(cur, 'antes-restaurar '+new Date().toTimeString().slice(0,5)));
   const snap = await idbStore('snap','readonly', s => s.get(key));
   if(!snap){ toast('⚠ Ponto não encontrado'); return; }
-  testStorage.setItem(LS_KEY, snap);
+  if(!await trocarPrincipal(snap)) return;
   toast('↩ Restaurado! Recarregando…');
   setTimeout(()=>location.reload(), 900);
 }
-function downloadRescue(){
-  const raw = testStorage.getItem('vetflowcare_rescue');
+// troca o banco inteiro (ponto de restauração, cópia interna, backup) sem deixar um salvamento atrasado gravar por cima
+async function trocarPrincipal(raw, auth){
+  clearTimeout(_saveTimer); window._RESTAURANDO = true;
+  try{ await queueStorage(() => gravarPrincipal(raw, auth)); return true; }
+  catch(e){ window._RESTAURANDO = false; console.warn('trocarPrincipal', e); toast('⚠ Não foi possível restaurar. Confira o espaço do aparelho. Dados anteriores mantidos.', 5000); return false; }
+}
+async function downloadRescue(){
+  let raw = testStorage.getItem('vetflowcare_rescue'); if(!raw){ const m = await idbStore('mirror','readonly', s => s.get('resgate')).catch(() => null); raw = m && m.raw; }
   if(!raw){ toast('Nenhum arquivo de resgate'); return; }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([raw], {type:'application/json'}));
@@ -4454,7 +4713,7 @@ function downloadRescue(){
 function daysSinceBackup(){
   const d = window._bkForcado || testStorage.getItem('vfc_last_backup');
   if(!d) return 9999;
-  return Math.floor((new Date(todayISO()) - new Date(d)) / 86400000);
+  return Math.max(0, Math.floor((new Date(todayISO()) - new Date(d)) / 86400000));
 }
 
 // ═══ SEGURANÇA: LOGIN + CRIPTOGRAFIA AES-256 ═══
@@ -4578,14 +4837,24 @@ async function unlockAppCore(){
     }
     testStorage.removeItem('vfc_bad');
     testStorage.removeItem('vfc_lock_until');
-    const blob = JSON.parse(testStorage.getItem(LS_KEY));
+    const blob = JSON.parse(await lerPrincipal());
     const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(blob.iv)}, key, b64d(blob.ct));
-    window._cryptoKey = key;
-    window._LOCKED = false;
-    DB = migrate(JSON.parse(new TextDecoder().decode(pt)));
+    const _novo = migrate(JSON.parse(new TextDecoder().decode(pt)));   // v10.37: se falhar aqui, nada foi destravado e nada pode ser gravado por cima
+    DB = _novo; window._cryptoKey = key; window._LOCKED = false;
     document.getElementById('lockScreen').remove();
     bootApp();
-  }catch(e){ err.textContent = '⚠ Erro ao desbloquear: ' + (e.message||e); console.warn(e); }
+  }catch(e){
+    err.textContent = '⚠ Não consegui abrir os dados: ' + (e.message||e); console.warn(e);
+    // senha certa, mas o arquivo principal está danificado: procura uma cópia que abra com esta mesma senha
+    try{
+      const key = await deriveKey(pass, b64d(auth.salt)); if(!(await verifyKey(key, auth.check))) return;
+      for(const c of await acharCopias()){
+        const o = JSON.parse(c.raw); if(!o.__enc) continue;
+        try{ await crypto.subtle.decrypt({name:'AES-GCM', iv:b64d(o.iv)}, key, b64d(o.ct)); }catch(x){ continue; }
+        oferecerCopia(c, 'O arquivo principal deste aparelho está danificado.'); return;
+      }
+    }catch(x){ console.warn(x); }
+  }
 }
 function lockForgot(){
  const hint=testStorage.getItem('vfc_pw_hint')||'';
@@ -4619,6 +4888,7 @@ async function doWipeCrypto(){
   await _storageQueue;
   const db=await idbOpen();
   await new Promise((resolve,reject)=>{const names=['docs','snap','mirror'].filter(n=>db.objectStoreNames.contains(n));const tx=db.transaction(names,'readwrite');names.forEach(n=>tx.objectStore(n).clear());tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});db.close();
+  if(window.caches) await caches.delete(COFRE);
   const keep=new Set(['vfc_trial_used','vfc_device_id','vfc_invite']);
   Object.keys(testStorage).filter(k=>(k.startsWith('vetflowcare')||k.startsWith('vfc_'))&&!keep.has(k)&&!k.includes('trial')).forEach(k=>testStorage.removeItem(k));
   location.reload();
@@ -4789,7 +5059,7 @@ function taxaValor(valorBruto, meio){
 }
 
 function allReceivables(){
-  const out = [];
+  const out = [], porId = new Map(DB.pets.map(p => [p.id, p]));
   DB.pets.forEach(pet => {
     pet.appointments.forEach(a => {
       if(!(a.valor > 0 && a.payStatus)) return;
@@ -4807,7 +5077,7 @@ function allReceivables(){
     });
   });
   DB.charges.forEach(c => {
-    const pet = DB.pets.find(p=>p.id===c.petId);
+    const pet = porId.get(c.petId);
     out.push({kind:'avulso', id:c.id, petId:c.petId,
       petName: pet ? pet.name : '(paciente removido)', emo: pet ? petEmoji(pet) : '🐾',
       desc:c.desc, valor:c.valor, due:c.due, status:c.status, paidAt:c.paidAt||null, rem:c.rem, meioPag:c.meioPag||null});
@@ -4906,7 +5176,7 @@ function renderFinance(){
       <div style="font-size:10px;font-weight:700;color:var(--success);text-transform:uppercase">Total recebido · ${MONTHS[new Date().getMonth()]}</div>
       <div style="font-size:26px;font-weight:900;color:var(--success);margin-top:2px">${fmtBRLFin(totRecebido)}</div>
       <div style="font-size:11px;color:var(--muted)">${recebidos.length} ${recebidos.length===1?'recebimento':'recebimentos'}</div></div>`;
-    const list = lista.length ? lista.map(cardRecebivel).join('')
+    const list = lista.length ? fatia('fin-'+finView, lista, cardRecebivel)
       : `<div class="card empty"><div class="big">💸</div>Nenhum recebimento neste mês ainda</div>`;
     return stickyToolbar(top) + list;
   }
@@ -4920,7 +5190,7 @@ function renderFinance(){
       <div style="font-size:10px;font-weight:700;color:var(--danger);text-transform:uppercase">🔴 Total atrasado</div>
       <div style="font-size:26px;font-weight:900;margin-top:2px;color:${lateArr.length?'var(--danger)':'var(--muted)'}">${fmtBRLFin(lateTot)}</div>
       <div style="font-size:11px;color:var(--muted)">${lateArr.length} ${lateArr.length===1?'item vencido':'itens vencidos'}</div></div>`;
-    const list = lista.length ? lista.map(cardRecebivel).join('')
+    const list = lista.length ? fatia('fin-'+finView, lista, cardRecebivel)
       : `<div class="card empty"><div class="big">🎉</div>Nenhuma cobrança atrasada!</div>`;
     return stickyToolbar(top) + list;
   }
@@ -4966,7 +5236,7 @@ function renderFinance(){
   // 3) Lista filtrada e ordenada por data
   const fdef = periodos.find(p=>p[0]===finFilter) || periodos[4];
   let lista = aplicaBusca(naoAtrasados.filter(fdef[2])).sort((a,b)=>(a.due||'').localeCompare(b.due||''));
-  const list = lista.length ? lista.map(cardRecebivel).join('')
+  const list = lista.length ? fatia('fin-'+finView, lista, cardRecebivel)
     : `<div class="card empty"><div class="big">🎉</div>Nada a receber neste período!</div>`;
   return stickyToolbar(top) + list;
 }
@@ -5008,8 +5278,8 @@ function finPAQuick(tipo){
   } else if(tipo==='mespass'){
     const d1 = new Date(now.getFullYear(), now.getMonth()-1, 1);
     const d2 = new Date(now.getFullYear(), now.getMonth(), 0);
-    finPA.ini = iso2br(d1.toISOString().slice(0,10));
-    finPA.fim = iso2br(d2.toISOString().slice(0,10));
+    finPA.ini = iso2br(isoLocal(d1));
+    finPA.fim = iso2br(isoLocal(d2));
   } else if(tipo==='30d'){
     finPA.ini = iso2br(addDays(todayISO(), -30));
     finPA.fim = iso2br(todayISO());
@@ -5313,7 +5583,7 @@ function renderExpenses(){
     <div style="font-size:12px;color:var(--muted);margin-top:4px">Registre gastos com materiais, medicamentos, transporte etc. e acompanhe o saldo real no fluxo mensal — disponível no <b style="color:var(--rx)">✨ Pro</b>.</div></div>` };
   const now = new Date();
   const md = new Date(now.getFullYear(), now.getMonth() + finExpM, 1);
-  const ym = md.toISOString().slice(0,7);
+  const ym = isoLocal(md).slice(0,7);
   const todas = finExpView === 'all';
 
   // Base do período: mês selecionado OU todas as datas (corrige a despesa "sumida")
@@ -5336,7 +5606,7 @@ function renderExpenses(){
 
   if(!todas){
     const mdPrev = new Date(md.getFullYear(), md.getMonth()-1, 1);
-    const ymPrev = mdPrev.toISOString().slice(0,7);
+    const ymPrev = isoLocal(mdPrev).slice(0,7);
     const totPrev = DB.expenses.filter(e=>(e.date||'').startsWith(ymPrev)).reduce((s,e)=>s+e.valor,0);
     const totAno = DB.expenses.filter(e=>(e.date||'').startsWith(String(md.getFullYear()))).reduce((s,e)=>s+e.valor,0);
     const delta = totPrev > 0 ? Math.round((totPeriodo - totPrev) / totPrev * 100) : null;
@@ -5504,7 +5774,7 @@ function doDelExpense(id){
 function fluxoBuckets(){
   const now = new Date();
   const mk = (label, months) => ({label, months});
-  const ym = d => d.toISOString().slice(0,7);
+  const ym = d => isoLocal(d).slice(0,7);
   const out = [];
   if(finPeriod === 'm'){
     for(let i=0;i<12;i++){
@@ -5590,7 +5860,7 @@ function finProdRange(period, refISO){
     start = new Date(ref.getFullYear(), ref.getMonth(), 1);
     end = new Date(ref.getFullYear(), ref.getMonth()+1, 0);
   }
-  const toISO = d => d.toISOString().slice(0,10);
+  const toISO = isoLocal;
   return {start: toISO(start), end: toISO(end)};
 }
 function computeProdIndicators(){
@@ -5737,8 +6007,8 @@ function renderFluxo(){
 
   // ─── Comparação: mês atual vs. mês anterior (recebido) ───
   const _now = new Date();
-  const _mAtual = _now.toISOString().slice(0,7);
-  const _mAnt = new Date(_now.getFullYear(), _now.getMonth()-1, 1).toISOString().slice(0,7);
+  const _mAtual = isoLocal(_now).slice(0,7);
+  const _mAnt = isoLocal(new Date(_now.getFullYear(), _now.getMonth()-1, 1)).slice(0,7);
   const recebMesAtual = allRecv.filter(r => r.status==='pago' && (r.paidAt||'').startsWith(_mAtual)).reduce((s,r)=>s+r.valor,0);
   const recebMesAnt = allRecv.filter(r => r.status==='pago' && (r.paidAt||'').startsWith(_mAnt)).reduce((s,r)=>s+r.valor,0);
   let deltaPct = null, recebAnterior = recebMesAnt;
@@ -6068,7 +6338,7 @@ const TRIAL_IDB_KEY = 'vfc_trial_flag'; // marca espelhada no IndexedDB (mais re
 function marcarTrialUsado(){
   try{ TRIAL_MARKS.forEach(k => testStorage.setItem(k, '1')); }catch(e){}
   // espelha no IndexedDB (sobrevive melhor a "limpar dados do site")
-  try{ idbStore('mirror','readwrite', s => s.put({used:1, at:new Date().toISOString()}, TRIAL_IDB_KEY)); }catch(e){}
+  idbStore('mirror','readwrite', s => s.put({used:1, at:new Date().toISOString()}, TRIAL_IDB_KEY)).catch(() => {});
 }
 
 // Checagem rápida (síncrona) — só testStorage. Usada onde não dá pra esperar.
@@ -6087,7 +6357,7 @@ async function trialJaUsadoForte(){
     idb = !!(v && v.used);
   }catch(e){}
   // auto-cura: se só uma camada tem, restaura a outra
-  if(ls && !idb){ try{ idbStore('mirror','readwrite', s => s.put({used:1, at:new Date().toISOString()}, TRIAL_IDB_KEY)); }catch(e){} }
+  if(ls && !idb){ idbStore('mirror','readwrite', s => s.put({used:1, at:new Date().toISOString()}, TRIAL_IDB_KEY)).catch(() => {}); }
   if(idb && !ls){ try{ TRIAL_MARKS.forEach(k => testStorage.setItem(k,'1')); }catch(e){} }
   return ls || idb;
 }
@@ -6156,7 +6426,7 @@ function proExpired(){ const L = DB.license; return !!(L && L.code && L.expiresA
 function addMonths(iso, m){
   const d = new Date(iso+'T00:00:00');
   d.setMonth(d.getMonth() + m);
-  return d.toISOString().slice(0,10);
+  return isoLocal(d);
 }
 const PRO_PLANS = {0:'Vitalício', 1:'1 mês', 6:'6 meses', 12:'12 meses'};
 function vfcChecksum(seed, devId){
@@ -6798,7 +7068,7 @@ const TOUR_LESSONS = [
   reopen(){ openApptForm(lesson.petId); }},
  {id:'rx', icon:'📝', title:'Crie uma receita', goal:'Receituário timbrado com seus dados, pronto para enviar.', needPet:true, form:true,
   steps:[
-   {t:'Escolha o <b>tipo da receita</b> (Simples, Controle Especial…).', el:'#fRxType', man:true},
+   {t:'Escolha o <b>tipo da receita</b>: Simples ou Controle especial.', el:'#rxSegT', man:true},
    {t:'Escreva a <b>prescrição</b>: medicamento, dose e frequência. Dá para ditar no <b>🎙️</b>.', el:['#fRxContent','#mic_fRxContent'], ok:()=>_v('fRxContent').length>4},
    {t:'Toque em <b>💾 Salvar</b>. Depois você imprime, gera o PDF ou envia pelo WhatsApp.', el:'[onclick*="saveRx"]'}],
   start(){ tourGoPetTab('rx'); setTimeout(()=>openRxForm(lesson.petId), 250); },
@@ -7193,6 +7463,7 @@ function aplicarAtalhoURL(){
   }catch(e){}
 }
 function goTab(tab){
+  for(const k in _fatN) delete _fatN[k];
   currentTab = tab; currentPetId = null; currentTutorId = null; showFinance = false;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab===tab));
   render();
@@ -7200,7 +7471,7 @@ function goTab(tab){
 function openPet(id){ currentPetId = id; currentTutorId = null; showFinance = false; currentPetTab = 'info'; render(); }
 function openTutor(id){ currentTutorId = id; currentPetId = null; tutorTab = 'resp'; render(); }
 
-function render(){
+function _renderTela(){
   const hdr = document.getElementById('appHeader');
   const hero = document.getElementById('petHero');
   const main = document.getElementById('mainContent');
@@ -7208,7 +7479,7 @@ function render(){
 
   if(currentPetId){
     const pet = DB.pets.find(p=>p.id===currentPetId);
-    if(!pet){ currentPetId=null; return render(); }
+    if(!pet){ currentPetId=null; return _renderTela(); }
     hdr.classList.add('hidden'); hero.classList.remove('hidden');
     renderPetHero(pet); main.innerHTML = renderPetTab(pet);
     if(currentPetTab==='info') drawWeightChart(pet);
@@ -7427,7 +7698,7 @@ function renderHome(){
     <div style="display:flex;gap:10px;align-items:stretch">
       <div class="pet-add" style="flex-shrink:0;margin:0" onclick="openPetForm()"><div class="plus">+</div>Novo Paciente</div>
       <div class="pets-row" style="flex:1;min-width:0;margin:0">`;
-  pets.forEach(p => {
+  pets.slice(0,30).forEach(p => {   // a lista completa fica em "Ver todos"
     const s = healthScore(p), c = petColor(p);
     h += `<div class="pet-card" style="border-color:${c}40;background:color-mix(in srgb, ${c} 8%, var(--surface))" onclick="openPet('${p.id}')">
       <div class="emo">${p.photo?`<img src="${p.photo}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:petEmoji(p)}</div>
@@ -7441,7 +7712,7 @@ function renderHome(){
     `<div class="card empty"><div class="big">✅</div>Nenhum evento pendente esta semana!</div>`;
   h += `</div>`;
 
-  if(od.length) h += `<div class="sec"><div class="sec-h"><span>⚠️ Ação Necessária</span></div>${od.map(evtRow).join('')}</div>`;
+  if(od.length) h += `<div class="sec"><div class="sec-h"><span>⚠️ Ação Necessária</span>${od.length>20?`<button onclick="goTab('alerts')">Ver os ${od.length} →</button>`:''}</div>${od.slice(0,20).map(evtRow).join('')}</div>`;
 
   // 🐾 FIQUE POR DENTRO — divulgação do site + Instagram (novidades, dicas e parcerias)
   h += cardIndicacao();
@@ -7577,8 +7848,9 @@ function renderPetsList(q=''){
       <b>Nenhum tutor cadastrado</b><br><small>Cadastre o responsável para vincular animais</small><br><br>
       <button class="btn sm" onclick="openTutorForm()">+ Cadastrar Tutor</button></div>`;
     } else {
-      list = tutors.map(t => {
-        const count = DB.pets.filter(p => p.tutorId === t.id).length;
+      const _cont = {}; DB.pets.forEach(p => { _cont[p.tutorId] = (_cont[p.tutorId]||0) + 1; });
+      list = fatia('tut', tutors, t => {
+        const count = _cont[t.id] || 0;
         return `<div class="card" style="display:flex;align-items:center;gap:13px;cursor:pointer;border-radius:18px" onclick="openTutor('${t.id}')">
         <div style="width:52px;height:52px;border-radius:50%;background:var(--vacbg);color:var(--vac);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0">${esc((t.name[0]||'?').toUpperCase())}</div>
         <div style="flex:1;min-width:0">
@@ -7586,11 +7858,12 @@ function renderPetsList(q=''){
           <div style="color:var(--muted);font-size:12px;margin-top:2px">${t.phone?'📞 '+fmtPhone(t.phone):''}${t.bairro?' · 📍 '+esc(t.bairro):''}</div>
           <div style="color:var(--primary);font-size:11px;font-weight:700;margin-top:4px">🐾 ${count} ${count===1?'animal':'animais'}</div></div>
         <div style="color:var(--muted);font-size:16px">›</div></div>`;
-      }).join('');
+      });
     }
     return stickyToolbar(top) + list;
   }
 
+  const _tn = new Map(DB.tutors.map(t => [t.id, t.name])), tutorName = p => _tn.get(p.tutorId) || p.tutor || '';
   let pets = DB.pets.filter(p =>
     p.name.toLowerCase().includes(q) || (p.breed||'').toLowerCase().includes(q) ||
     tutorName(p).toLowerCase().includes(q));
@@ -7612,7 +7885,7 @@ function renderPetsList(q=''){
     <b>Nenhum paciente encontrado</b><br><small>Cadastre o primeiro paciente para começar</small><br><br>
     <button class="btn sm" onclick="openPetForm()">+ Cadastrar Paciente</button></div>`;
   } else {
-    list = pets.map(p => {
+    list = fatia('pac', pets, p => {
       const s = healthScore(p), c = petColor(p);
       const issue = p.vaccines.some(v=>v.status!=='aplicada' && !v.pausada && daysUntil(v.due)<0);
       const tn = tutorName(p);
@@ -7633,7 +7906,7 @@ function renderPetsList(q=''){
         ${tn?`<div style="color:var(--muted);font-size:11px;margin-bottom:5px">👤 ${esc(tn)}</div>`:''}
         <span class="st ${p.deceased?'prog':(issue?'bad':'ok')}">${statusHTML}</span></div>
       <div style="text-align:center">${ringSVG(s,44,false)}<div style="color:var(--muted);font-size:14px">›</div></div></div>`;
-    }).join('');
+    });
   }
   return stickyToolbar(top) + list;
 }
@@ -8702,7 +8975,7 @@ function hashDocumento(texto){
 function respSignHTML(assin, quando, tutor, hashSeed){
   if(assin){
     const dt = quando ? new Date(quando) : null;
-    const dataHora = dt ? `${fmtDate(dt.toISOString().slice(0,10))} - ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}:${String(dt.getSeconds()).padStart(2,'0')}` : '';
+    const dataHora = dt ? `${fmtDate(isoLocal(dt))} - ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}:${String(dt.getSeconds()).padStart(2,'0')}` : '';
     // o hash cobre o conteúdo do termo + identidade + momento da assinatura
     const cod = hashDocumento((hashSeed||'') + '|' + (tutor?.name||'') + '|' + (tutor?.cpf||'') + '|' + (quando||''));
     const devId = DB.devId || '----';
@@ -9356,7 +9629,7 @@ function renderAlerts(f){
         .map(([k,l])=>`<button class="chip ${alertFilter===k?'on':''}"
         onclick="document.getElementById('mainContent').innerHTML=renderAlerts('${k}')">${l}</button>`).join('')}</div>`;
   if(!filtered.length) return stickyToolbar(top) + `<div class="card empty"><div class="big">✅</div>Nenhum alerta nesta categoria</div>`;
-  const list = filtered.map(e => {
+  const list = fatia('al-'+alertFilter, filtered, e => {
     const t = TYPE_CFG[e.type], pc = PRI_CLR[e.priority];
     const topLbl = e.priority==='overdue' ? `⚠ VENCIDO HÁ ${Math.abs(e.daysLeft)} DIAS`
       : e.priority==='today' ? '📅 PARA HOJE' : `🔔 FALTAM ${e.daysLeft} DIAS`;
@@ -9374,7 +9647,7 @@ function renderAlerts(f){
         <button class="btn sm" style="background:#25D366;width:100%"
           onclick="openAvisarTutor('${e.petId}','${e.type==='vaccine'?'vacina':e.type==='medication'?'med':'atend'}','${e.id.slice(2)}')">💬 Avisar o tutor pelo WhatsApp</button></div>` : ''}
       </div>`;
-  }).join('');
+  });
   return stickyToolbar(top) + list;
 }
 
@@ -9497,7 +9770,7 @@ function renderSettings(){
         Nenhum certificado adicionado. O certificado deve ser do tipo <b>A1 e-CPF</b>, em formato <b>.p12</b> ou <b>.pfx</b>. O certificado <b>e-CNPJ</b> não é aceito para assinar receitas.
       </div>
       <button class="btn sm" style="margin-top:6px" onclick="openAddCertSheet()">📤 Adicionar certificado A1 e-CPF</button>`}
-      <div style="font-size:11px;color:var(--muted);margin-top:4px">O certificado fica guardado só neste aparelho — nunca é enviado para a internet. Com ele cadastrado, a Receita Simples com assinatura digital já sai com a assinatura ICP-Brasil aplicada de verdade no PDF.</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">O certificado fica guardado só neste aparelho — nunca é enviado para a internet. Com ele cadastrado, a Receita Simples marcada como ICP-Brasil + Imagem já sai com a assinatura aplicada de verdade no PDF.</div>
       <button class="btn sm outline" style="margin-top:8px" onclick="abrirVerificarAssinaturaSheet()">❓ Como verificar uma receita assinada</button>
 
       <label>Logo (aparece no receituário)</label>
@@ -9677,7 +9950,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.35 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.37 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -9761,7 +10034,7 @@ function openAddCertSheet(){
       <button type="button" id="fCertAutoSim" class="chip on" onclick="setCertAuto(true)">Sim</button>
       <button type="button" id="fCertAutoNao" class="chip" onclick="setCertAuto(false)">Não</button>
     </div>
-    <div style="font-size:11px;color:var(--muted);margin-top:6px">Optando por "Sim", toda receita simples marcada como assinatura digital já sai assinada de verdade com este certificado (padrão ICP-Brasil).</div>`,
+    <div style="font-size:11px;color:var(--muted);margin-top:6px">Optando por "Sim", toda receita simples marcada como ICP-Brasil + Imagem já sai assinada de verdade com este certificado (padrão ICP-Brasil).</div>`,
     `<button class="btn gray" onclick="closeSheet()">Cancelar</button>
      <button class="btn" onclick="saveCert()">💾 Adicionar</button>`);
 }
@@ -10050,7 +10323,7 @@ function impStep3(){
 async function doImport(){
   const I = window._imp; if(!I?.plan) return;
   try{
-    const raw = testStorage.getItem(LS_KEY);
+    const raw = await lerPrincipal();
     if(raw) await idbStore('snap','readwrite', s => s.put(raw, 'antes-importacao ' + new Date().toTimeString().slice(0,5)));
   }catch(e){}
   let nT = 0, nP = 0;
@@ -10122,7 +10395,7 @@ async function nativeOferecerRestauracao(){
     window._nativeBk = melhor;
     const q = melhor.mtime ? new Date(melhor.mtime) : null;
     vfcConfirm({icon:'🛟', title:'Encontramos um backup automático!',
-      msg:'Há um backup guardado em <b>Documentos/VetFlowCare</b>'+(q?' de <b>'+fmtDate(q.toISOString().slice(0,10))+'</b>':'')+' ('+(melhor.size/1048576).toFixed(1)+' MB).<br>Quer restaurar seus pacientes e dados agora?',
+      msg:'Há um backup guardado em <b>Documentos/VetFlowCare</b>'+(q?' de <b>'+fmtDate(isoLocal(q))+'</b>':'')+' ('+(melhor.size/1048576).toFixed(1)+' MB).<br>Quer restaurar seus pacientes e dados agora?',
       note:'Seus dados atuais (se houver) serão substituídos.', noteColor:'var(--success)',
       noLabel:'Agora não', yesLabel:'🛟 Restaurar', yesBg:'var(--success)', yes:'nativeRestaurarAuto()'});
     return true;
@@ -10392,7 +10665,7 @@ function bkErroDialog(titulo, err, extra){
 function bkCopiarErro(){ try{ navigator.clipboard.writeText(window._bkErrDet||'').then(()=>toast('📋 Detalhes copiados'),()=>toast('Não foi possível copiar')); }catch(e){ toast('Não foi possível copiar'); } }
 function bkLiberarEspaco(){
   // chaves auxiliares que podem ser refeitas; os dados e a senha NUNCA são tocados
-  ['vfc_sig','vfc_last_sig','vetflowcare_rescue'].forEach(k=>{ try{ testStorage.removeItem(k); }catch(e){} });
+  ['vfc_last_sig', ...(window._rescueRaw && !window._rescueOk ? [] : ['vetflowcare_rescue'])].forEach(k=>{ try{ testStorage.removeItem(k); }catch(e){} });
 }
 function perfilDeRestauracao(d){
   const v = (d && d.vet) || {};
@@ -10427,11 +10700,11 @@ async function restoreJSONSnapshot(data, opt){
     window._restStep = 'gravar dados';
     clearTimeout(_saveTimer);
     await queueStorage(async()=>{
-      const raw=await encodeDatabase(window._cryptoKey,getAuth(),candidate);
-      try{ testStorage.setItem(LS_KEY,raw); }
+      const auth=getAuth(), raw=await encodeDatabase(window._cryptoKey,auth,candidate);
+      try{ await gravarPrincipal(raw,auth); }
       catch(e){
         bkLiberarEspaco();
-        try{ testStorage.setItem(LS_KEY,raw); }
+        try{ await gravarPrincipal(raw,auth); }
         catch(e2){ throw new Error('Memória do navegador cheia para guardar estes dados ('+(raw.length/1048576).toFixed(1)+' MB). Libere espaço no aparelho ou use o backup criptografado (.vfcbak). Detalhe: '+(e2&&e2.message||e2)); }
       }
       DB=candidate;agendarEspelho(raw);
@@ -10499,7 +10772,7 @@ function importJSON(input){
   })();
   input.value = '';
 }
-function doRestoreVfcbak(){
+async function doRestoreVfcbak(){
   const data = window._pendBak; if(!data) return;
   // Compatibilidade: backups v1 exportavam auth como OBJETO (bug) — normaliza para string.
   const authStr = typeof data.auth === 'string' ? data.auth : JSON.stringify(data.auth);
@@ -10512,7 +10785,7 @@ function doRestoreVfcbak(){
     const payload=JSON.parse(blobStr);
     if(payload.__enc!==1 || typeof payload.iv!=='string' || typeof payload.ct!=='string')throw new Error('Conteúdo inválido');
     payload.__auth=JSON.parse(authStr);
-    testStorage.setItem(LS_KEY,JSON.stringify(payload));
+    if(!await trocarPrincipal(JSON.stringify(payload), payload.__auth)) return;
     try{testStorage.setItem(LS_AUTH,authStr);}catch{}
   }catch(e){toast('⚠ Não foi possível restaurar. Confira o arquivo e o espaço disponível. Dados anteriores mantidos.');return;}
 
@@ -10581,16 +10854,26 @@ function agendarEspelho(raw){
   clearTimeout(_mirrorTimer);
   _mirrorTimer = setTimeout(() => gravarEspelho(raw), 1500);
 }
+async function cofreTalvez(raw){
+  if(window._cofEm && Date.now() - window._cofEm < 600000){ _cofPend = true; return; }   // no máximo a cada 10 min; o resto vai ao minimizar o app
+  try{ await cofreGravar(raw); }catch(e){ console.warn('cofre', e); }
+}
 async function gravarEspelho(raw){
   if(window._wiping)return;
+  if(princNaGaveta()){ if(window._espEm && Date.now() - window._espEm < 600000){ _cofPend = true; return; } window._espEm = Date.now(); }
   try{
     await idbStore('mirror', 'readwrite', s => s.put({
       raw, at: new Date().toISOString(), ver: APP_VER, sig: assinaturaDB()
     }, 'atual'));
-  }catch(e){ console.warn('espelho', e); }
+  }catch(e){ window._espEm = 0; console.warn('espelho', e); }
+  await cofreTalvez(raw);
 }
-function lerEspelho(){
-  return idbStore('mirror', 'readonly', s => s.get('atual')).catch(() => null);
+async function lerEspelho(){
+  const a = await idbStore('mirror', 'readonly', s => s.get('atual')).catch(() => null);
+  if(princNaGaveta()) return a;
+  // o navegador limpou o ponteiro, mas o histórico grande continua no aparelho: vale o mais novo
+  const p = await idbStore('mirror', 'readonly', s => s.get(PRINC_ID)).catch(() => null);
+  return (p && p.raw && (!a || !a.raw || String(p.at) > String(a.at))) ? p : a;
 }
 
 // ── Camada 2: assinatura de integridade ──
@@ -10653,7 +10936,7 @@ function semanaISO(d){
 async function snapshotEscalonado(){
   if(window._LOCKED || window._wiping) return;  // nunca grava snapshot de DB bloqueado/vazio
   if(window._RESCUE) return;  // nunca grava sobre estado de resgate
-  const raw = testStorage.getItem(LS_KEY);
+  const raw = await lerPrincipal();
   if(!raw || raw.length < 200) return; // threshold robusto
   const hoje = new Date();
   const chaves = {
@@ -10669,7 +10952,8 @@ async function snapshotEscalonado(){
   }
   // limpeza por tipo, mantendo a quantidade definida
   const todas = await listSnapshots();
-  for(const [pref, manter] of [['d:',7], ['w:',4], ['m:',6]]){
+  let _cheio = false; try{ const e = await navigator.storage.estimate(); _cheio = e.quota > 0 && e.usage / e.quota > .6; }catch(e){}
+  for(const [pref, manter] of _cheio ? [['d:',3], ['w:',2], ['m:',2], ['v:',1], ['q:',1]] : [['d:',7], ['w:',4], ['m:',6], ['v:',2], ['q:',3]]){   // aparelho quase cheio: menos pontos, o histórico atual vem primeiro
     const doTipo = todas.filter(k => String(k).startsWith(pref)).sort();
     while(doTipo.length > manter){
       const k = doTipo.shift();
@@ -10677,7 +10961,7 @@ async function snapshotEscalonado(){
     }
   }
   // pontos antigos (formato anterior, sem prefixo) — mantém só os 3 mais novos
-  const antigos = todas.filter(k => !/^[dwm]:/.test(String(k))).sort();
+  const antigos = todas.filter(k => !/^[dwmvq]:/.test(String(k))).sort();
   while(antigos.length > 3){
     const k = antigos.shift();
     await idbStore('snap','readwrite', s => s.delete(k));
@@ -10686,6 +10970,8 @@ async function snapshotEscalonado(){
 }
 function rotuloSnap(k){
   const s = String(k);
+  if(s.startsWith('v:')) return '🔄 Antes da atualização · ' + fmtDate(s.slice(2,12));
+  if(s.startsWith('q:')) return '🛟 Cópia de segurança · ' + fmtDate(s.slice(2,12)) + s.slice(12,18);
   if(s.startsWith('d:')) return '📅 Dia ' + fmtDate(s.slice(2));
   if(s.startsWith('w:')) return '🗓️ Semana ' + s.slice(2).replace('-W','/');
   if(s.startsWith('m:')){
@@ -10807,7 +11093,7 @@ function openCentralProtecao(){
     if(!el) return;
     if(m && m.raw){
       const q = new Date(m.at);
-      el.textContent = '✓ ' + fmtDate(m.at.slice(0,10)) + ' ' + String(q.getHours()).padStart(2,'0') + ':' + String(q.getMinutes()).padStart(2,'0');
+      el.textContent = '✓ ' + fmtDate(isoLocal(new Date(m.at))) + ' ' + String(q.getHours()).padStart(2,'0') + ':' + String(q.getMinutes()).padStart(2,'0');
       el.style.color = 'var(--success)';
     } else { el.textContent = '— ainda não criada'; el.style.color = 'var(--muted)'; }
   });
@@ -10819,15 +11105,16 @@ async function recuperarDoEspelho(){
   const q = new Date(m.at);
   window._espRaw = m.raw;
   vfcConfirm({icon:'🔄', title:'Recuperar da cópia interna?',
-    msg:`A cópia interna é de <b>${fmtDate(m.at.slice(0,10))} às ${String(q.getHours()).padStart(2,'0')}:${String(q.getMinutes()).padStart(2,'0')}</b>.<br>Ela contém ${m.sig ? `<b>${m.sig.pets}</b> pacientes e <b>${m.sig.atend}</b> atendimentos` : 'os dados salvos naquele momento'}.`,
+    msg:`A cópia interna é de <b>${fmtDate(isoLocal(new Date(m.at)))} às ${String(q.getHours()).padStart(2,'0')}:${String(q.getMinutes()).padStart(2,'0')}</b>.<br>Ela contém ${m.sig ? `<b>${m.sig.pets}</b> pacientes e <b>${m.sig.atend}</b> atendimentos` : 'os dados salvos naquele momento'}.`,
     note:'O estado atual será guardado antes, por segurança.', noteColor:'var(--vac)',
     noLabel:'Cancelar', yesLabel:'🔄 Recuperar', yesBg:'var(--primary)', yes:'doRecuperarEspelho()'});
 }
 async function doRecuperarEspelho(){
   const raw = window._espRaw; if(!raw) return;
-  const cur = testStorage.getItem(LS_KEY);
-  if(cur) await idbStore('snap','readwrite', s => s.put(cur, 'antes-recuperar ' + new Date().toTimeString().slice(0,5)));
-  testStorage.setItem(LS_KEY, raw);
+  let cur = null; try{ cur = await lerPrincipal(); }catch(e){ console.warn(e); }
+  if(cur && rawLegivel(cur)) try{ await comPrazo(idbStore('snap','readwrite', s => s.put(cur, 'antes-recuperar ' + new Date().toTimeString().slice(0,5))), 15000); }catch(e){ console.warn(e); }
+  if(!await trocarPrincipal(raw)) return;
+  ['vfc_entered','vfc_tut_done'].forEach(k => { try{ testStorage.setItem(k,'1'); }catch(e){} });   // já é usuário: volta direto para o app
   toast('🔄 Recuperado! Recarregando…');
   setTimeout(() => location.reload(), 900);
 }
@@ -10840,7 +11127,7 @@ async function checarEspelhoNaAbertura(){
   if(!m || !m.raw || m.raw.length < 60) return;
   window._espRaw = m.raw;
   vfcConfirm({icon:'🛟', title:'Encontramos seus dados!',
-    msg:`Os dados principais deste aparelho estão vazios — provavelmente o navegador limpou.<br><br>Mas a <b>cópia de segurança interna</b> está intacta, de <b>${fmtDate(m.at.slice(0,10))}</b>${m.sig ? `, com <b>${m.sig.pets}</b> pacientes e <b>${m.sig.atend}</b> atendimentos` : ''}.`,
+    msg:`Os dados principais deste aparelho estão vazios — provavelmente o navegador limpou.<br><br>Mas a <b>cópia de segurança interna</b> está intacta, de <b>${fmtDate(isoLocal(new Date(m.at)))}</b>${m.sig ? `, com <b>${m.sig.pets}</b> pacientes e <b>${m.sig.atend}</b> atendimentos` : ''}.`,
     note:'Recupere agora e depois faça um backup externo.', noteColor:'var(--success)',
     noLabel:'Agora não', yesLabel:'🛟 Recuperar tudo', yesBg:'var(--success)', yes:'doRecuperarEspelho()'});
 }
@@ -12078,35 +12365,44 @@ function saveRecord(petId, apptId){
 }
 
 // ── Receituário ──
+const RX_I={mic:'<path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/>',save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',r1:'<circle cx="12" cy="12" r="8.5"/><circle class="pt" cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',pen:'<path d="m4 20 4.5-1L19 8.5 15.5 5 5 15.5zM13.5 7l3.5 3.5"/>',cert:'<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19.5h19M9 10.5l2 2 4-4"/>',};
+const rxIc=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RX_I[n]}</svg>`;
+// v10.37: duas formas de assinatura. 'digital' (só ICP-Brasil) existe apenas em receitas antigas e é mantida como estava.
+function rxTextos(tipo){ const auto=!!(DB.vet.cert&&isPro())&&tipo==='simples'; return {
+  tipo:{simples:'1 via, para medicamentos comuns.',controle:'2 vias, para medicamentos controlados.'},
+  sign:{imagem:DB.vet.signature?'Sua assinatura em imagem sai no PDF.':'Você ainda não cadastrou sua assinatura: sai uma linha para assinar à mão.',
+    ambas:auto?'Sua imagem no PDF, já assinado com o seu certificado ICP-Brasil.':'Sua imagem no PDF. Depois, você assina o arquivo com o seu certificado ICP-Brasil.',
+    digital:'Receita antiga, só com ICP-Brasil. Continua assim se você não escolher outra.'}}; }
+function rxAtualiza(){ const t=document.getElementById('fRxType').value,T=rxTextos(t),s=document.getElementById('fRxSign').value; document.getElementById('rxTipoLeg').textContent=T.tipo[t]; document.getElementById('rxSignLeg').textContent=T.sign[s];
+  const a=document.getElementById('rxAviso'),c=t==='controle'; a.classList.toggle('at',c&&s==='imagem'); a.hidden=!c;
+  document.getElementById('rxAvisoTx').innerHTML=s==='imagem'?'<b>Só com imagem, não tem validade digital.</b> Receita de controlados precisa de certificado ICP-Brasil (e-CPF).':'<b>Com ICP-Brasil tem validade digital.</b> Para controlados, o certificado precisa ser ICP-Brasil (e-CPF).';
+  document.querySelectorAll('.rxseg button').forEach(b=>{const on=document.getElementById(b.dataset.f).value===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}); }
+function rxEscolhe(f,v){ document.getElementById(f).value=v; rxAtualiza(); }
+function rxSaiba(){ vfcConfirm({icon:'💻',title:'Como assinar a receita',msg:`<div style="text-align:left;font-size:13.5px;line-height:1.6"><b>Receita simples</b><br>A assinatura gratuita do gov.br (assinador.iti.br) tem validade jurídica.<br><br><b>Receita de controle especial</b><br>Exige certificado ICP-Brasil (e-CPF). A do gov.br não é aceita. Quem emite: BirdID, VIDaaS, Certisign e Serasa.<br><br><b>Passo a passo</b><br>1. Escolha ICP-Brasil + Imagem<br>2. Gere o PDF<br>3. Assine no app do seu certificado<br>4. Envie ao tutor pelo WhatsApp</div>`,single:true,yesLabel:'Entendi',yesBg:'var(--primary)'}); }
 function openRxForm(petId, rxId){
   if(bloqueioTrial('Receituário')) return;
-  const pet = DB.pets.find(p=>p.id===petId);
-  const rx = rxId ? pet.prescriptions.find(x=>x.id===rxId) : null;
-  showSheet(rx?'Editar Receituário':'Novo Receituário', `
-    <div style="background:var(--rxbg);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--rx);margin-bottom:4px">
-      Paciente: <b>${esc(pet.name)}</b> · ${esc(pet.species)} · ${pet.weight}kg${tutorName(pet)?' · Tutor: '+esc(tutorName(pet)):''}</div>
-    <label>Tipo de receita *</label>
-    <select id="fRxType">
-      <option value="simples" ${(!rx||rx.type!=='controle')?'selected':''}>Receita Simples</option>
-      <option value="controle" ${rx?.type==='controle'?'selected':''}>Receita de Controle Especial (2 vias)${isPro()?'':' — ✨ Pro'}</option>
-    </select>
-    <label>Forma de assinatura</label>
-    ${(() => { window._rxSignAutoDefault = !rx && !!(DB.vet.cert && DB.vet.cert.autoSign && isPro()); return ''; })()}
-    <select id="fRxSign">
-      <option value="imagem" ${(!window._rxSignAutoDefault && (!rx||(rx.sign!=='digital'&&rx.sign!=='ambas')))?'selected':''}>🖊️ Assinatura em imagem (carimbo/manuscrita)</option>
-      <option value="digital" ${(rx?.sign==='digital'||window._rxSignAutoDefault)?'selected':''}>💻 Assinatura digital ICP-Brasil${(DB.vet.cert&&isPro())?' (assina automático com seu certificado)':' (assinar o PDF depois)'}</option>
-      <option value="ambas" ${rx?.sign==='ambas'?'selected':''}>🖊️+💻 As duas no mesmo documento (imagem + ICP-Brasil)</option>
-    </select>
-    <div style="font-size:11px;color:var(--muted);margin-top:4px">
-      ℹ️ Receita de controlados só tem validade digital com certificado <b>ICP-Brasil</b> (e-CPF). Em receituário controlado que exija as duas assinaturas, use a opção <b>🖊️+💻</b> — <button style="background:none;color:var(--primary);font-weight:700;padding:0;font-size:11px" onclick="openSignInfo()">saiba como</button></div>
-    <label>Data</label><input id="fRxDate" type="date" value="${rx?.date||todayISO()}">
-    <label>Prescrição *</label>
-    <textarea id="fRxContent" rows="10" placeholder="Ex:&#10;1) Amoxicilina 250mg — 1 comprimido a cada 12h por 7 dias&#10;2) Dipirona gotas — 15 gotas a cada 8h se dor&#10;&#10;Uso contínuo:&#10;...">${esc(rx?.content||'')}</textarea>
-    ${micBtn('fRxContent', 0)}
-    <label>Observações internas (não sai na impressão)</label>
-    <textarea id="fRxNotes" rows="2">${esc(rx?.notes||'')}</textarea>`,
-    `<button class="btn gray" onclick="closeSheet()">Cancelar</button>
-     <button class="btn rx" onclick="saveRx('${petId}','${rxId||''}')">💾 Salvar</button>`);
+  const pet=DB.pets.find(p=>p.id===petId), rx=rxId?pet.prescriptions.find(x=>x.id===rxId):null, pro=isPro();
+  window._rxSignAutoDefault=!rx&&!!(DB.vet.cert&&DB.vet.cert.autoSign&&pro);
+  const tipo=rx?.type==='controle'?'controle':'simples', sign=window._rxSignAutoDefault?'ambas':['digital','ambas'].includes(rx?.sign)?rx.sign:'imagem', op=(v,l,s)=>`<option value="${v}" ${s===v?'selected':''}>${l}</option>`;
+  const selT=`<select id="fRxType" onchange="rxAtualiza()">${op('simples','Receita simples',tipo)}${op('controle','Controle especial'+(pro?'':' ✨ Pro'),tipo)}</select>`;
+  const selS=`<select id="fRxSign" onchange="rxAtualiza()">${op('imagem','Assinatura em imagem',sign)}${op('ambas','ICP-Brasil + Imagem',sign)}${sign==='digital'?op('digital','Só ICP-Brasil',sign):''}</select>`;
+  const bt=(f,v,l,ic)=>`<button type="button" data-f="${f}" data-v="${v}" onclick="rxEscolhe('${f}','${v}')">${ic?rxIc(ic,22):''}<span>${l}</span></button>`;
+  const data=`<input id="fRxDate" type="date" value="${rx?.date||todayISO()}">`;
+  const aviso=`<div class="rxav" id="rxAviso" role="status">${rxIc('info',22)}<div><span id="rxAvisoTx"></span> <button type="button" onclick="rxSaiba()">Saiba como</button></div></div>`;
+  const paciente=`<div class="rxpac b"><i>${pet.photo?`<img src="${pet.photo}" alt="">`:petEmoji(pet)}</i><div><b>${esc(pet.name)}</b><span>${esc(pet.species)} • ${String(pet.weight).replace('.',',')} kg${tutorName(pet)?' • Tutor: '+esc(tutorName(pet)):''}</span></div></div>`;
+  const campos=`<label>Tipo de receita *</label><div class="rxseg" id="rxSegT">${bt('fRxType','simples','Simples')}${bt('fRxType','controle','Controle especial'+(pro?'':' ✨'))}</div><p class="rxleg" id="rxTipoLeg"></p>
+    <label>Forma de assinatura</label><div class="rxseg s">${bt('fRxSign','imagem','Imagem','pen')}${bt('fRxSign','ambas','ICP-Brasil + Imagem','cert')}</div><p class="rxleg" id="rxSignLeg"></p><div hidden>${selT}${selS}</div>${aviso}
+    <div class="rxdt"><label for="fRxDate">Data</label>${data}</div>`;
+  showSheet(rx?'Editar Receituário':'Novo Receituário',`<div class="rxf B">${paciente}${campos}
+    <label class="rxg" for="fRxContent">Prescrição *</label><p class="rxleg" style="margin-top:0">Medicamentos, posologia e orientações.</p>
+    <div class="rxbox"><textarea id="fRxContent" rows="9" placeholder="Ex.:&#10;1) Amoxicilina 250 mg, 1 comprimido a cada 12h por 7 dias&#10;2) Dipirona gotas, 15 gotas a cada 8h se dor&#10;&#10;Uso contínuo:&#10;...">${esc(rx?.content||'')}</textarea>${micBtn('fRxContent',0)}</div>
+    <details class="rxobs" ${rx?.notes?'open':''}><summary>${rxIc('lock')}<span><b>Observações internas</b><small>Só você vê. Não sai na impressão.</small></span></summary><textarea id="fRxNotes" rows="3" placeholder="Ex.: reavaliar dose no retorno">${esc(rx?.notes||'')}</textarea></details></div>`,
+   `<button class="btn gray" onclick="closeSheet()">Cancelar</button><button class="btn rxok" onclick="saveRx('${petId}','${rxId||''}')">${rxIc('save')} Salvar receituário</button>`);
+  const h=document.querySelector('.modal .mh h2'); if(h) h.insertAdjacentHTML('beforeend','<small class="rxsub">Prescrição veterinária</small>');
+  const m=document.getElementById('mic_fRxContent'); if(m) m.innerHTML=rxIc('mic',19)+' Ditar';
+  for(const [k,l] of [['Web','Padrão'],['IA','IA (beta)']]){ const e=document.getElementById('voiceEngineBtn'+k+'_fRxContent'); if(e) e.innerHTML=rxIc('r1',17)+' '+l; }
+  const hp=document.querySelector('.rxbox .voice-help'); if(hp){ const d=document.createElement('details'); d.className='rxdit'; d.innerHTML='<summary>Como funciona o ditado</summary><p><b>Padrão:</b> reconhecimento de voz do navegador. <b>IA (beta):</b> motor experimental.</p>'; hp.replaceWith(d); d.append(hp); }
+  rxAtualiza();
 }
 function saveRx(petId, rxId){
   if(!voiceSaveAllowed())return;
@@ -13992,8 +14288,8 @@ if('serviceWorker' in navigator){
     }).catch(()=>{});
   })();
   navigator.serviceWorker.register('sw.js', {scope: './'}).then(reg => {
-    reg.update();
-    setInterval(() => reg.update(), 60*60*1000);
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 60*60*1000);
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing;
       nw && nw.addEventListener('statechange', () => {
@@ -14035,6 +14331,7 @@ async function reforcarPersistencia(){
   document.addEventListener('pointerdown', f, true);
 })();
 function bootApp(){
+  try{ sessionStorage.removeItem('vfc_tent'); }catch(e){}
   // Guarda B (independente da A, outro algoritmo): se a trava A foi removida, esta ainda barra a cópia.
   try{
     const _g = s => { let h = 5381; s = [...s].reverse().join(''); for(let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))>>>0; return h.toString(36); };
@@ -14059,7 +14356,8 @@ function bootApp(){
   }
   // ── AUTO-CURA das marcas do trial (testStorage ↔ IndexedDB) ──
   // Se a pessoa limpou o testStorage mas o IndexedDB sobreviveu, restaura a marca.
-  try{ trialJaUsadoForte(); }catch(e){}
+  trialJaUsadoForte().catch(() => {});
+  window._vfcAbriu = true;
   scheduleLocalCheck();
   migrateDocsToIDB();
   initDataProtection();
@@ -14396,6 +14694,17 @@ function doAvisarInicioTrial(){
   window.open('https://wa.me/5511912659906?text=' + encodeURIComponent(msg));
 }
 function afterLGPD(){
+  if(!_segFeito){ _segFeito = true; segurancaNaAbertura(afterLGPD).catch(e => { console.warn('abertura', e); afterLGPD(); }); return; }
+  if(window._PRINC){
+    abrirPrincipal().then(afterLGPD, async e => {
+      console.warn('abrirPrincipal', e);
+      // banco travado costuma se resolver sozinho: primeiro pede para tentar de novo. Se sumiu de verdade, oferece a cópia.
+      const _t = parseInt(sessionStorage.getItem('vfc_tent')||'0'); sessionStorage.setItem('vfc_tent', String(_t+1));
+      if(e.name !== 'TimeoutError' || _t >= 2){ const c = (await acharCopias())[0]; if(c){ oferecerCopia(c, 'O histórico principal deste aparelho não foi encontrado.', () => location.reload()); return; } }
+      vfcConfirm({icon:'🛟', title:'Não consegui abrir seu histórico', msg:'O navegador não liberou os dados agora. <b>Eles não foram apagados pelo app.</b><br>Feche o app por completo e abra de novo.', note:'Se repetir, chame o suporte antes de limpar qualquer coisa.', noteColor:'var(--warning)', single:true, yesLabel:'Tentar de novo', yesBg:'var(--primary)', yes:'location.reload()'});
+    });
+    return;
+  }
   if(window._LOCKED){showLockScreen();return;}
   // v10.19: autocura — há pacientes salvos mas faltou o perfil (backup antigo restaurado): não pede cadastro de novo
   try{

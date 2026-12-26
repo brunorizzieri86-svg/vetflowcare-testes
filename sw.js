@@ -2,7 +2,7 @@
 // Estratégia: Network-First (busca atualização na rede; cache só responde offline)
 // B&G Systems | Todos os direitos reservados | marca de autoria vfc-sig-7Qx9mK2-bg26
 
-const CACHE = 'vetflowcare-v10.35';
+const CACHE = 'vetflowcare-v10.37';
 
 // 9.74: cadastro em tela única, sem fotos de animais — register-data-art.png e
 // register-security-art.png não são mais usados nessa tela e saíram do pré-cache.
@@ -36,7 +36,8 @@ self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(k => k !== CACHE).map(k => caches.delete(k))
+        keys.filter(k => k !== CACHE && k !== 'vfc-cofre')   // v10.37: 'vfc-cofre' é a terceira cópia dos dados do usuário
+          .map(k => caches.delete(k))
       )
     )
   );
@@ -54,7 +55,9 @@ self.addEventListener('fetch', e => {
 
   e.respondWith(
     fetch(e.request, {cache: 'no-cache'})
-      .then(resp => {
+      .then(async resp => {
+        // v10.37: site fora do ar ou no meio de uma publicação (404/503): abre a versão guardada
+        if (resp && resp.status >= 400 && e.request.mode === 'navigate') { const g = (await caches.match(e.request)) || (await caches.match('./index.html')); if (g) return g; }
         // Atualiza o cache com a resposta mais nova
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
