@@ -171,7 +171,7 @@ main{padding:16px}
 .tl-date.past{color:var(--vac)}
 .subtabs{display:flex;gap:6px;margin-bottom:14px}
 .subtabs .chip{flex:1;text-align:center;padding:9px 0;font-size:13px}
-.wa-btn{width:38px;height:38px;border-radius:50%;background:#25D366;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa-btn{width:38px;height:38px;border-radius:50%;background:#1DB257;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .hbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:transform .12s}
 .hbtn:active{transform:scale(.9);background:rgba(255,255,255,.32)}
 .hbtn.hdanger{background:rgba(224,82,82,.3);border-color:rgba(255,160,160,.5)}
@@ -3490,6 +3490,75 @@ body.dark :is(.ftopo small,.fexp,.fper,.fs1 span,.fs1 small,.ce,.cs,.fbal>small,
 .fbal:not(.vb),#mainContent .ftot{background:#fff!important;border:1px solid var(--kb)!important;border-top:5px solid var(--kf)!important;box-shadow:0 5px 14px -10px rgba(20,40,77,.4)}.fbal:not(.vb) .fb1 i,.fct>i{background:var(--kp)}.fbal:not(.vb)>b{color:var(--k);font-size:19px}.fbal:not(.vb)>b.mn{font-size:15.5px}.fct{background:#fff;border:1px solid var(--kb);border-left:5px solid var(--kf)}
 body.dark .fbal:not(.vb),body.dark #mainContent .ftot{background:var(--ks)!important}body.dark .fct{background:var(--ks)}body.dark :is(.fbal:not(.vb) .fb1 i,.fct>i){background:rgba(255,255,255,.1)}
 @media(max-width:350px){.fbal:not(.vb)>b{font-size:16.5px}}
+
+/* v10.41: botões do Financeiro e de Ajustes com o mesmo acabamento plástico do resto do app (pílula, brilho em cima, sombra da própria cor) */
+.k-zap{--k:#14703C;--ks:#E4F6EB;--kb:#A6DBBB;--kf:#4DB878;--kp:#C3EBD1;--kd:#0F5A30}
+.k-zap{--f:#1DB257;--sb:29,178,87}.k-azul{--f:#3A8CC4;--sb:58,140,196}.k-coral{--f:#DB5B4C;--sb:219,91,76}.k-verde{--f:#2AA673;--sb:42,166,115}.k-turq{--f:#2499B2;--sb:36,153,178}.k-agua{--f:#2F5590;--sb:47,85,144}.k-cinza{--f:#2F5590;--sb:47,85,144}
+.kb{height:40px;padding:0 15px;border-radius:22px!important;font-size:14px;font-weight:700;gap:6px;isolation:isolate;transition:transform .08s ease,filter .08s ease;touch-action:manipulation}
+.kb::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.kb.s{background:var(--f,#2F5590)!important;border:0!important;color:#fff!important;box-shadow:0 5px 12px -5px rgba(var(--sb,47,85,144),.75),inset 0 1px 0 rgba(255,255,255,.5)!important}.kb.s::after{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 62%)}
+.kb:not(.s),.chip:not(.on):not([style*="background"]),#mainContent:has(.ftopo) .chip:not(.on){background:linear-gradient(180deg,#fff 20%,#E1EEF3)!important;color:#24446B!important;border:1.5px solid #B4D0DA!important;box-shadow:0 4px 9px -4px rgba(30,70,100,.38),inset 0 1px 0 #fff!important}
+.chip{min-height:38px;padding:7px 15px;font-size:13.5px;border-radius:20px!important;font-weight:700}#mainContent:has(.ftopo) .chip{height:38px;padding:0 15px!important;border-radius:20px!important;font-size:13.5px}#mainContent:has(.ftopo) .chip.on{background:#2F5590!important;border-color:#2F5590!important;color:#fff!important;background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 62%)!important;box-shadow:0 5px 12px -5px rgba(47,85,144,.75),inset 0 1px 0 rgba(255,255,255,.5)!important}
+.kb:active,.chip:active{transform:scale(.95)!important;filter:brightness(.9)}.kb i{font-style:normal;display:flex;flex:none}
+.kb.kq{width:40px}.kb.lg{height:44px;padding:0 24px}.modal .mf .kb{height:46px;font-size:15px;border-radius:24px!important}.fbal .kb{height:36px;font-size:13.5px;align-self:stretch}.f3{gap:8px}.f3 .kb{height:40px;font-size:13.5px;padding:0 5px;gap:5px}.f3.d{display:grid;grid-template-columns:1fr 1fr}.f3.d .kb,.f3.d2 .kb{height:40px;padding:0 6px}.fseg{gap:7px}.fseg .kb{height:40px;padding:0 3px;font-size:13px}.fseg .kb:has(small){height:50px;border-radius:18px!important}.fnav{grid-template-columns:76px 1fr 76px}.fnav .kb{height:36px;font-size:13px;padding:0 4px}.flin .kb{width:94px}.vln .kb,.vob .kb{height:38px}.vsnb .kb{height:38px;width:54px}.ks .mb>.kb{height:42px}.ffil .kb,.ffil .fbus,.ffil select{height:42px}
+.flan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.flan .kb{height:48px;font-size:15px;border-radius:24px!important;padding:0 8px}.fcp i.z{visibility:hidden}
+/* escolhas em formulário: linhas alinhadas de ponta a ponta */
+.chips.ali,#fCMeio,#fCPay,#fPMeio,#fPPay,#fSpecies,#fGender,#fFert,#fPorte{gap:8px}:is(.chips.ali,#fCMeio,#fCPay,#fPMeio,#fPPay,#fSpecies,#fGender,#fFert,#fPorte)>.chip{flex:1 1 auto;justify-content:center;text-align:center;padding:7px 11px}
+#fCPay .chip,#fPPay .chip{min-height:44px;font-size:14.5px}:is(#fCPay,#fPPay) .chip.on[data-v=pago]{background-color:#2AA673!important;border-color:#2AA673!important}:is(#fCPay,#fPPay) .chip.on[data-v=pendente]{background-color:#3A8CC4!important;border-color:#3A8CC4!important}
+body.dark .kb.s{background:var(--f)!important}body.dark :is(.kb:not(.s),.chip:not(.on):not([style*="background"])),body.dark #mainContent:has(.ftopo) .chip:not(.on){background:linear-gradient(180deg,#30486F,#223454)!important;color:#DCE8F4!important;border-color:#46618A!important;box-shadow:0 4px 9px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)!important}
+@media(max-width:350px){.kb{padding:0 11px;font-size:13px}.f3 .kb{font-size:12px;gap:3px;padding:0 2px}.f3 .kb i svg{width:15px}.flan .kb{font-size:13.5px;padding:0 4px;gap:3px}.fseg .kb{font-size:11.5px;padding:0 1px}.fnav{grid-template-columns:66px 1fr 66px}.chip{font-size:12.5px;padding:7px 11px}.modal .mf .kb{font-size:13.5px}.vln .kb{padding:0 10px}}
+/* secundários do app (Cancelar, contorno): mesmo relevo, para não parecerem texto solto */
+.btn.gray,.btn.outline,.btn.dangero{background:linear-gradient(180deg,#fff 20%,#E1EEF3)!important;border:1.5px solid #B4D0DA!important;box-shadow:0 4px 9px -4px rgba(30,70,100,.38),inset 0 1px 0 #fff!important}.btn.gray{color:#24446B!important}.btn.outline{color:#12695E!important}.btn.dangero{color:#C2392F!important;border-color:#EDBDB5!important;background:linear-gradient(180deg,#fff 20%,#FBE7E3)!important}
+body.dark :is(.btn.gray,.btn.outline){background:linear-gradient(180deg,#30486F,#223454)!important;border-color:#46618A!important;box-shadow:0 4px 9px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)!important}body.dark .btn.gray{color:#DCE8F4!important}body.dark .btn.outline{color:#8FEBDF!important}body.dark .btn.dangero{background:linear-gradient(180deg,#5A3A3C,#432B31)!important;border-color:#85524F!important;color:#FFC4BA!important;box-shadow:0 4px 9px -4px rgba(0,0,0,.6)!important}
+
+/* dinheiro: entrada verde, saída vermelha, a receber laranja, atrasado laranja-escuro */
+.k-verde{--f:#23966A;--sb:35,150,106}
+.k-verm{--k:#B3261E;--ks:#FDECEB;--kb:#F3BDB8;--kf:#E07169;--kp:#FAD3D0;--kd:#861B15;--f:#DB463C;--sb:219,70,60}.k-lar{--k:#A85408;--ks:#FFF3E6;--kb:#F7CFA3;--kf:#F0A04B;--kp:#FDDFBD;--kd:#7E3F05;--f:#E27C17;--sb:226,124,23}.k-queim{--k:#97400D;--ks:#FBEBE1;--kb:#E9BC9F;--kf:#C76A31;--kp:#F5D2BC;--kd:#6E2E08;--f:#B9531B;--sb:185,83,27}
+body.dark .k-verm{--k:#FFB3AD;--ks:#472A31;--kb:#7A4046;--kf:#B04C48}body.dark .k-lar{--k:#FFCB94;--ks:#453527;--kb:#775636;--kf:#B8762F}body.dark .k-queim{--k:#F3AF87;--ks:#40291F;--kb:#73472F;--kf:#A2572C}
+.ent{color:#157554!important}.sai{color:#B3261E!important}body.dark .ent{color:#8FE0BD!important}body.dark .sai{color:#FFB3AD!important}.fs1 b.neg,.fres.neg strong,.fcp em.n{color:#B3261E!important}.fres.pos strong{color:#157554}body.dark .fres.pos strong{color:#8FE0BD}body.dark :is(.fs1 b.neg,.fres.neg strong,.fcp em.n){color:#FFB3AD!important}
+.fbar i.s,.fcp i.s,.cs::before{background:#E07169!important}
+:is(#fCPay,#fPPay) .chip.on[data-v=pago]{background-color:#23966A!important;border-color:#23966A!important}:is(#fCPay,#fPPay) .chip.on[data-v=pendente]{background-color:#E27C17!important;border-color:#E27C17!important;box-shadow:0 5px 12px -5px rgba(226,124,23,.75),inset 0 1px 0 rgba(255,255,255,.5)!important}
+/* busca e filtros */
+.fbusca{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}.fbc{position:relative;min-width:0}.fbc>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#5F7F92;display:flex;pointer-events:none}.fbusca .fbus{margin:0!important;height:44px;border-radius:22px!important;padding:0 38px 0 40px!important;font-size:16px!important;background:#fff}.fbusca>.kb{height:44px}.fbx{position:absolute;right:4px;top:4px;width:36px;height:36px;border-radius:50%;background:none;color:#4A5B70;font-size:15px}body.dark .fbusca .fbus{background:#1A2B49}body.dark .fbc>i,body.dark .fbx{color:#B9C9DA}
+.ftags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:4px}.ftag{height:34px;font-size:12.5px;padding:0 12px}.ftag b{color:#B3261E;font-size:12px}body.dark .ftag b{color:#FFB3AD}.ftots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:11px}.ftots>div{background:var(--ks);border:1px solid var(--kb);border-left:5px solid var(--kf);border-radius:13px;padding:8px 11px}.ftots small{display:block;font-size:12.5px;color:#55667C}.ftots b{font-size:15.5px;color:var(--k);white-space:nowrap}body.dark .ftots small{color:#A9BACD}
+.chips.ali>.kb{flex:1 1 auto;height:40px;padding:0 12px;font-size:13.5px}.ffd{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ffd>div{min-width:0}.kb.lg{width:100%}.kb.lg i{margin-right:2px}
+@media(max-width:350px){.fbusca>.kb{padding:0 10px;font-size:12.5px;gap:3px}.fbusca .fbus{font-size:15px!important;padding:0 32px 0 36px!important}.chips.ali>.kb{font-size:12.5px;padding:0 9px}}
+
+/* grade certinha: 5 opções = 3 + 2; as demais em 2 ou 4 colunas iguais */
+.chips.g5,#fCMeio,#fPMeio{display:grid;grid-template-columns:repeat(6,1fr)}:is(.chips.g5,#fCMeio,#fPMeio)>*{grid-column:span 2;min-width:0;padding-left:4px!important;padding-right:4px!important}:is(.chips.g5,#fCMeio,#fPMeio)>:nth-child(n+4){grid-column:span 3}.chips.g2,#fCPay,#fPPay{display:grid;grid-template-columns:1fr 1fr}.chips.g4{display:grid;grid-template-columns:repeat(4,1fr)}.chips.g4>.chip{padding:7px 2px!important;font-size:12.5px;min-width:0}
+@media(max-width:379px){.chips.g4{grid-template-columns:1fr 1fr}.chips.g4>.chip{font-size:13px}}
+.chips.g4{grid-template-columns:1.18fr .95fr .95fr 1.22fr}.chips.g4>.chip{white-space:nowrap}.ftots{grid-template-columns:1fr 1fr}.ftots>:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:379px){.chips.g4{grid-template-columns:1fr 1fr}}
+/* atrasado = vermelho (mais forte); despesa = vermelho mais suave */
+.k-queim{--k:#B0201C;--ks:#FDEAE9;--kb:#F1B3AE;--kf:#D13B33;--kp:#F9CDC9;--kd:#83130F;--f:#CC2F28;--sb:204,47,40}.k-verm{--k:#B8443B;--ks:#FDF0EE;--kb:#F2C6C0;--kf:#E58A81;--kp:#FADAD6;--kd:#8B2E27;--f:#DE635A;--sb:222,99,90}
+body.dark .k-queim{--k:#FFA9A2;--ks:#4C2429;--kb:#84393C;--kf:#C0413B}body.dark .k-verm{--k:#FFBDB6;--ks:#43303A;--kb:#6F474E;--kf:#A9605C}
+/* tamanhos: principal 42px (padrão do app) · secundário 32px, só na largura do texto. A área de toque continua maior que o desenho */
+.kb{height:32px;padding:0 13px;font-size:12.5px;border-radius:18px!important;gap:5px}.kb::before{inset:-6px 0}
+.kb.kq{width:34px;height:34px}.ftopo .kb:not(.kq){height:34px}
+.flan{margin:12px 0 16px}.flan .kb,.kb.pri{height:42px;font-size:14px;border-radius:22px!important;padding:0 10px}
+.modal .mf .kb{height:42px;font-size:14px;border-radius:22px!important}.ks .mb>.kb{height:34px}
+.fbal .kb{height:30px;align-self:flex-start;padding:0 13px;font-size:12.5px}.fbal.vb .kb{align-self:center}
+.f3{gap:7px}.f3 .kb{height:32px;font-size:12.5px;padding:0 4px;gap:5px}.f3 .kb i svg{width:15px;height:15px}.f3.d{display:flex;justify-content:flex-end}.f3.d .kb{height:30px;padding:0 13px}.f3.d2 .kb{height:34px}
+.fseg{gap:6px}.fseg .kb{height:32px;font-size:12.5px;border-radius:17px!important}.fseg .kb:has(small){height:42px;border-radius:15px!important}.fnav{grid-template-columns:62px 1fr 62px}.fnav .kb{height:30px;font-size:12.5px}
+.fbusca .fbus{height:40px;border-radius:20px!important}.fbusca>.kb{height:36px;align-self:center}.fbx{top:2px}.ffil .kb{height:34px;align-self:center}.ffil select{height:38px}.ftag{height:30px;font-size:12px}
+.flin .kb{width:78px;height:32px}.vln .kb,.vob .kb{height:32px;min-width:0}.vsnb .kb{height:32px;width:46px}.kb.lg{width:auto;height:36px;padding:0 20px;font-size:13px;display:flex;margin:14px auto 0}.kb.lg.pri{height:42px;font-size:14px;padding:0 26px}.fsalva{height:42px!important;font-size:14px!important}
+.chip,#mainContent:has(.ftopo) .chip{min-height:32px;height:auto;padding:6px 13px!important;font-size:12.5px;border-radius:17px!important}.chips.ali>.kb{height:33px;font-size:12.5px}.chips.g4>.chip{padding:6px 2px!important;font-size:12.5px}#fCPay .chip,#fPPay .chip{min-height:36px;font-size:13.5px}
+@media(max-width:350px){.flan .kb{font-size:13px;padding:0 4px}.f3 .kb{font-size:11.5px;gap:3px}.fseg .kb{font-size:11.5px}.modal .mf .kb{font-size:13px}}
+/* v10.42: área de toque de 40px ou mais em todo botão pequeno, sem aumentar o desenho; ícones soltos viram botão */
+.btn.sm{overflow:visible;min-height:32px}
+.btn.sm::before,.chip::before,.cal-chip::before,.profile-chip::before,.ptabs button::before,.switch::before,.sec-h button::before,.tq::before{content:"";position:absolute;inset:-5px 0;pointer-events:auto}
+.chip,.cal-chip,.profile-chip,.ptabs button,.sec-h button,.tq{position:relative}
+.btn.sm::before,.sec-h button::before,.profile-chip::before{inset:-6px 0}
+.switch::before{inset:-9px -6px}
+.filters{padding-top:5px!important;padding-bottom:5px!important;margin-top:-5px;margin-bottom:-5px}
+.btn.sm.ic{width:34px;min-width:34px;height:32px;padding:0;font-size:14px;flex-shrink:0;border-radius:17px!important}.btn.sm.ic::before{inset:-6px -4px}
+.icg{display:flex;gap:9px!important;align-items:center;flex-shrink:0}
+.tq{background:none}.tq::before{inset:-9px}
+.evt .chev,.acard .chev{align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:32px;margin-right:-8px}
+.cal-day{min-height:40px}
+[onclick="abrirBusca()"],[onclick^="calShift("],[onclick="openRemovePass()"],[onclick="viewTermsAgain()"]{position:relative}
+[onclick="abrirBusca()"]::before,[onclick^="calShift("]::before,[onclick="openRemovePass()"]::before,[onclick="viewTermsAgain()"]::before{content:"";position:absolute;inset:-6px -4px}[onclick="viewTermsAgain()"]::before{inset:-14px 0}
+.cal-chip{min-height:32px}.cal-chip::before{inset:-4px 0}.evt .btn.sm{min-width:34px}.evt .btn.sm::before{inset:-6px -3px}.kb.kq::before{inset:-6px -4px}
 </style>
 </head>
 <body>
@@ -3647,14 +3716,19 @@ if(!vfcHostOK()) vfcCloneLock('boot');
 const IG_GLYPH = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#fff" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" stroke="#fff" stroke-width="2.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff"/></svg>';
 
 // ═══ AVISO DE NOVA VERSÃO ═══
-const APP_VER = '10.40';
+const APP_VER = '10.42';
 // Novidades desta versão — atualize este bloco a cada lançamento.
 // O aviso aparece automaticamente para TODO usuário que abrir o app numa
 // versão que ainda não viu (controle por APP_VER), uma única vez.
 const NOVIDADES = {
-  ver: '10.40',
+  ver: '10.42',
   titulo: 'Novidades da versão 🚀',
   itens: [
+    ['🌙','Datas da noite acertadas','Em versões antigas, o que era feito entre 21h e meia-noite podia ficar com o dia seguinte. O app já acertou esses registros sozinho. Você não precisa fazer nada.'],
+    ['👆','Botões mais fáceis de acertar','Editar, excluir e imprimir viraram botões de verdade, e os pequenos agora respondem melhor ao toque.'],
+    ['📅','Parcelas no mesmo dia do mês','Antes o app somava 30 dias e o vencimento ia mudando. Peso e vacina também não aceitam mais data que ainda não chegou.'],
+    ['🔎','Busca e filtros no Financeiro','Digite o cliente, o valor ou a data e o app acha em tudo que entrou, saiu ou falta receber. Em <b>Filtros</b> dá para escolher tipo, período, valor, forma de pagamento e ordem.'],
+    ['🎨','Cores do dinheiro','Entrada em verde, saída em vermelho, a receber em laranja e atrasado em vermelho forte. Tudo que abre o WhatsApp usa o mesmo verde, e os botões ficaram mais fáceis de ver.'],
     ['💰','Financeiro novo, mais fácil de entender','Os valores agora têm ponto no milhar (R$ 1.250,00) e cada assunto tem a sua cor. A tela inicial mostra quanto sobrou no mês e quem cobrar agora. O antigo Fluxo virou <b>Resumo</b>, um mês de cada vez: antes, o Mensal somava 12 meses juntos.'],
     ['✍️','Logo, assinatura e certificado explicados','Em Ajustes, assine com o dedo ou use uma foto do papel, e veja como sai no documento antes de salvar. O certificado digital agora é adicionado em 3 passos: o app lê o nome, o CPF e a validade sozinho.'],
     ['📅','Consulta feita sai da tela inicial e continua na Agenda','Preencheu o prontuário ou marcou o pagamento como recebido? Ela sai sozinha da primeira tela. Na Agenda, continua no dia dela: é só tocar para abrir.'],
@@ -4170,6 +4244,7 @@ async function guardarPonto(pref){
 // Roda uma vez ao abrir, ANTES da senha, do cadastro e de qualquer gravação
 let _segFeito = false;
 async function segurancaNaAbertura(seguir){
+  window._verAntes = testStorage.getItem('vfc_ver_dados')||'';
   const raw = testStorage.getItem(LS_KEY);
   if(window._RESCUE){
     // texto ilegível: guarda o original também no banco interno, porque a memória pequena pode estar cheia
@@ -4936,7 +5011,7 @@ function lockForgot(){
  <div class="access-notice"><b>Sua dica de senha</b><p>${hint?esc(hint):'Você ainda não cadastrou uma dica.'}</p></div>
  <p class="access-note">Não enviamos links de redefinição: a senha protege os dados neste aparelho. O suporte não consegue descriptografá-los.</p>
  <button onclick="showLockScreen()">Tentar novamente <span>→</span></button>
- <button class="secondary" onclick="lockForgotWhats(getAuth()?.email||'')">Ajuda pelo WhatsApp</button>
+ <button class="secondary" style="background:#1DB257!important;color:#fff!important;border-color:#1DB257!important" onclick="lockForgotWhats(getAuth()?.email||'')">Ajuda pelo WhatsApp</button>
  <button class="access-link danger" onclick="lockForgot2()">Apagar dados deste aparelho</button>`);
 }
 function lockForgotWhats(email){
@@ -5414,7 +5489,7 @@ function avisoTexto(pet, tipo, refId){
   if(tipo === 'med'){
     const m = pet.medications.find(x => x.id === refId);
     if(!m) return ola + vetSign();
-    return `${ola}\n\nLembrete da medicação do(a) ${pet.name}:\n*${m.name}* — ${m.dosage}, ${m.freq} às ${m.time}.\n\nQualquer reação diferente, me avise na hora.${vetSign()}`;
+    return `${ola}\n\nLembrete da medicação do(a) ${pet.name}:\n*${m.name}* — ${m.dosage}, ${m.freq}${m.time?` às ${m.time}`:''}.\n\nQualquer reação diferente, me avise na hora.${vetSign()}`;
   }
   if(tipo === 'confirma'){
     const a = pet.appointments.find(x => x.id === refId);
@@ -5466,7 +5541,7 @@ function openAvisarTutor(petId, tipo, refId){
     <div style="font-size:11px;color:var(--muted);margin-top:5px">
       Confira e ajuste o texto antes de enviar. O WhatsApp abre com a mensagem já escrita — você só toca em enviar.</div>`,
     `<button class="btn gray" onclick="closeSheet()">Cancelar</button>
-     <button class="btn" style="background:#25D366" onclick="enviarAvisoTutor('${petId}')">💬 Abrir WhatsApp</button>`);
+     <button class="btn" style="background:#1DB257" onclick="enviarAvisoTutor('${petId}')">💬 Abrir WhatsApp</button>`);
 }
 function trocarModelo(petId, tipo, refId, btn){
   const pet = DB.pets.find(p => p.id === petId);
@@ -5817,10 +5892,10 @@ function finSoma(j, all){
 const FINPER = {m:['Mês','mês','no mês passado'],t:['Trimestre','trimestre','no trimestre passado'],s:['Semestre','semestre','no semestre passado'],a:['Ano','ano','no ano passado']};
 function finSetPer(p){ finPeriod = p; finOff = 0; render(); }
 
-// Cada assunto tem a sua cor suave, igual em todas as telas: entrou = verde, a receber = azul, atrasado = coral, despesas = turquesa
-const FK = {receb:'k-verde', rec:'k-azul', atrasado:'k-coral', desp:'k-turq', fluxo:'k-agua'};
+// Cada assunto tem a sua cor suave, igual em todas as telas: entrada = verde, saída = vermelho, a receber = laranja, atrasado = laranja-escuro
+const FK = {receb:'k-verde', rec:'k-lar', atrasado:'k-queim', desp:'k-verm', fluxo:'k-agua'};
 const FT = {receb:['Recebido','O que já entrou'], rec:['A receber','Cobranças ainda no prazo'], atrasado:['Atrasado','Cobranças que já venceram'], desp:['Despesas','O que você gastou'], fluxo:['Resumo','Entrou, saiu e sobrou']};
-const FIC = {receb:'<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/>', rec:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', atrasado:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>', desp:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/>', fluxo:'<path d="M5 20V11M12 20V4M19 20v-6"/>', meta:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/>', pata:'<circle cx="6" cy="11" r="1.600"/><circle cx="10" cy="6.500" r="1.600"/><circle cx="14.500" cy="6.500" r="1.600"/><circle cx="18" cy="11" r="1.600"/><path d="M12 12c-2.500 0-5 2.700-5 5 0 1.700 1.300 2.300 2.500 2.300 1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c1.200 0 2.500-.6 2.500-2.300 0-2.300-2.500-5-5-5z"/>', pct:'<path d="m6 18 12-12"/><circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/>', zap:'<path d="M4.500 19.500 6 15.500A8 8 0 1 1 9 18.300z"/>', mais:'<path d="M6 12h.01M12 12h.01M18 12h.01"/>', ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>'};
+const FIC = {receb:'<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/>', rec:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', atrasado:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>', desp:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/>', fluxo:'<path d="M5 20V11M12 20V4M19 20v-6"/>', meta:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/>', pata:'<circle cx="6" cy="11" r="1.600"/><circle cx="10" cy="6.500" r="1.600"/><circle cx="14.500" cy="6.500" r="1.600"/><circle cx="18" cy="11" r="1.600"/><path d="M12 12c-2.500 0-5 2.700-5 5 0 1.700 1.300 2.300 2.500 2.300 1 0 1.500-.5 2.500-.5s1.500.5 2.500.5c1.200 0 2.500-.6 2.500-2.300 0-2.300-2.500-5-5-5z"/>', pct:'<path d="m6 18 12-12"/><circle cx="7.500" cy="7.500" r="2.500"/><circle cx="16.500" cy="16.500" r="2.500"/>', zap:'<path d="M4.500 19.500 6 15.500A8 8 0 1 1 9 18.300z"/>', mais:'<path d="M6 12h.01M12 12h.01M18 12h.01"/>', lupa:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>', filtro:'<path d="M4 6h16M7 12h10M10 18h4"/>', soma:'<path d="M12 5v14M5 12h14"/>', volta:'<path d="M9 7 4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 0 8h-2"/>', lapis:'<path d="m5 19 1-4L16 5l3 3L9 18z"/>', lixo:'<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13"/>', ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>'};
 function fic(n, t){ return `<svg viewBox="0 0 24 24" width="${t||18}" height="${t||18}" fill="none" stroke="currentColor" stroke-width="${n==='mais'?3:2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FIC[n]}</svg>`; }
 function finPlural(n,u,p){ return `${n} ${n===1?u:p}`; }
 function finVai(v){ finView = v; finOff = 0; finRecOff = 0; finQ = ''; render(); (document.scrollingElement||document.body).scrollTop = 0; const m = document.getElementById('mainContent'); if(m) m.scrollTop = 0; }
@@ -5828,52 +5903,108 @@ function finTopo(t, sub, volta){ const o = !!DB.settings.finHideValues; return `
 function finCem(p, t){ const n = Math.round(p/t*100); return p>0&&n<1 ? 'menos de R$ 1' : `R$ ${n}`; }
 function finBarra(entrou, saiu){ const t = Math.max(entrou, saiu, 1); return `<div class="fbar" aria-hidden="true"><i class="e" style="width:${entrou/t*100}%"></i></div><div class="fbar" aria-hidden="true"><i class="s" style="width:${saiu/t*100}%"></i></div>`; }
 function finFrase(s){ if(DB.settings.finHideValues) return ''; if(!s.receb && !s.desp) return 'Nada lançado neste período ainda.'; if(!s.receb) return 'Só houve despesas neste período.'; if(!s.desp) return 'Nenhuma despesa lançada neste período.'; return s.desp<=s.receb ? `De cada R$ 100 que entraram, <b>${finCem(s.desp,s.receb)}</b> foram para despesas.` : `As despesas passaram do que entrou em <b>${fmtBRL(rnd2(s.desp-s.receb))}</b>.`; }
-function finQuando(r){ const d = daysUntil(r.due); return r.status==='pago' ? ['k-verde',`Pago em ${fmtDate(r.paidAt)}`] : d<0 ? ['k-coral',`Atrasado há ${finPlural(-d,'dia','dias')}`] : d===0 ? ['k-azul','Vence hoje'] : d===1 ? ['k-azul','Vence amanhã'] : ['k-azul',`Vence em ${d} dias`]; }
+function finQuando(r){ const d = daysUntil(r.due); return r.status==='pago' ? ['k-verde',`Pago em ${fmtDate(r.paidAt)}`] : d<0 ? ['k-queim',`Atrasado há ${finPlural(-d,'dia','dias')}`] : d===0 ? ['k-lar','Vence hoje'] : d===1 ? ['k-lar','Vence amanhã'] : ['k-lar',`Vence em ${d} dias`]; }
 // Um cartão só para todas as cobranças: quem, quanto, quando e três botões do mesmo tamanho
 function finCard(r){
   const [k,q] = finQuando(r), tx = r.meioPag && taxaDoMeio(r.meioPag)>0, a = `'${r.kind}','${r.id}'`, m = r.meioPag && MEIOS_PAG[r.meioPag];
   return `<div class="card fitem ${k}"><div class="fi1"><span class="fav">${r.emo}</span><div><b>${esc(r.petName)}</b><small>${esc(r.desc)}</small></div><strong>${fmtBRLFin(r.valor)}</strong></div>
    <div class="fi2"><em>${q}</em><span>${r.status!=='pago'?fmtDate(r.due):m?`${esc(m.label)}${tx?`, fica ${fmtBRLFin(liquidoDe(r.valor,r.meioPag))}`:''}`:''}</span></div>
-   <div class="f3">${r.status==='pago' ? `<button class="kb k-cinza" onclick="undoPaid(${a})">Desfazer</button><button class="kb k-cinza" onclick="editReceivable(${a},'${r.petId}')">Editar</button><button class="kb k-coral" onclick="delReceivable(${a})">Excluir</button>`
-     : `<button class="kb k-verde" onclick="markPaid(${a})">${fic('ok',16)}Recebido</button><button class="kb k-agua" onclick="cobrarWhats(${a})">${fic('zap',16)}Cobrar</button><button class="kb k-cinza" onclick="finMais(${a},'${r.petId}')">Mais</button>`}</div></div>`;
+   <div class="f3">${r.status==='pago' ? `<button class="kb k-cinza ac" onclick="undoPaid(${a})"><i>${fic('volta',18)}</i>Desfazer</button><button class="kb s k-azul ac" onclick="editReceivable(${a},'${r.petId}')"><i>${fic('lapis',18)}</i>Editar</button><button class="kb s k-coral ac" onclick="delReceivable(${a})"><i>${fic('lixo',18)}</i>Excluir</button>`
+     : `<button class="kb s k-verde ac" onclick="markPaid(${a})"><i>${fic('ok',18)}</i>Recebido</button><button class="kb s k-zap ac" onclick="cobrarWhats(${a})"><i>💬</i>Cobrar</button><button class="kb k-cinza ac" onclick="finMais(${a},'${r.petId}')"><i>${fic('mais',18)}</i>Mais</button>`}</div></div>`;
 }
 function finMais(kind, id, petId){
-  const r = allReceivables().find(x=>x.kind===kind&&x.id===id); if(!r) return; const a = `'${kind}','${id}'`, l = (t,p,k,b,fn) => `<div class="flin"><div><b>${t}</b><small>${p}</small></div><button class="kb ${k}" onclick="closeSheet();${fn}">${b}</button></div>`;
-  showSheet(`${r.emo} ${esc(r.petName)}`, `<p class="fexp" style="margin:0 0 4px">${esc(r.desc)}, ${fmtBRL(r.valor)}</p>${l('Mudar o vencimento',`Hoje está para ${fmtDate(r.due)}`,'k-azul','Mudar',`openDueEdit(${a})`)}${l('Corrigir a cobrança','Valor, descrição e forma de pagamento','k-cinza','Editar',`editReceivable(${a},'${petId}')`)}${l('Apagar a cobrança','O app pergunta antes de apagar','k-coral','Excluir',`delReceivable(${a})`)}`, `<button class="kb k-cinza" onclick="closeSheet()">Fechar</button>`);
+  const r = allReceivables().find(x=>x.kind===kind&&x.id===id); if(!r) return; const a = `'${kind}','${id}'`, l = (t,p,k,b,fn) => `<div class="flin"><div><b>${t}</b><small>${p}</small></div><button class="kb s ${k}" onclick="closeSheet();${fn}">${b}</button></div>`;
+  showSheet(`${r.emo} ${esc(r.petName)}`, `<p class="fexp" style="margin:0 0 4px">${esc(r.desc)}, ${fmtBRL(r.valor)}</p>${l('Mudar o vencimento',`Hoje está para ${fmtDate(r.due)}`,'k-lar','Mudar',`openDueEdit(${a})`)}${l('Corrigir a cobrança','Valor, descrição e forma de pagamento','k-azul','Editar',`editReceivable(${a},'${petId}')`)}${l('Apagar a cobrança','O app pergunta antes de apagar','k-coral','Excluir',`delReceivable(${a})`)}`, `<button class="kb k-cinza" onclick="closeSheet()">Fechar</button>`);
 }
 function renderFinPainel(all){
   const so = a => rnd2(a.reduce((s,r)=>s+r.valor,0)), pend = all.filter(r=>r.status==='pendente'), late = pend.filter(r=>daysUntil(r.due)<0), ab = pend.filter(r=>daysUntil(r.due)>=0), pro = isPro(), F = fmtBRLFin, s = finSoma(finJanela('m',0), all), nd = DB.expenses.filter(e=>(e.date||'').startsWith(todayISO().slice(0,7))).length, mes = MONTHS[new Date().getMonth()], pos = s.saldo>=0;
-  const bal = (vw,v,n,b) => `<div class="fbal ${FK[vw]}"><div class="fb1"><i>${fic(vw)}</i><span>${FT[vw][0]}</span></div><b class="${v.length>12?'mn':''}">${v}</b><small>${n}</small><button class="kb" onclick="finView='${vw}';finVai(finView)">${b} <u>›</u></button></div>`;
+  const bal = (vw,v,n,b) => `<div class="fbal ${FK[vw]}"><div class="fb1"><i>${fic(vw)}</i><span>${FT[vw][0]}</span></div><b class="${v.length>12?'mn':''}">${v}</b><small>${n}</small><button class="kb s" onclick="finView='${vw}';finVai(finView)">${b} <u>›</u></button></div>`;
   const urg = [...late, ...ab.filter(r=>daysUntil(r.due)<=3)].sort((x,y)=>(x.due||'').localeCompare(y.due||''));
   return `${finTopo('Financeiro',`${mes} de ${new Date().getFullYear()}`,"goTab(currentTab||'home')")}
-  <div class="card fsal k-agua">${pro?`<div class="fs1"><div><span>${pos?'Sobrou':'Faltou'} em ${mes.toLowerCase()}</span><b class="${pos?'':'neg'}">${DB.settings.finHideValues?F(0):fmtBRL(Math.abs(s.saldo))}</b></div><button class="kb" onclick="finView='fluxo';finVai(finView)">Resumo <u>›</u></button></div><div class="fs2"><div><span class="ce">Entrou</span><b>${F(s.receb)}</b></div><div><span class="cs">Saiu</span><b>${F(s.desp)}</b></div></div>${finBarra(s.receb,s.desp)}<p class="fexp">${finFrase(s)}</p>`:`<div class="fs1"><div><span>Quanto sobrou no mês?</span><small>Veja o que entrou, o que saiu e o que sobrou.</small></div><button class="kb" onclick="finView='fluxo';finVai(finView)">Resumo 🔒</button></div>`}</div>
+  ${finCampo()}
+  <div class="card fsal k-agua">${pro?`<div class="fs1"><div><span>${pos?'Sobrou':'Faltou'} em ${mes.toLowerCase()}</span><b class="${pos?'ent':'neg'}">${DB.settings.finHideValues?F(0):fmtBRL(Math.abs(s.saldo))}</b></div><button class="kb s" onclick="finView='fluxo';finVai(finView)">Ver resumo <u>›</u></button></div><div class="fs2"><div><span class="ce">Entrou</span><b class="ent">${F(s.receb)}</b></div><div><span class="cs">Saiu</span><b class="sai">${F(s.desp)}</b></div></div>${finBarra(s.receb,s.desp)}<p class="fexp">${finFrase(s)}</p>`:`<div class="fs1"><div><span>Quanto sobrou no mês?</span><small>Veja o que entrou, o que saiu e o que sobrou.</small></div><button class="kb" onclick="finView='fluxo';finVai(finView)">Resumo 🔒</button></div>`}</div>
   <div class="fbals">${bal('rec',F(so(ab)),ab.length?finPlural(ab.length,'cobrança no prazo','cobranças no prazo'):'Nada em aberto','Ver todos')}${bal('atrasado',F(so(late)),late.length?finPlural(late.length,'cobrança vencida','cobranças vencidas'):'Tudo em dia','Ver todos')}${bal('receb',F(s.receb),s.n?finPlural(s.n,'pagamento no mês','pagamentos no mês'):'Nada neste mês','Ver todos')}${bal('desp',pro?F(s.desp):'—',pro?(nd?finPlural(nd,'despesa no mês','despesas no mês'):'Nada neste mês'):'Recurso Pro',`Ver todas${pro?'':' 🔒'}`)}</div>
-  <div class="card fnovo"><span>Lançar</span><button class="kb k-azul s" onclick="openChargeForm()">＋ Cobrança</button><button class="kb k-turq s" onclick="${pro?'openExpenseForm()':"openProModal('O controle de despesas é um recurso Pro.')"}">＋ Despesa</button></div>
-  <div class="fsec"><h3>Para cobrar agora</h3><small>${urg.length?'Vencidas e as que vencem em até 3 dias':'Nada vencido e nada vencendo em até 3 dias'}</small></div>${urg.slice(0,3).map(finCard).join('')}${urg.length>3?`<button class="kb k-azul lg" onclick="finVai('${late.length?'atrasado':'rec'}')">Ver as outras ${urg.length-3} <u>›</u></button>`:''}`;
+  <div class="flan"><button class="kb s k-verde" onclick="openChargeForm()"><i>${fic('soma',18)}</i>Nova cobrança</button><button class="kb s k-verm" onclick="${pro?'openExpenseForm()':"openProModal('O controle de despesas é um recurso Pro.')"}"><i>${fic('soma',18)}</i>Nova despesa</button></div>
+  <div class="fsec"><h3>Para cobrar agora</h3><small>${urg.length?'Vencidas e as que vencem em até 3 dias':'Nada vencido e nada vencendo em até 3 dias'}</small></div>${urg.slice(0,3).map(finCard).join('')}${urg.length>3?`<button class="kb s k-lar lg" onclick="finVai('${late.length?'atrasado':'rec'}')">Ver as outras ${urg.length-3} <u>›</u></button>`:''}`;
 }
 function finNav(j, ant, pro, fn, trava){ return `<div class="fnav"><button class="kb" aria-label="Ver ${ant.nome}" onclick="${fn}--;render()">‹ ${ant.curto}</button><b>${j.nome}</b><button class="kb" aria-label="Ver ${pro.nome}" ${trava?'disabled':''} onclick="${fn}++;render()">${pro.curto} ›</button></div>`; }
 function finSeg(l, at, fn){ return `<div class="fseg" style="grid-template-columns:repeat(${l.length},1fr)">${l.map(([k,t,n])=>`<button class="kb ${k===at?'s':''}" aria-pressed="${k===at}" onclick="${fn(k)}">${t}${n===undefined?'':`<small>${n}</small>`}</button>`).join('')}</div>`; }
+// ═══ BUSCA: cliente, paciente, serviço, valor ou data, no que já foi recebido, no que falta receber e nas despesas ═══
+const FFZERO = {tipo:'tudo', per:'tudo', ini:'', fim:'', min:0, max:0, meio:'', cat:'', ord:'novo'};
+let finF = {...FFZERO};
+function finLimpo(t){ return String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function finDataTxt(d){ if(!d) return ''; const [a,m,x] = String(d).slice(0,10).split('-'); return m&&x ? `${x}/${m}/${a} ${+x}/${+m}/${a} ${m}/${a} ${finLimpo(MONTHS[+m-1])} ${a}` : ''; }
+// Tudo do Financeiro numa lista só, já com o texto e as datas prontos para procurar
+function finTudo(){
+  const tut = new Map(DB.pets.map(p=>[p.id, tutorName(p)||''])), out = allReceivables().map(r=>{ const t = r.status==='pago'?'receb':daysUntil(r.due)<0?'atrasado':'rec'; return {t, r, v:Number(r.valor)||0, d:String((r.status==='pago'?r.paidAt:r.due)||''), meio:r.meioPag||'', cat:'', x:finLimpo(`${r.petName} ${tut.get(r.petId)||''} ${r.desc||''} ${r.meioPag?MEIOS_PAG[r.meioPag]?.label||'':''}`), dt:finDataTxt(r.due)+' '+finDataTxt(r.paidAt)}; });
+  if(isPro()) DB.expenses.forEach(e=>out.push({t:'desp', e, v:Number(e.valor)||0, d:String(e.date||''), meio:'', cat:e.cat||'Outros', x:finLimpo(`${e.desc||''} ${e.cat||'Outros'} ${e.obs||''} despesa`), dt:finDataTxt(e.date)}));
+  return out;
+}
+// Cada palavra digitada precisa bater: 12/2026 ou 27/12 = data; 250 ou 1.250,00 = valor; o resto = nome, serviço, categoria…
+function finBate(o, q){
+  return finLimpo(q).replace(/r\$/g,' ').split(/\s+/).filter(Boolean).every(p=>{
+    if(/^\d{1,2}[\/\-.]\d{0,2}([\/\-.]\d{0,4})?$/.test(p) && !/^\d+\.\d{3}$/.test(p)){ let k = p.replace(/[\-.]/g,'/'); k = k.replace(/\/(\d\d)$/, (m,a)=>k.split('/').length===3?'/20'+a:m); return (' '+o.dt).includes(' '+k); }
+    if(/^\d[\d.]*(,\d{0,2})?$/.test(p)){ const n = p.replace(/\./g,''), v = o.v.toFixed(2).replace('.',','); return (n.includes(',') ? v.startsWith(n) : v.split(',')[0]===n || (n.length>1 && v.startsWith(n))) || (/^20\d\d$/.test(n) && o.dt.includes('/'+n)) || o.x.includes(p); }
+    return o.x.includes(p) || (p.length>2 && o.dt.includes(p));
+  });
+}
+function finPeriodo(k){ const h = todayISO(), n = new Date(), y = n.getFullYear(), m = n.getMonth(), D = (a,b,c)=>isoLocal(new Date(a,b,c,12)); return {tudo:['',''], hoje:[h,h], s7:[addDays(h,-7),h], p7:[h,addDays(h,7)], mes:[D(y,m,1),D(y,m+1,0)], ant:[D(y,m-1,1),D(y,m,0)], ano:[y+'-01-01',y+'-12-31']}[k]; }
+function finPassa(o, f){ const [a,b] = f.per==='datas' ? [f.ini,f.fim] : finPeriodo(f.per)||['','']; return (f.tipo==='tudo'||o.t===f.tipo) && (!a||o.d.slice(0,10)>=a) && (!b||(o.d&&o.d.slice(0,10)<=b)) && (!f.min||o.v>=f.min-0.004) && (!f.max||o.v<=f.max+0.004) && (!f.meio||o.meio===f.meio) && (!f.cat||o.cat===f.cat); }
+function finAchados(){ const ord = {novo:(a,b)=>b.d.localeCompare(a.d), velho:(a,b)=>a.d.localeCompare(b.d), maior:(a,b)=>b.v-a.v, menor:(a,b)=>a.v-b.v}[finF.ord]; return finTudo().filter(o=>finPassa(o,finF)&&(!finQ||finBate(o,finQ))).sort(ord); }
+function finQtdF(f){ f = f||finF; return (f.tipo!=='tudo')+(f.per!=='tudo')+(f.min||f.max?1:0)+!!f.meio+!!f.cat; }
+function finCampo(){ const n = finView==='busca'?finQtdF():0; return `<div class="fbusca"><div class="fbc"><i>${fic('lupa',19)}</i><input class="fbus" type="text" enterkeyhint="search" autocomplete="off" placeholder="Cliente, valor ou data" aria-label="Buscar por cliente, valor ou data" value="${esc(finQ)}" oninput="finDigita(this.value)">${finQ?`<button class="fbx" aria-label="Limpar busca" onclick="finDigita('',1)">✕</button>`:''}</div><button class="kb k-agua ${n?'s':''}" onclick="finFiltros()">${fic('filtro',17)}Filtros${n?` (${n})`:''}</button></div>`; }
+function finDigita(v, ja){ finQ = v; const vai = ()=>{ if(finView==='ini' && finQ.trim()){ finF = {...FFZERO}; finView = 'busca'; } const m = document.getElementById('mainContent'); m.innerHTML = renderFinance(); const i = m.querySelector('.fbus'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } }; ja ? vai() : debQ(vai); }
+function finFiltros(){
+  // vindo de uma lista, o filtro já abre no assunto dela
+  window._ff = finView==='busca' ? {...finF} : {...FFZERO, tipo:FT[finView]&&finView!=='fluxo'?finView:'tudo'}; finFilTela();
+}
+const FTIPO = [['tudo','Tudo','k-agua'],['rec','A receber','k-lar'],['atrasado','Atrasado','k-queim'],['receb','Recebido','k-verde'],['desp','Despesas','k-verm']], FPER = [['tudo','Qualquer data'],['hoje','Hoje'],['s7','Últimos 7 dias'],['p7','Próximos 7 dias'],['mes','Este mês'],['ant','Mês passado'],['ano','Este ano'],['datas','Escolher datas']], FORD = [['novo','Mais recentes'],['velho','Mais antigos'],['maior','Maior valor'],['menor','Menor valor']];
+function finFilLe(){ const f = window._ff, g = i=>document.getElementById(i); if(!g('ffMin')) return f; f.min = moedaVal(g('ffMin')); f.max = moedaVal(g('ffMax')); if(g('ffIni')){ f.ini = parseBRDate(g('ffIni').value.trim())||''; f.fim = parseBRDate(g('ffFim').value.trim())||''; } if(g('ffCat')) f.cat = g('ffCat').value; if(g('ffTx')) f.q = g('ffTx').value; return f; }
+function finFilSet(k, v){ const f = finFilLe(); f[k] = f[k]===v && (k==='meio') ? '' : v; if(k==='tipo'){ if(v==='desp') f.meio = ''; else f.cat = ''; } const mb = document.querySelector('#modals .mb'), y = mb?mb.scrollTop:0; finFilTela(); const n = document.querySelector('#modals .mb'); if(n) n.scrollTop = y; }
+// Datas ou valores digitados ao contrário (até antes de de) são trocados, na contagem e no resultado
+function finFilOk(f){ f = {...f}; if(f.per==='datas' && f.ini && f.fim && f.ini>f.fim) [f.ini,f.fim] = [f.fim,f.ini]; if(f.max && f.min>f.max) [f.min,f.max] = [f.max,f.min]; return f; }
+function finFilConta(){ const f = finFilOk(finFilLe()), n = finTudo().filter(o=>finPassa(o,f)&&(!(f.q??finQ)||finBate(o,f.q??finQ))).length, b = document.getElementById('ffVer'); if(b) b.textContent = n ? `Ver ${finPlural(n,'resultado','resultados')}` : 'Nenhum resultado'; }
+function finFilTela(){
+  const f = window._ff, q = f.q??finQ, op = (l,at,k) => `<div class="chips ali ${l.length===5?'g5':'g2'}">${l.map(([v,t,c])=>`<button type="button" class="kb ${c||'k-agua'} ${v===at?'s':''}" aria-pressed="${v===at}" onclick="finFilSet('${k}','${v}')">${t}</button>`).join('')}</div>`;
+  showSheet('Filtrar o Financeiro', `<label for="ffTx">Procurar</label><input id="ffTx" value="${esc(q)}" placeholder="Cliente, paciente, serviço, valor ou data" oninput="finFilConta()">
+    <label>Mostrar</label>${op(FTIPO.filter(x=>x[0]!=='desp'||isPro()),f.tipo,'tipo')}<label>Quando</label>${op(FPER,f.per,'per')}
+    ${f.per==='datas'?`<div class="ffd"><div><label for="ffIni">De</label><input id="ffIni" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${f.ini?fmtDate(f.ini):''}" oninput="maskDate(this);finFilConta()"></div><div><label for="ffFim">Até</label><input id="ffFim" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" value="${f.fim?fmtDate(f.fim):''}" oninput="maskDate(this);finFilConta()"></div></div>`:''}
+    <div class="ffd"><div><label for="ffMin">Valor a partir de</label><input id="ffMin" inputmode="numeric" placeholder="R$ 0,00" value="${moedaInit(f.min)}" data-valor="${f.min||0}" oninput="maskMoeda(this);finFilConta()"></div><div><label for="ffMax">Valor até</label><input id="ffMax" inputmode="numeric" placeholder="R$ 0,00" value="${moedaInit(f.max)}" data-valor="${f.max||0}" oninput="maskMoeda(this);finFilConta()"></div></div>
+    ${f.tipo==='desp'?`<label for="ffCat">Categoria da despesa</label><select id="ffCat" onchange="finFilConta()"><option value="">Todas</option>${EXP_CATS.map(c=>`<option ${f.cat===c?'selected':''}>${c}</option>`).join('')}</select>`:`<label>Forma de pagamento</label>${op(Object.keys(MEIOS_PAG).map(m=>[m,`${MEIOS_PAG[m].emo} ${MEIOS_PAG[m].label}`]),f.meio,'meio')}`}
+    <label>Ordem</label>${op(FORD,f.ord,'ord')}`, `<button class="kb" onclick="window._ff={...FFZERO,q:''};finFilTela()">Limpar</button><button class="kb s k-agua" id="ffVer" onclick="finFilVai()">Ver resultados</button>`);
+  finFilConta();
+}
+function finFilVai(){ const f = finFilOk(finFilLe()); if(f.q!==undefined) finQ = f.q; delete f.q; finF = f; closeSheet(); finView = 'busca'; render(); (document.scrollingElement||document.body).scrollTop = 0; }
+function finTira(k){ if(k==='valor'){ finF.min = finF.max = 0; } else if(k==='q') finQ = ''; else { finF[k] = FFZERO[k]; if(k==='per') finF.ini = finF.fim = ''; } render(); }
+function renderFinBusca(){
+  const l = finAchados(), F = fmtBRLFin, so = t => rnd2(l.filter(o=>o.t===t).reduce((s,o)=>s+o.v,0)), f = finF, tag = (k,t) => `<button class="kb ftag" aria-label="Tirar filtro ${esc(t)}" onclick="finTira('${k}')">${esc(t)} <b>✕</b></button>`;
+  const tags = [f.tipo!=='tudo'&&tag('tipo',FTIPO.find(x=>x[0]===f.tipo)[1]), f.per!=='tudo'&&tag('per',f.per==='datas'?`${f.ini?fmtDate(f.ini):'início'} a ${f.fim?fmtDate(f.fim):'hoje em diante'}`:FPER.find(x=>x[0]===f.per)[1]), (f.min||f.max)&&tag('valor',f.min&&f.max?`${fmtBRL(f.min)} a ${fmtBRL(f.max)}`:f.min?`A partir de ${fmtBRL(f.min)}`:`Até ${fmtBRL(f.max)}`), f.meio&&tag('meio',MEIOS_PAG[f.meio]?.label||f.meio), f.cat&&tag('cat',f.cat)].filter(Boolean).join('');
+  const tot = [['receb','Entrou'],['desp','Saiu'],['rec','A receber'],['atrasado','Atrasado']].filter(x=>l.some(o=>o.t===x[0])).map(([t,n])=>`<div class="${FK[t]}"><small>${n}</small><b>${F(so(t))}</b></div>`).join('');
+  return `${tags?`<div class="ftags">${tags}</div>`:''}<div class="fsec"><h3>${l.length?finPlural(l.length,'resultado','resultados'):'Nada encontrado'}</h3>${l.length?`<small>${FORD.find(x=>x[0]===f.ord)[1]}</small>`:''}</div>${tot?`<div class="ftots">${tot}</div>`:''}${l.length?fatia('fin-busca-'+finQ+JSON.stringify(f),l,o=>o.e?finDespCard(o.e):finCard(o.r)):`<div class="card fvaz"><i>${fic('lupa',24)}</i><b>Nenhum lançamento com isso</b><small>Exemplos: Rose, 250, 1.250,00, 27/12 ou dezembro.</small>${finQtdF()?`<button class="kb s k-agua" onclick="finF={...FFZERO};render()">Tirar os filtros</button>`:''}</div>`}`;
+}
+function finDespCard(e){ const F = fmtBRLFin, c = e.cat||'Outros'; return `<div class="card fitem k-verm"><div class="fi1"><span class="fav" style="background:${despCor(c)}33"><i style="background:${despCor(c)}"></i></span><div><b>${esc(e.desc||'Despesa')}</b><small>${esc(c)}, ${fmtDate(e.date)}${daysUntil(e.date)>0?' (futura)':''}</small></div><strong class="sai">${DB.settings.finHideValues?'':'− '}${F(Number(e.valor)||0)}</strong></div>${e.obs?`<p class="fexp" style="white-space:pre-wrap">${esc(e.obs)}</p>`:''}<div class="f3 d"><button class="kb s k-azul ac" onclick="openExpenseForm('${e.id}')"><i>${fic('lapis',18)}</i>Editar</button><button class="kb s k-coral ac" onclick="delExpense('${e.id}')"><i>${fic('lixo',18)}</i>Excluir</button></div></div>`; }
+function finNaoAchou(t){ return `<div class="card fvaz"><i>${fic('lupa',24)}</i>${t}${finQ?`<button class="kb s k-agua" onclick="finF={...FFZERO};finView='busca';render()">Buscar em todo o Financeiro</button>`:''}</div>`; }
 function renderFinance(){
   const all = allReceivables();
+  if(finView==='busca') return stickyToolbar(finTopo('Buscar','Em tudo que entrou, saiu e falta receber',"finVai('ini')")+finCampo()) + renderFinBusca();
   if(!FT[finView]) return renderFinPainel(all);
   const top = finTopo(FT[finView][0], FT[finView][1], "finVai('ini')"), K = FK[finView];
   if(finView==='fluxo') return stickyToolbar(top) + `<div class="${K}">${renderFluxo()}</div>`;
-  if(finView==='desp'){ const e = renderExpenses(); return stickyToolbar(top) + `<div class="${K}">${e.toolbar}${e.list}</div>`; }
-  const so = a => rnd2(a.reduce((s,r)=>s+r.valor,0)), F = fmtBRLFin, acha = a => finQ ? a.filter(r=>r.petName.toLowerCase().includes(finQ)||(r.desc||'').toLowerCase().includes(finQ)) : a, vaz = t => `<div class="card fvaz"><i>${fic(finView,24)}</i>${t}</div>`;
-  const busca = `<input class="fbus" placeholder="Buscar paciente ou serviço" aria-label="Buscar paciente ou serviço" value="${esc(finQ)}" oninput="finQ=this.value.toLowerCase();debQ(()=>{document.getElementById('mainContent').innerHTML=renderFinance();const i=document.querySelector('#mainContent .fbus');i.focus();i.setSelectionRange(i.value.length,i.value.length)})">`;
-  const buscaN = `<div class="ffil">${busca}<button class="kb k-azul s" onclick="openChargeForm()">＋ Cobrança</button></div>`, tot = (nav,v,t) => `<div class="card ftot">${nav}<b>${F(v)}</b><small>${t}</small></div>`; let h = '', l;
+  if(finView==='desp'){ const e = renderExpenses(); return stickyToolbar(top+(isPro()?finCampo():'')) + `<div class="${K}">${e.toolbar}${e.list}</div>`; }
+  const so = a => rnd2(a.reduce((s,r)=>s+r.valor,0)), F = fmtBRLFin, tot = (nav,v,t) => `<div class="card ftot">${nav}<b>${F(v)}</b><small>${t}</small></div>`; let h = '', l;
   if(finView==='receb'){
     const j = finJanela('m',finRecOff); l = all.filter(r=>r.status==='pago'&&j.months.includes((r.paidAt||'').slice(0,7))).sort((a,b)=>(b.paidAt||'').localeCompare(a.paidAt||''));
-    h = tot(finNav(j,finJanela('m',finRecOff-1),finJanela('m',finRecOff+1),'finRecOff',finRecOff>=0), so(l), l.length?finPlural(l.length,'pagamento recebido','pagamentos recebidos'):'Nenhum pagamento neste mês') + busca;
+    h = tot(finNav(j,finJanela('m',finRecOff-1),finJanela('m',finRecOff+1),'finRecOff',finRecOff>=0), so(l), l.length?finPlural(l.length,'pagamento recebido','pagamentos recebidos'):'Nenhum pagamento neste mês');
   } else {
     l = all.filter(r=>r.status==='pendente'&&(finView==='atrasado')===(daysUntil(r.due)<0)).sort((a,b)=>(a.due||'').localeCompare(b.due||''));
-    if(finView==='atrasado') h = tot('',so(l),l.length?`${finPlural(l.length,'cobrança vencida','cobranças vencidas')}. As mais antigas vêm primeiro.`:'Tudo em dia') + busca;
+    if(finView==='atrasado') h = tot('',so(l),l.length?`${finPlural(l.length,'cobrança vencida','cobranças vencidas')}. As mais antigas vêm primeiro.`:'Tudo em dia');
     else {
       const ps = [['hoje','Hoje',0],['7d','7 dias',7],['quinzenal','15 dias',15],['mensal','30 dias',30],['todos','Todos',1e9]], qt = d => l.filter(r=>daysUntil(r.due)<=d); if(!ps.some(p=>p[0]===finFilter)) finFilter = 'todos'; const lim = ps.find(p=>p[0]===finFilter)[2], tl = l; l = qt(lim);
-      h = tot('',so(l),finFilter==='todos'?finPlural(l.length,'cobrança em aberto','cobranças em aberto'):`${finPlural(l.length,'cobrança vence','cobranças vencem')} ${lim===0?'hoje':`nos próximos ${lim} dias`}`) + `<p class="fper">Vencem em</p>` + finSeg(ps.map(p=>[p[0],p[1],tl.filter(r=>daysUntil(r.due)<=p[2]).length]), finFilter, k=>`finFilter='${k}';render()`) + buscaN;
+      h = tot('',so(l),finFilter==='todos'?finPlural(l.length,'cobrança em aberto','cobranças em aberto'):`${finPlural(l.length,'cobrança vence','cobranças vencem')} ${lim===0?'hoje':`nos próximos ${lim} dias`}`) + `<p class="fper">Vencem em</p>` + finSeg(ps.map(p=>[p[0],p[1],tl.filter(r=>daysUntil(r.due)<=p[2]).length]), finFilter, k=>`finFilter='${k}';render()`);
     }
   }
-  l = acha(l); return stickyToolbar(top) + `<div class="${K}">${h}${l.length?fatia('fin-'+finView,l,finCard):vaz(finQ?'Nada encontrado com essa busca.':finView==='atrasado'?'Nenhuma cobrança atrasada.':finView==='rec'?'Nada a receber neste prazo.':'Nenhum pagamento neste mês.')}</div>`;
+  if(finQ){ const m = new Map(finTudo().filter(o=>o.r).map(o=>[o.r.kind+o.r.id,o])); l = l.filter(r=>finBate(m.get(r.kind+r.id),finQ)); }
+  return stickyToolbar(top+finCampo()) + `<div class="${K}">${h}${l.length?fatia('fin-'+finView,l,finCard):finNaoAchou(finQ?'Nada aqui com essa busca.':finView==='atrasado'?'Nenhuma cobrança atrasada.':finView==='rec'?'Nada a receber neste prazo.':'Nenhum pagamento neste mês.')}${finView==='rec'?`<button class="kb s lg pri k-verde" onclick="openChargeForm()"><i>${fic('soma',18)}</i>Nova cobrança</button>`:''}</div>`;
 }
 const DESP_COR = {'Serviços/Procedimentos':'#C98B8B','Materiais':'#D9A47E','Medicamentos':'#7DB69A','Transporte':'#7FA6C6','Equipamentos':'#6C9BC9','Laboratório':'#6FB5B0','Outros':'#D8B98F'};
 function despCor(c){ return DESP_COR[c] || '#D8B98F'; }
@@ -5885,26 +6016,28 @@ function renderExpenses(){
   let h = finSeg([['mes','Um mês'],['all','Todas as datas']], todas?'all':'mes', k=>`finExpView='${k}';render()`);
   h += `<div class="card ftot">${todas?'':finNav(j,ja,finJanela('m',finExpM+1),'finExpM',finExpM>=0)}<b>${F(tot)}</b><small>${base.length?finPlural(base.length,'despesa lançada','despesas lançadas'):'Nenhuma despesa lançada'}</small>${todas?'':`<div class="fdu"><div><small>${ja.nome.split(' ')[0]}</small><b>${F(ant)}</b></div><div><small>Ano de ${ano}</small><b>${F(so(DB.expenses.filter(e=>(e.date||'').startsWith(ano))))}</b></div></div>${ant&&tot?`<p class="fexp">Você gastou <b>${F(Math.abs(dif))} a ${dif>0?'mais':'menos'}</b> que em ${ja.nome.split(' ')[0].toLowerCase()}.</p>`:''}`}</div>`;
   if(cs.length) h += `<div class="card"><h3 class="ftit">Para onde foi o dinheiro</h3><p class="fexp">De cada R$ 100 gastos, <b>${finCem(cs[0][1],tot)}</b> foram em ${esc(cs[0][0])}.</p><div class="fros"><svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="Divisão das despesas por categoria">${ros}</svg><div>${cs.map(([c,v])=>`<div class="frl"><i style="background:${despCor(c)}"></i><span>${esc(c)}</span><b>${finCem(v,tot).replace(/R\$ (\d+)$/,'$1%').replace('menos de R$ 1','<1%')}</b><small>${F(v)}</small></div>`).join('')}</div></div></div>`;
-  h += `<div class="ffil"><select id="fDCat" aria-label="Mostrar categoria" onchange="finExpCat=this.value;render()"><option value="all">Todas as categorias</option>${EXP_CATS.map(c=>`<option ${finExpCat===c?'selected':''}>${c}</option>`).join('')}</select><button class="kb s" onclick="openExpenseForm()">＋ Despesa</button></div>`;
-  const l = base.filter(e=>finExpCat==='all'||(e.cat||'Outros')===finExpCat).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); if(!l.length) return {toolbar:h, list:`<div class="card fvaz"><i>${fic('desp',24)}</i>${finExpCat!=='all'?'Nenhuma despesa nesta categoria.':todas?'Nenhuma despesa ainda. Toque em ＋ Despesa.':'Nenhuma despesa neste mês.'}</div>`};
-  let m0 = ''; return {toolbar:h, list:fatia('fin-desp-'+finExpView+finExpCat+(todas?'':finExpM), l, e=>{ const m = (e.date||'').slice(0,7), t = todas&&m!==m0 ? `<div class="fsec"><h3>${m?`${MONTHS[+m.slice(5)-1]} de ${m.slice(0,4)}`:'Sem data'}</h3><small>${F(so(l.filter(x=>(x.date||'').slice(0,7)===m)))}</small></div>` : ''; m0 = m; return t+`<div class="card fitem"><div class="fi1"><span class="fav" style="background:${despCor(e.cat||'Outros')}33;color:${despCor(e.cat||'Outros')}"><i style="background:${despCor(e.cat||'Outros')}"></i></span><div><b>${esc(e.desc)}</b><small>${esc(e.cat||'Outros')}, ${fmtDate(e.date)}${daysUntil(e.date)>0?' (futura)':''}</small></div><strong>${F(e.valor)}</strong></div>${e.obs?`<p class="fexp" style="white-space:pre-wrap">${esc(e.obs)}</p>`:''}<div class="f3 d"><button class="kb k-cinza" onclick="openExpenseForm('${e.id}')">Editar</button><button class="kb k-coral" onclick="delExpense('${e.id}')">Excluir</button></div></div>`; })};
+  h += `<div class="ffil"><select id="fDCat" aria-label="Mostrar categoria" onchange="finExpCat=this.value;render()"><option value="all">Todas as categorias</option>${EXP_CATS.map(c=>`<option ${finExpCat===c?'selected':''}>${c}</option>`).join('')}</select><button class="kb s k-verm" onclick="openExpenseForm()">＋ Despesa</button></div>`;
+  let l = base.filter(e=>finExpCat==='all'||(e.cat||'Outros')===finExpCat).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(finQ){ const m = new Map(finTudo().filter(o=>o.e).map(o=>[o.e,o])); l = l.filter(e=>finBate(m.get(e),finQ)); }
+  if(!l.length) return {toolbar:h, list:finNaoAchou(finQ?'Nada aqui com essa busca.':finExpCat!=='all'?'Nenhuma despesa nesta categoria.':todas?'Nenhuma despesa ainda. Toque em ＋ Despesa.':'Nenhuma despesa neste mês.')};
+  let m0 = ''; return {toolbar:h, list:fatia('fin-desp-'+finExpView+finExpCat+finQ+(todas?'':finExpM), l, e=>{ const m = (e.date||'').slice(0,7), t = todas&&m!==m0 ? `<div class="fsec"><h3>${m?`${MONTHS[+m.slice(5)-1]} de ${m.slice(0,4)}`:'Sem data'}</h3><small>${F(so(l.filter(x=>(x.date||'').slice(0,7)===m)))}</small></div>` : ''; m0 = m; return t+finDespCard(e); })};
 }
 function renderFluxo(){
   if(!isPro()) return `<div class="card fvaz"><i>${fic('fluxo',24)}</i><b>Resumo financeiro</b><small>Veja quanto entrou, saiu e sobrou, por mês, trimestre, semestre ou ano.</small><button class="kb s" onclick="openProModal('O fluxo financeiro é um recurso Pro.')">Conhecer o Pro</button></div>`;
   const all = allReceivables(), J = k => finJanela(finPeriod, finOff+k), j = J(0), a = finSoma(j,all), ant = finSoma(J(-1),all), P = FINPER[finPeriod], F = fmtBRLFin, pos = a.saldo>=0, t = Math.max(a.receb,a.desp,1), hid = DB.settings.finHideValues;
   const conta = (k,ic,s,n,p,v) => `<div class="fct ${k}"><i>${ic}</i><div><b>${n}</b><small>${p}</small></div><strong>${s}${F(v)}</strong></div>`;
   let h = finSeg(Object.keys(FINPER).map(k=>[k,FINPER[k][0]]), finPeriod, k=>`finSetPer('${k}')`) + `<div class="card">${finNav(j,J(-1),J(1),'finOff')}
-    ${conta('k-verde',fic('receb'),'','Entrou',a.n?finPlural(a.n,'pagamento recebido','pagamentos recebidos'):'Nenhum pagamento',a.receb)}${conta('k-turq',fic('desp'),hid?'':'− ','Saiu','Suas despesas',a.desp)}<div class="fres ${pos?'':'neg'}"><div><b>${pos?'Sobrou':'Faltou'}</b><small>${pos?'Entrou menos saiu':'Saiu mais do que entrou'}</small></div><strong>${hid?F(0):fmtBRL(Math.abs(a.saldo))}</strong></div>${finBarra(a.receb,a.desp)}<p class="fexp">${finFrase(a)}${a.liq<a.receb-0.004?` As taxas do cartão levaram ${F(rnd2(a.receb-a.liq))}.`:''}</p>${finOff?`<button class="kb lg" onclick="finOff=0;render()">Voltar para o ${P[1]} atual</button>`:''}</div>`;
-  if(a.prev) h += `<div class="card fprev k-azul"><i>${fic('rec')}</i><div><b>Ainda vai entrar ${F(a.prev)}</b><small>Se todos pagarem, o ${P[1]} fecha com ${F(rnd2(a.saldo+a.prev))}.</small></div></div>`;
+    ${conta('k-verde',fic('receb'),'','Entrou',a.n?finPlural(a.n,'pagamento recebido','pagamentos recebidos'):'Nenhum pagamento',a.receb)}${conta('k-verm',fic('desp'),hid||!a.desp?'':'− ','Saiu','Suas despesas',a.desp)}<div class="fres ${pos?'pos':'neg'}"><div><b>${pos?'Sobrou':'Faltou'}</b><small>${pos?'Entrou menos saiu':'Saiu mais do que entrou'}</small></div><strong>${hid?F(0):fmtBRL(Math.abs(a.saldo))}</strong></div>${finBarra(a.receb,a.desp)}<p class="fexp">${finFrase(a)}${a.liq<a.receb-0.004?` As taxas do cartão levaram ${F(rnd2(a.receb-a.liq))}.`:''}</p>${finOff?`<button class="kb lg" onclick="finOff=0;render()">Voltar para o ${P[1]} atual</button>`:''}</div>`;
+  if(a.prev) h += `<div class="card fprev k-lar"><i>${fic('rec')}</i><div><b>Ainda vai entrar ${F(a.prev)}</b><small>Se todos pagarem, o ${P[1]} fecha com ${F(rnd2(a.saldo+a.prev))}.</small></div></div>`;
   const cols = Array.from({length:6},(_,k)=>finJanela(finPeriod, Math.max(finOff,Math.min(0,finOff+5))-k)).map(x=>({...x,s:finSoma(x,all)})), mx = Math.max(1,...cols.flatMap(c=>[c.s.receb,c.s.desp]));
-  h += `<div class="card"><h3 class="ftit">Comparar</h3><p class="fexp"><span class="ce">Entrou</span> <span class="cs">Saiu</span> À direita, quanto sobrou ou faltou.</p>${cols.map(c=>`<div class="fcp ${c.off===finOff?'on':''}"><b>${c.curto}</b><div>${c.s.receb||c.s.desp?`<div><i class="e" style="width:calc((100% - 90px)*${(c.s.receb/mx).toFixed(3)})"></i><small>${F(c.s.receb)}</small></div><div><i class="s" style="width:calc((100% - 90px)*${(c.s.desp/mx).toFixed(3)})"></i><small>${F(c.s.desp)}</small></div>`:''}</div>${c.s.receb||c.s.desp?`<em class="${c.s.saldo<0?'n':''}"><small>${c.s.saldo<0?'Faltou':'Sobrou'}</small>${hid?F(0):fmtBRL(Math.abs(c.s.saldo))}</em>`:'<em class="z">Sem lançamentos</em>'}</div>`).join('')}</div>`;
+  h += `<div class="card"><h3 class="ftit">Comparar</h3><p class="fexp"><span class="ce">Entrou</span> <span class="cs">Saiu</span> À direita, quanto sobrou ou faltou.</p>${cols.map(c=>`<div class="fcp ${c.off===finOff?'on':''}"><b>${c.curto}</b><div>${c.s.receb||c.s.desp?`<div><i class="e ${c.s.receb?'':'z'}" style="width:calc((100% - 90px)*${(c.s.receb/mx).toFixed(3)})"></i><small>${F(c.s.receb)}</small></div><div><i class="s ${c.s.desp?'':'z'}" style="width:calc((100% - 90px)*${(c.s.desp/mx).toFixed(3)})"></i><small>${F(c.s.desp)}</small></div>`:''}</div>${c.s.receb||c.s.desp?`<em class="${c.s.saldo<0?'n':''}"><small>${c.s.saldo<0?'Faltou':'Sobrou'}</small>${hid?F(0):fmtBRL(Math.abs(c.s.saldo))}</em>`:'<em class="z">Sem lançamentos</em>'}</div>`).join('')}</div>`;
   const at = DB.pets.reduce((s,p)=>s+p.appointments.filter(x=>x.done&&!x.phone&&j.months.includes((x.date||'').slice(0,7))).length,0), cob = rnd2(a.receb+a.prev), tx = cob>0?Math.round(a.receb/cob*100):null, nu = (k,ic,v,n,p) => `<div class="fnu ${k}"><i>${fic(ic)}</i><div><b>${n}</b><small>${p}</small></div><strong>${v}</strong></div>`;
   const meta = parseFloat(DB.settings.metaMensal)||0, mes = finSoma(finJanela('m',0),all).receb, pc = meta?Math.round(mes/meta*100):0;
-  h += `<div class="card"><h3 class="ftit">Entenda os números</h3>${nu('k-agua','pata',at,'Atendimentos feitos','Finalizados neste período')}${a.n?nu('k-verde','receb',F(a.receb/a.n),'Média por pagamento',`Total que entrou dividido por ${a.n}`):''}${tx===null?'':nu('k-azul','pct',tx+'%','Já recebido',a.prev?`Falta entrar ${F(a.prev)} de ${F(cob)}`:'Tudo que venceu no período foi pago')}</div>`;
+  h += `<div class="card"><h3 class="ftit">Entenda os números</h3>${nu('k-agua','pata',at,'Atendimentos feitos','Finalizados neste período')}${a.n?nu('k-verde','receb',F(a.receb/a.n),'Média por pagamento',`Total que entrou dividido por ${a.n}`):''}${tx===null?'':nu('k-verde','pct',tx+'%','Já recebido',a.prev?`Falta entrar ${F(a.prev)} de ${F(cob)}`:'Tudo que venceu no período foi pago')}</div>`;
   if(meta) h += `<div class="card k-azul"><h3 class="ftit">Meta de ${MONTHS[new Date().getMonth()].toLowerCase()}</h3><p class="fexp">${mes>=meta?'<b>Meta batida.</b> Parabéns!':`Faltam <b>${F(rnd2(meta-mes))}</b> para chegar em ${F(meta)}.`}</p><div class="fmeta"><i style="width:${Math.min(100,pc)}%"></i></div><div class="fml"><span>${F(mes)}</span><b>${pc}%</b></div></div>`;
   const pm = {}; a.pagos.forEach(r=>{ const m = r.meioPag||'pix'; pm[m] = (pm[m]||0)+r.valor; }); const lm = Object.entries(pm).sort((x,y)=>y[1]-x[1]);
   if(lm.length) h += `<div class="card"><h3 class="ftit">Como os tutores pagaram</h3>${lm.map(([m,v],i)=>`<div class="fmp"><span>${MEIOS_PAG[m]?.label||m}</span><small>${Math.round(v/a.receb*100)}%</small><b>${F(v)}</b><div class="fbar"><i style="width:${v/a.receb*100}%;background:${['#7DB69A','#7FA6C6','#E7A9A0','#D9A47E','#6FB5B0'][i%5]}"></i></div></div>`).join('')}</div>`;
-  return h + renderProdIndicators() + `<button class="kb lg" onclick="printFluxo()">Baixar relatório em PDF</button>`;
+  return h + renderProdIndicators() + `<button class="kb s lg k-agua" onclick="printFluxo()">Baixar relatório em PDF</button>`;
 }
 function printFluxo(){
   if(DB.settings.finHideValues){ toast('👁 Mostre os valores (botão do olho) antes de baixar o PDF'); return; }
@@ -5912,7 +6045,7 @@ function printFluxo(){
   const rows = fluxoRows().map(r =>
     `<tr><td style="padding:7px;border-bottom:1px solid #ddd">${r.label}</td>
      <td style="padding:7px;border-bottom:1px solid #ddd;color:#1E8E5A">${fmtBRL(r.receb)}</td>
-     <td style="padding:7px;border-bottom:1px solid #ddd;color:#B8860B">${fmtBRL(r.prev)}</td>
+     <td style="padding:7px;border-bottom:1px solid #ddd;color:#B85C0A">${fmtBRL(r.prev)}</td>
      <td style="padding:7px;border-bottom:1px solid #ddd;color:#C0392B">${fmtBRL(r.desp)}</td>
      <td style="padding:7px;border-bottom:1px solid #ddd;font-weight:800">${fmtBRL(r.saldo)}</td></tr>`).join('');
   printShell('Relatório Financeiro',
@@ -5934,7 +6067,7 @@ function openChargeForm(editId){
     <label>Paciente *</label>
     ${pickHTML('fCPet', DB.pets.map(p => ({id:p.id, label:p.name, sub:`${p.species}${tutorName(p)?' · '+tutorName(p):''}`})), c?.petId, '🔍 Digite para buscar o paciente…')}
     <label>Categoria rápida</label>
-    <div class="chips">${CATS.map(k=>`<button class="chip" onclick="const d=document.getElementById('fCDesc');d.value=d.value?d.value+' · '+'${k}':'${k}'">${k}</button>`).join('')}</div>
+    <div class="chips ali g4">${CATS.map(k=>`<button class="chip" onclick="const d=document.getElementById('fCDesc');d.value=d.value?d.value+' · '+'${k}':'${k}'">${k}</button>`).join('')}</div>
     <label>Descrição *</label>
     <input id="fCDesc" value="${esc(c?.desc||'')}" placeholder="Ex: Venda de vermífugo · Banho e tosa">
     <label>Valor total *</label>
@@ -5996,7 +6129,7 @@ function buildChgParcelas(){
   let html = '';
   for(let i=0;i<n;i++){
     const v = i===n-1 ? (total - base*(n-1)).toFixed(2) : base.toFixed(2);
-    const sug = fmtDate(addDays(todayISO(), 30*(i+1)));
+    const sug = fmtDate(addMonths(todayISO(), i+1));
     const oldV = document.getElementById('fCParcV'+i)?.dataset.valor;
     const oldD = document.getElementById('fCParcD'+i)?.value;
     html += `<div style="display:flex;gap:8px;align-items:flex-end;margin-top:8px">
@@ -6177,7 +6310,8 @@ function isPro(){
 function proExpired(){ const L = DB.license; return !!(L && L.code && L.expiresAt && todayISO() > L.expiresAt); }
 function addMonths(iso, m){
   const d = new Date(iso+'T00:00:00');
-  d.setMonth(d.getMonth() + m);
+  const dia = d.getDate(); d.setMonth(d.getMonth() + m);
+  if(d.getDate() !== dia) d.setDate(0);   // 31/01 + 1 mês = 28/02, não 03/03
   return isoLocal(d);
 }
 const PRO_PLANS = {0:'Vitalício', 1:'1 mês', 6:'6 meses', 12:'12 meses'};
@@ -6276,7 +6410,7 @@ function openProModal(reason){
       <div style="font-size:10px;font-weight:800;color:var(--rx);text-transform:uppercase">🔑 ID deste aparelho</div>
       <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
         <b style="font-size:20px;letter-spacing:3px;font-family:monospace;flex:1">AP-${myDevId()}</b>
-        <button class="btn sm" style="background:var(--rx)" onclick="navigator.clipboard.writeText('AP-'+myDevId()).then(()=>toast('📋 ID copiado!'))">📋 Copiar</button></div>
+        <button class="btn sm" style="background:var(--rx)" onclick="copiar('AP-'+myDevId(),'📋 ID copiado!')">📋 Copiar</button></div>
       <div style="font-size:11px;color:var(--muted);margin-top:4px">Seu código Pro é gerado para ESTE ID e só funciona neste aparelho.</div></div>
     ${isPlayStore()
       ? `<button class="btn" style="background:var(--primary);margin-top:12px"
@@ -6284,7 +6418,7 @@ function openProModal(reason){
            🌐 Conheça os planos no nosso site</button>
          <div style="background:var(--bg);border-radius:12px;padding:12px;margin-top:10px;font-size:12px;color:var(--muted)">
            Veja os planos e como assinar no nosso site. Após contratar, você recebe um código de ativação para digitar abaixo. O tempo do plano começa a contar na ativação, com os dias restantes visíveis em Ajustes.</div>`
-      : `<button class="btn" style="background:#25D366;margin-top:12px"
+      : `<button class="btn" style="background:#1DB257;margin-top:12px"
            onclick="window.open('https://wa.me/5511912659906?text=' + encodeURIComponent(msgProWhats()))">
            💬 Assinar pelo WhatsApp da VetFlowCare</button>
          <div style="background:var(--bg);border-radius:12px;padding:12px;margin-top:10px;font-size:12px;color:var(--muted)">
@@ -6538,7 +6672,7 @@ const TOUR_MODS = [
   {go:_tg.tutores, sel:'[onclick*="pplView=\'tutores\'"]', title:'Aba Tutores', text:'Em <b>Pacientes</b> há duas listas: <b>Animais</b> e <b>Tutores</b>. Cadastre primeiro o responsável: os dados dele entram sozinhos em receitas e termos.'},
   {sel:'[onclick*="openTutorForm()"]', title:'Cadastrar tutor', text:'Preencha nome, CPF e telefone. Digite o <b>CEP</b> e o endereço <b>se completa sozinho</b>.', tip:'Com o telefone preenchido, o perfil ganha o botão do WhatsApp.', opt:true},
   {sel:'.card[onclick*="openTutor("]', title:'Abrir o perfil do tutor', text:'Toque no tutor para abrir o perfil, com as abas <b>Responsável</b> e <b>Animais</b>.', needTutor:true},
-  {go:_tg.tutor, sel:'.wa-btn, .btn.success', title:'WhatsApp do tutor', text:'Abre a conversa com o tutor com um toque.', needTutor:true},
+  {go:_tg.tutor, sel:'.wa-btn, [onclick*="wa.me/55"]', title:'WhatsApp do tutor', text:'Abre a conversa com o tutor com um toque.', needTutor:true},
   {sel:'[onclick*="tutorTab=\'animais\'"]', title:'Animais do tutor', text:'Lista os animais do tutor e permite <b>adicionar outro animal já vinculado</b> a ele.', needTutor:true},
   {sel:'[onclick*="tFichaFile"]', title:'Ficha de cadastro em papel', text:'Anexe a <b>foto ou PDF da ficha</b> que o tutor preencheu no papel.', needTutor:true}
  ]},
@@ -6589,6 +6723,7 @@ const TOUR_MODS = [
  ]},
  {id:'finance', icon:'💰', cat:'Rotina da clínica', title:'Financeiro', desc:'Cobranças, recebidos, despesas e fluxo de caixa.', steps:[
   {go:_tg.fin, sel:'[onclick*="openChargeForm"]', title:'➕ Cobrança', text:'Lança uma cobrança avulsa. Os atendimentos com valor já caem aqui sozinhos.'},
+  {sel:'.fbusca', title:'Buscar e filtrar', text:'Digite o <b>cliente</b>, o <b>valor</b> ou a <b>data</b>. Em <b>Filtros</b> você escolhe tipo, período, valor e forma de pagamento.'},
   {sel:'[onclick*="finView=\'rec\'"]', title:'Um cartão para cada valor', text:'<b>A receber</b>: ainda no prazo. <b>Atrasado</b>: já venceu. <b>Recebido</b>: o que entrou no mês. <b>Despesas</b>: o que você gastou. Toque em <b>Ver todos</b> para abrir a lista.'},
   {sel:'[onclick*="finView=\'desp\'"]', title:'Despesas', text:'Mês a mês, com o gráfico de para onde foi o dinheiro.'},
   {sel:'[onclick*="finView=\'fluxo\'"]', title:'Resumo', text:'A conta do mês: o que entrou, o que saiu e quanto sobrou. Dá para ver por trimestre, semestre e ano, comparar períodos e baixar em PDF.'},
@@ -7028,7 +7163,7 @@ function tourHomeCard(){
     <div style="display:flex;align-items:center;gap:10px"><span style="font-size:24px">🎓</span>
       <div style="flex:1"><b style="font-size:14px;color:var(--primary)">Aprenda a usar o VetFlowCare</b>
       <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${st.lessons.length} de ${TOUR_LESSONS.length} aulas práticas concluídas · toque para continuar</div></div>
-      <button style="background:none;color:var(--muted);font-size:16px;padding:4px 8px" onclick="event.stopPropagation();tourHideCard()" aria-label="Dispensar">✕</button></div></div>`;
+      <button class="tq" style="color:var(--muted);font-size:16px;padding:4px 8px" onclick="event.stopPropagation();tourHideCard()" aria-label="Dispensar">✕</button></div></div>`;
 }
 function tourHideCard(){ tourState().hideCard = true; save(); render(); toast('Combinado! As aulas continuam em Ajustes → Ajuda.'); }
 
@@ -7323,6 +7458,52 @@ function doDelApptAgenda(petId, aid){
   save(); render(); toast('Atendimento excluído');
 }
 
+// ═══ v10.42: REGISTROS DA NOITE COM A DATA DO DIA SEGUINTE ═══
+// Até a v10.35 o app usava a data de Londres: das 21h à meia-noite, "hoje" saía como amanhã.
+// O id de cada registro guarda o instante em que ele foi criado, então dá para achar esses casos sem adivinhar.
+// Regra do Bruno (27/12/2026): feito antes da meia-noite fica na data daquela noite. O app acerta sozinho, uma única vez, e guarda um ponto de restauração antes.
+// Não mexe em: visita, despesa ou cobrança com data de hoje em diante (agenda) e receita, termo ou orçamento (papel já entregue).
+const NOITE_FIM = Date.UTC(2026,11,24,20,0);      // antes disto nenhuma versão tinha a correção
+function uidQuando(id){ id = String(id||''); if(!/^[a-z0-9]{12,17}$/.test(id)) return 0; const t = parseInt(id.slice(-8),36); return t > 1704067200000 && t < Date.now()+864e5 ? t : 0; }
+function noiteDe(id, fim){   // só devolve algo se, naquele instante, Londres já estava no dia seguinte
+  const t = uidQuando(id); if(!t || t >= fim) return null;
+  const d = new Date(t), para = isoLocal(d), de = d.toISOString().slice(0,10);
+  return de > para ? {t, de, para} : null;
+}
+// Quem vem direto de uma versão sem a correção pode ter registro errado até este momento
+function noiteFim(){ const v = parseFloat(testStorage.getItem('vfc_seen_ver')||''); return v > 0 && v < 10.36 && !window._verAntes ? Date.now() : NOITE_FIM; }
+function datasNoite(){
+  const hoje = todayISO(), fim = noiteFim(), out = [], troca = (o, cs, n) => out.push(() => cs.forEach(c => { if(o[c] === n.de) o[c] = n.para; }));
+  (DB.pets||[]).forEach(p => {
+    const w = (p.weightHistory||[])[0], nw = w && noiteDe(p.id, fim); if(nw && w.date === nw.de) troca(w, ['date'], nw);
+    const vs = p.vaccines||[], feitas = new Set();
+    vs.forEach(v => {
+      const n = noiteDe(v.id, fim); if(!n) return;
+      // a próxima dose nasce no mesmo instante em que a aplicada é registrada
+      const apl = v.applied ? (v.applied === n.de ? v : null) : vs.find(x => x !== v && x.name === v.name && x.applied === n.de);
+      if(!apl || feitas.has(apl)) return; feitas.add(apl); troca(apl, ['applied','due'], n);
+      vs.forEach(x => { const m = x.applied ? null : noiteDe(x.id, fim), dias = m && x.name === apl.name && Math.abs(m.t-n.t) < 1500 ? protocolDaysFor(x.protocol, x.customDays) : 0;
+        if(dias > 0 && x.due === addDays(n.de, dias)) out.push(() => { x.due = addDays(n.para, dias); }); });
+    });
+    (p.appointments||[]).forEach(a => { const n = noiteDe(a.id, fim); if(n && a.date === n.de && (a.phone || n.de < hoje)) troca(a, ['date','payDue','paidAt'], n); });
+    (p.documents||[]).forEach(d => { const n = noiteDe(d.id, fim); if(n && d.date === n.de) troca(d, ['date'], n); });
+  });
+  (DB.expenses||[]).forEach(e => { const n = noiteDe(e.id, fim); if(n && e.date === n.de && n.de < hoje) troca(e, ['date'], n); });
+  (DB.charges||[]).forEach(c => { const n = noiteDe(c.id, fim); if(n && (c.paidAt === n.de || (c.due === n.de && n.de < hoje))) troca(c, ['due','paidAt','createdAt'], n); });
+  return out;
+}
+async function corrigirDatasNoite(){
+  const st = DB.settings = DB.settings||{}; if(st.noiteOk || window._LOCKED || window._RESCUE || !(DB.pets||[]).length && !(DB.expenses||[]).length) return 0;
+  if(datasNoite().length){
+    let p = false; try{ p = await guardarPonto('q:'); }catch(e){ console.warn('ponto datas', e); }
+    if(!p) return -1;      // sem cópia de segurança não mexe em nada: tenta de novo na próxima abertura
+  }
+  const L = datasNoite(); L.forEach(f => f());
+  DB.settings.noiteOk = APP_VER; save();
+  if(L.length && testStorage.getItem('vfc_entered') && !document.querySelector('#modals .modal')) try{ render(); }catch(e){}
+  return L.length;
+}
+
 function renderHome(){
   const pets = DB.pets, evts = allEvents();
   const od = evts.filter(e=>e.priority==='overdue');
@@ -7372,8 +7553,8 @@ function renderHome(){
               <b style="font-size:13px">${petEmoji(pet)} ${esc(pet.name)}</b>
               <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)} · ${d===1?'amanhã':fmtDate(a.date)}${a.time?' às '+a.time:''}</div>
             </div>
-            <button class="btn sm" style="background:#25D366;flex-shrink:0" onclick="openAvisarTutor('${pet.id}','confirma','${a.id}')">💬 Confirmar</button>
-            <button style="background:none;color:var(--muted);font-size:15px;flex-shrink:0;padding:2px 4px" title="Dispensar hoje" onclick="dismissConfirm('${pet.id}','${a.id}')">✕</button>
+            <button class="btn sm" style="background:#1DB257;flex-shrink:0" onclick="openAvisarTutor('${pet.id}','confirma','${a.id}')">💬 Confirmar</button>
+            <button class="tq" style="color:var(--muted);font-size:15px;flex-shrink:0;padding:2px 4px" title="Dispensar hoje" onclick="dismissConfirm('${pet.id}','${a.id}')">✕</button>
           </div>`).join('')}
         ${aConfirmar.length>6?`<div style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px">+${aConfirmar.length-6} outros — veja na Agenda</div>`:''}
       </div>`;
@@ -7413,7 +7594,7 @@ function renderHome(){
           </div>
           <button style="background:none;color:var(--muted);font-size:15px;padding:2px" onclick="testStorage.setItem('vfc_pro_snooze','${todayISO()}');render()">✕</button>
         </div>
-        ${isPlayStore()?'':`<button class="btn sm" style="background:#25D366;margin-top:10px;width:100%"
+        ${isPlayStore()?'':`<button class="btn sm" style="background:#1DB257;margin-top:10px;width:100%"
           onclick="window.open('https://wa.me/5511912659906?text=' + encodeURIComponent('Oi! Meu plano Pro do VetFlowCare está vencendo e quero renovar. Pode me ajudar?'))">
           💬 Renovar pelo WhatsApp da VetFlowCare</button>`}
       </div>`;
@@ -7439,7 +7620,7 @@ function renderHome(){
         <button class="btn sm" style="flex:1;background:${_cor}" onclick="exportJSON()">💾 Fazer backup</button>
         <button class="btn sm outline" style="flex:1" onclick="openCentralProtecao()">🛡️ Central</button>
       </div>
-      <div style="text-align:center;margin-top:8px"><button style="background:none;color:var(--muted);font-size:11.5px;text-decoration:underline;padding:2px 6px" onclick="jaFizBackup()">Já salvei o backup</button></div></div>`;
+      <div style="text-align:center;margin-top:8px"><button class="btn sm outline" onclick="jaFizBackup()">Já salvei o backup</button></div></div>`;
   }
   const _recLate = allReceivables().some(r=>r.status==='pendente' && daysUntil(r.due)<0);
   h += `<div class="card" style="display:flex;align-items:center;gap:11px;cursor:pointer;margin-bottom:16px;padding:13px 16px" onclick="goFinance()">
@@ -7510,7 +7691,7 @@ function cardIndicacao(){
         <div style="font-weight:800;font-size:17px;line-height:1.22;color:#fff;margin-top:3px">Conhece um <span style="color:#5fe0cf">colega veterinário?</span></div></div>
     </div>
     <div style="font-size:13px;color:#c9d6ea;line-height:1.5;margin:10px 0 14px;position:relative">Envie o VetFlowCare para quem faz atendimento a domicílio: agenda, fichas dos pacientes e financeiro em um só lugar.</div>
-    <button type="button" onclick="indicarColega()" aria-label="Enviar o VetFlowCare para um colega pelo WhatsApp" style="width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(95deg,#2DC0AE,#2DB37A);color:#fff;border:none;border-radius:24px;padding:7px;font-family:inherit;cursor:pointer;box-shadow:0 8px 16px -8px rgba(45,179,122,.7);position:relative">
+    <button type="button" onclick="indicarColega()" aria-label="Enviar o VetFlowCare para um colega pelo WhatsApp" style="width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#5BCB88,#1DB257 62%);color:#fff;border:none;border-radius:24px;padding:7px;font-family:inherit;cursor:pointer;box-shadow:0 8px 16px -8px rgba(45,179,122,.7);position:relative">
       <span style="width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">${INDICA_WA_GLYPH}</span>
       <span style="flex:1;text-align:center;font-weight:800;font-size:15px;letter-spacing:.2px">Enviar pelo WhatsApp</span>
       <span style="width:34px;text-align:center;font-size:22px;font-weight:300;opacity:.9">›</span>
@@ -7700,7 +7881,7 @@ function renderTutorProfile(){
         <div style="color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase">Celular</div>
         <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
           <b style="font-size:15px;flex:1">${fmtPhone(t.phone)}</b>
-          ${wa?`<button class="btn sm success" onclick="window.open('https://wa.me/55${wa}')">💬 Abrir conversa</button>`:''}
+          ${wa?`<button class="btn sm" style="background:#1DB257" onclick="window.open('https://wa.me/55${wa}')">💬 Abrir conversa</button>`:''}
         </div>
         ${wa && animals.length ? `<div style="border-top:1px solid var(--border);margin-top:11px;padding-top:11px">
           <div style="font-size:11px;color:var(--muted);margin-bottom:7px">Enviar um aviso com mensagem pronta sobre:</div>
@@ -7715,7 +7896,7 @@ function renderTutorProfile(){
           <div style="flex:1;min-width:0;font-size:13px"><b>${esc(t.ficha.name)}</b>
           <div style="color:var(--muted);font-size:11px">${fmtDate(t.ficha.date)}</div></div>
           <button class="btn sm outline" onclick="viewTutorFicha('${t.id}')">👁 Ver</button>
-          <button style="background:none;color:var(--muted)" onclick="delTutorFicha('${t.id}')">🗑</button></div>`
+          <button class="btn sm dangero ic" onclick="delTutorFicha('${t.id}')">🗑</button></div>`
         : `<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Anexe a ficha de cadastro em papel (foto ou PDF) — abra-a depois para conferir ou copiar os dados.</div>
           <input type="file" accept="image/*,application/pdf" id="tFichaFile" class="hidden" onchange="uploadTutorFicha('${t.id}',this)">
           <button class="btn sm outline" onclick="document.getElementById('tFichaFile').click()">📎 Anexar ficha (foto ou PDF)</button>`}
@@ -8054,16 +8235,16 @@ function renderPetHealth(pet){
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div><b style="font-size:14px">${esc(g.name)}</b>
         <div style="color:var(--muted);font-size:11px;margin-top:1px">${protocolLabelFor(g)}</div></div>
-        <span style="display:flex;gap:6px;align-items:center">
+        <span class="icg">
         ${g.next ? (g.next.pausada ? '<span class="st" style="background:#E8EDF3;color:#55667A">⏸ Pausada</span>' : late?'<span class="st bad">⚠ Atrasada</span>':'<span class="st prog">📅 Programada</span>') : '<span class="st ok">✓ Em dia</span>'}
-        <button style="background:none;color:var(--muted)" onclick="delVaccineGroup('${pet.id}','${escJS(g.name)}')" aria-label="Excluir vacina">🗑</button></span></div>
+        <button class="btn sm dangero ic" onclick="delVaccineGroup('${pet.id}','${escJS(g.name)}')" aria-label="Excluir vacina">🗑</button></span></div>
 
       ${g.applied.length ? `<div style="margin-top:9px;border-top:1px solid var(--border)">
         ${g.applied.map(d=>`<div style="padding:5px 0;border-bottom:1px solid var(--border)">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px">
             <span style="color:var(--success);font-weight:700">✓ ${fmtDate(d.applied)}</span>
             <span style="color:var(--muted);flex:1;text-align:right">Lote: <b style="color:var(--text)">${esc(d.lot||'—')}</b></span>
-            <button style="background:none;font-size:13px;padding:2px 4px" onclick="openVacDoseEdit('${pet.id}','${d.id}')">✏️</button>
+            <button class="btn sm outline ic" onclick="openVacDoseEdit('${pet.id}','${d.id}')">✏️</button>
           </div>
           ${d.selo?`<div style="margin-top:8px">
             <img src="${d.selo}" style="height:44px;width:auto;max-width:120px;border-radius:6px;border:1.5px solid var(--border);object-fit:contain" alt="Selo da ampola">
@@ -8083,9 +8264,9 @@ function renderPetHealth(pet){
       ${g.next ? `<div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;background:${pausada?'#EEF1F5':late?'rgba(224,82,82,.07)':'var(--vacbg)'};border-radius:10px;padding:9px 12px">
         <div><div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase">${pausada?'Próxima dose · pausada'+(g.next.pausadaEm?' desde '+fmtDate(g.next.pausadaEm):''):'Próxima dose'}</div>
         <b style="font-size:13px;color:${pausada?'var(--muted)':late?'var(--danger)':'var(--vac)'}">${fmtDate(g.next.due)}</b></div>
-        <span style="display:flex;gap:6px">
-          <button style="background:none;font-size:14px" onclick="openVacDoseEdit('${pet.id}','${g.next.id}')">✏️</button>
-          ${pausada?'':`<button class="btn sm" style="background:#25D366" onclick="openAvisarTutor('${pet.id}','vacina','${g.next.id}')">💬 Avisar</button>`}
+        <span class="icg">
+          <button class="btn sm outline ic" onclick="openVacDoseEdit('${pet.id}','${g.next.id}')">✏️</button>
+          ${pausada?'':`<button class="btn sm" style="background:#1DB257" onclick="openAvisarTutor('${pet.id}','vacina','${g.next.id}')">💬 Avisar</button>`}
           <button class="btn sm success" onclick="openApplyVaccineForm('${pet.id}','${g.next.id}')">✓ Aplicar</button>
         </span>
       </div>
@@ -8098,10 +8279,10 @@ function renderPetHealth(pet){
       const done = m.lastDone===todayISO();
       return `<div class="card" style="display:flex;align-items:center;gap:10px">
       <div style="flex:1"><b style="font-size:14px">${esc(m.name)}</b>
-      <div style="color:var(--muted);font-size:12px">${esc(m.dosage)} · ${esc(m.freq)} às ${m.time}</div></div>
-      <button class="btn sm" style="background:#25D366" onclick="openAvisarTutor('${pet.id}','med','${m.id}')">💬 Avisar</button>
-      <button style="background:none;font-size:15px" onclick="openMedForm('${pet.id}','${m.id}')">✏️</button>
-      <button style="background:none;color:var(--muted)" onclick="delRecord('${pet.id}','medications','${m.id}')">🗑</button></div>`;}),
+      <div style="color:var(--muted);font-size:12px">${esc(m.dosage)} · ${esc(m.freq)}${m.time?` às ${esc(m.time)}`:''}</div></div>
+      <button class="btn sm" style="background:#1DB257" onclick="openAvisarTutor('${pet.id}','med','${m.id}')">💬 Avisar</button>
+      <button class="btn sm outline ic" onclick="openMedForm('${pet.id}','${m.id}')">✏️</button>
+      <button class="btn sm dangero ic" onclick="delRecord('${pet.id}','medications','${m.id}')">🗑</button></div>`;}),
     'Nenhuma medicação cadastrada');
 
   const sortedAppts = [...pet.appointments].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
@@ -8115,9 +8296,8 @@ function renderPetHealth(pet){
           <b style="font-size:14px">${a.phone?'📞 ':''}${esc(a.title)}</b>
           ${a.resumo?`<div style="color:var(--muted);font-size:12px;margin-top:2px">${esc(a.resumo)}</div>`:''}
         </div>
-        <span style="display:flex;gap:6px;flex-shrink:0">
-
-        <button style="background:none;font-size:14px" onclick="${a.phone?`openPhoneForm('${pet.id}','${a.id}')`:`openApptForm('${pet.id}','${a.id}')`}">✏️</button><button style="background:none;color:var(--muted)" onclick="delRecord('${pet.id}','appointments','${a.id}')">🗑</button></span></div>
+        <span class="icg">
+        <button class="btn sm outline ic" onclick="${a.phone?`openPhoneForm('${pet.id}','${a.id}')`:`openApptForm('${pet.id}','${a.id}')`}">✏️</button><button class="btn sm dangero ic" onclick="delRecord('${pet.id}','appointments','${a.id}')">🗑</button></span></div>
       ${a.clinic?`<div style="color:var(--muted);font-size:11px;margin-top:5px">📍 ${esc(a.clinic)}</div>`:''}
       ${a.itens?.length?`<div style="margin-top:8px;border-top:1px dashed var(--border);padding-top:7px;font-size:12px">
         ${a.itens.map(it=>`<div style="display:flex;justify-content:space-between;padding:1px 0"><span style="color:var(--muted)">${esc(it.desc)}</span><span>${fmtBRL(it.valor)}</span></div>`).join('')}
@@ -8129,7 +8309,7 @@ function renderPetHealth(pet){
         ${a.phone
           ? `<button class="btn sm outline" onclick="openPhoneForm('${pet.id}','${a.id}')">📞 Editar Orientações</button>`
           : `<button class="btn sm outline" onclick="openRecordForm('${pet.id}','${a.id}')">📋 ${a.record?'Editar':'Preencher'} Prontuário</button>`}
-        <button class="btn sm" style="background:#25D366" onclick="openAvisarTutor('${pet.id}','atend','${a.id}')">💬 Avisar tutor</button>
+        <button class="btn sm" style="background:#1DB257" onclick="openAvisarTutor('${pet.id}','atend','${a.id}')">💬 Avisar tutor</button>
         ${a.record?`<button class="btn sm gray" onclick="printRecord('${pet.id}','${a.id}')">🖨️ Imprimir</button>`:''}
       </div></div>`;}),
     'Nenhum atendimento registrado', '+ Novo Atendimento');
@@ -8324,7 +8504,7 @@ VetFlowCare · Organiza · Conecta · Cuida`;
         ${hint ? `🔑 Dica: <b>${esc(hint)}</b><br>` : ''}📅 Data: <b>${data}</b>
       </div>
       <button onclick="window.open('${url.replace(/'/g,'\'')}','_blank');document.getElementById('modalWhatsLembrete').remove()"
-        style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#25D366,#1da851);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 18px rgba(37,211,102,.35)">
+        style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#1DB257,#1da851);color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 18px rgba(37,211,102,.35)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Enviar pra mim no WhatsApp
       </button>
@@ -8474,10 +8654,10 @@ function renderPetRx(pet){
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div><b style="font-size:14px">${rx.type==='controle'?'Receita Controle Especial':'Receita Simples'}</b>
         <div style="color:var(--muted);font-size:11px">${fmtDate(rx.date)}</div></div>
-        <span style="display:flex;gap:6px">
-        <button style="background:none;font-size:15px" onclick="printRx('${pet.id}','${rx.id}')" title="Imprimir">🖨️</button>
-        <button style="background:none;font-size:15px" onclick="openRxForm('${pet.id}','${rx.id}')" title="Editar">✏️</button>
-        <button style="background:none;color:var(--muted)" onclick="delRecord('${pet.id}','prescriptions','${rx.id}')">🗑</button></span></div>
+        <span class="icg">
+        <button class="btn sm outline ic" onclick="printRx('${pet.id}','${rx.id}')" title="Imprimir">🖨️</button>
+        <button class="btn sm outline ic" onclick="openRxForm('${pet.id}','${rx.id}')" title="Editar">✏️</button>
+        <button class="btn sm dangero ic" onclick="delRecord('${pet.id}','prescriptions','${rx.id}')">🗑</button></span></div>
       <div class="rxcontent">${esc(rx.content).slice(0,280)}${rx.content.length>280?'…':''}</div>
       </div>`).join('')
     : '<div class="card empty"><div class="big">📝</div>Nenhum receituário emitido<br><small>Toque em "+ Novo Receituário" para criar</small></div>'}
@@ -9146,8 +9326,8 @@ function renderPetDocs(pet){
       <div style="flex:1;min-width:0">
         <div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d.name)}</div>
         <div class="docsub" style="color:var(--muted);font-size:11px">${fmtDate(d.date)}</div></div>
-      <button style="background:none;font-size:15px" onclick="viewDoc('${pet.id}','${d.id}')">👁️</button>
-      <button style="background:none;color:var(--muted)" onclick="delRecord('${pet.id}','documents','${d.id}')">🗑</button></div>`).join('')}
+      <button class="btn sm outline ic" onclick="viewDoc('${pet.id}','${d.id}')">👁️</button>
+      <button class="btn sm dangero ic" onclick="delRecord('${pet.id}','documents','${d.id}')">🗑</button></div>`).join('')}
     ${!pet.documents.length?'<div class="empty" style="padding-top:14px">Nenhum arquivo enviado</div>':'<img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="display:none" onload="marcarDocsFaltando()">'}
     ${pet.deceased
       ? '<div style="margin-top:18px;padding:14px 16px;background:#FEF2F2;border:1.5px solid #FECACA;border-radius:14px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">🕊️</span><div style="flex:1"><div style="font-weight:800;color:#991B1B;font-size:13px">Paciente falecido</div><div style="font-size:11px;color:#B91C1C;margin-top:2px">' + (pet.deceased.date ? 'Em ' + fmtDate(pet.deceased.date) : 'Data não informada') + (pet.deceased.notes ? ' · ' + esc(pet.deceased.notes.slice(0,60)) : '') + '</div></div><button onclick="reativarPaciente(\'' + pet.id + '\')" style="background:none;border:1.5px solid #FECACA;color:#B91C1C;border-radius:10px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer">↩ Reativar</button></div>'
@@ -9463,7 +9643,7 @@ function renderAlerts(f){
           onclick="${e.type==='pay' ? 'goFinance()' : (e.type==='vet' && e.priority==='overdue') ? "markApptDone('"+e.petId+"','"+e.id.slice(2)+"')" : "openPet('"+e.petId+"');currentPetTab='health'"}">${(e.type==='vet'&&e.priority==='overdue')?'✓ Concluir':e.priority==='overdue'?(e.type==='pay'?'Receber':'Resolver'):'Ver'}</button>
       </div>
       ${e.type!=='pay' ? `<div style="padding:0 13px 12px">
-        <button class="btn sm" style="background:#25D366;width:100%"
+        <button class="btn sm" style="background:#1DB257;width:100%"
           onclick="openAvisarTutor('${e.petId}','${e.type==='vaccine'?'vacina':e.type==='medication'?'med':'atend'}','${e.id.slice(2)}')">💬 Avisar o tutor pelo WhatsApp</button></div>` : ''}
       </div>`;
   });
@@ -9574,7 +9754,7 @@ function lerImg(input, max, cb){ const f = input.files[0]; if(!f) return; const 
 function openLogoSheet(nova){
   if(!DB.vet.logo && !vetProDocs()) return; window._lgNova = nova||null; const tem = nova||DB.vet.logo;
   vetSheet('k-azul','Sua logo', `${vArq('vLogoFile',0,'logoLida')}<p class="fexp" style="margin:0 0 12px">${nova?'Veja como fica. Gostou? Toque em Usar esta logo.':'Ela fica no topo das receitas, orçamentos, termos e prontuários.'}</p>${vetDocHTML({logo:nova})}
-    <button class="kb ${tem?'':'s'}" style="margin-top:14px" onclick="document.getElementById('vLogoFile').click()">${tem?'Escolher outra imagem':'Escolher imagem'}</button><p class="fexp">PNG ou JPG. Com fundo branco ou transparente fica melhor.</p>${!nova&&DB.vet.logo?`<button class="kb k-coral" style="margin-top:12px" onclick="vetTirar('logo')">Remover logo</button>`:''}`,
+    <button class="kb ${tem?'':'s'}" style="margin-top:14px" onclick="document.getElementById('vLogoFile').click()">${tem?'Escolher outra imagem':'Escolher imagem'}</button><p class="fexp">PNG ou JPG. Com fundo branco ou transparente fica melhor.</p>${!nova&&DB.vet.logo?`<button class="kb s k-coral" style="margin-top:12px" onclick="vetTirar('logo')">Remover logo</button>`:''}`,
     nova?`<button class="kb" onclick="closeSheet()">Cancelar</button><button class="kb s" onclick="vetGuarda('logo',_lgNova,'Logo salva!')">Usar esta logo</button>`:`<button class="kb" onclick="closeSheet()">Fechar</button>`);
 }
 function logoLida(i){ if(!vetProDocs()){ i.value=''; return; } lerImg(i, 500, c => openLogoSheet(c.toDataURL('image/png'))); }
@@ -9582,7 +9762,7 @@ function vetTirar(k){ vfcConfirm({icon:'🗑️', title:k==='logo'?'Remover a lo
 // — assinatura em imagem
 function openAssinaturaSheet(){
   if(!DB.vet.signature && !vetProDocs()) return; const s = DB.vet.signature;
-  vetSheet('k-turq','Sua assinatura', `${vArq('vSigFile',0,'sigLida')}${vArq('vSigCam',1,'sigLida')}${s?`<div class="vatual"><img src="${s}" alt="Assinatura atual"></div><button class="kb k-coral" style="margin-bottom:16px" onclick="vetTirar('signature')">Remover assinatura</button><h3 class="ftit">Quer trocar?</h3>`:'<h3 class="ftit">Como você prefere?</h3>'}<p class="fexp">Ela sai no fim dos documentos, em cima do seu nome.</p>
+  vetSheet('k-turq','Sua assinatura', `${vArq('vSigFile',0,'sigLida')}${vArq('vSigCam',1,'sigLida')}${s?`<div class="vatual"><img src="${s}" alt="Assinatura atual"></div><button class="kb s k-coral" style="margin-bottom:16px" onclick="vetTirar('signature')">Remover assinatura</button><h3 class="ftit">Quer trocar?</h3>`:'<h3 class="ftit">Como você prefere?</h3>'}<p class="fexp">Ela sai no fim dos documentos, em cima do seu nome.</p>
     ${vOpc('dedo','Assinar com o dedo','O jeito mais rápido. Você assina na tela.',`<button class="kb s" onclick="assinarNaTela()">Assinar agora</button>`)}
     ${vOpc('foto','Usar uma foto do papel','Assine em papel branco. O app tira o fundo e deixa só o traço.',`<button class="kb s" onclick="document.getElementById('vSigCam').click()">Tirar foto</button><button class="kb" onclick="document.getElementById('vSigFile').click()">Galeria</button>`)}`,
     `<button class="kb" onclick="closeSheet()">Fechar</button>`);
@@ -9619,7 +9799,7 @@ function certPassos(n){ return `<div class="vpass" aria-label="Passo ${n} de 3">
 function openAddCertSheet(trocar){
   const v = DB.vet, c = v.cert; window._cN = {};
   if(!isPro() && (!c || trocar)){ openProModal('A assinatura com certificado digital é um recurso Pro.'); return; }
-  if(c && !trocar) return vetSheet('k-verde','Seu certificado', `${certFicha({nome:c.titular||v.name, cpf:c.cpf, validade:c.validade, emissor:c.emissor})}<div class="vsn"><div><b>Assinar receita simples sozinho</b><small>Ao gerar o PDF, ela já sai assinada.</small></div>${certSN(c.autoSign,"DB.vet.cert.autoSign=true;save();openAddCertSheet()","DB.vet.cert.autoSign=false;save();openAddCertSheet()")}</div>${c.savedPassword?`<div class="vsn"><div><b>Senha guardada neste aparelho</b><small>Toque em Esquecer para o app voltar a pedir.</small></div><button class="kb k-coral" onclick="DB.vet.cert.savePassword=false;DB.vet.cert.savedPassword=null;save();openAddCertSheet();toast('Senha esquecida')">Esquecer</button></div>`:''}</div><div class="f3 d2" style="margin-top:15px"><button class="kb" onclick="openAddCertSheet(1)">Trocar</button><button class="kb k-coral" onclick="certTirar()">Remover</button></div>`, `<button class="kb s" onclick="closeSheet()">Pronto</button>`);
+  if(c && !trocar) return vetSheet('k-verde','Seu certificado', `${certFicha({nome:c.titular||v.name, cpf:c.cpf, validade:c.validade, emissor:c.emissor})}<div class="vsn"><div><b>Assinar receita simples sozinho</b><small>Ao gerar o PDF, ela já sai assinada.</small></div>${certSN(c.autoSign,"DB.vet.cert.autoSign=true;save();openAddCertSheet()","DB.vet.cert.autoSign=false;save();openAddCertSheet()")}</div>${c.savedPassword?`<div class="vsn"><div><b>Senha guardada neste aparelho</b><small>Toque em Esquecer para o app voltar a pedir.</small></div><button class="kb s k-coral" onclick="DB.vet.cert.savePassword=false;DB.vet.cert.savedPassword=null;save();openAddCertSheet();toast('Senha esquecida')">Esquecer</button></div>`:''}</div><div class="f3 d2" style="margin-top:15px"><button class="kb" onclick="openAddCertSheet(1)">Trocar</button><button class="kb s k-coral" onclick="certTirar()">Remover</button></div>`, `<button class="kb s" onclick="closeSheet()">Pronto</button>`);
   vetSheet('k-verde','Certificado digital', `<p class="fexp" style="margin:0 0 4px">Ele é a sua identidade digital. Com ele, a receita em PDF tem validade ICP-Brasil.</p><h3 class="ftit" style="margin-top:12px">Qual é o seu?</h3>
     ${vOpc('arq','Tenho o arquivo (A1)','Um arquivo que termina em .p12 ou .pfx. O app assina para você.',`<button class="kb s" onclick="certP1()">Adicionar arquivo</button>`)}
     ${vOpc('cel','Uso um aplicativo','BirdID, VIDaaS e outros. Você assina no aplicativo, depois de gerar o PDF.',`<button class="kb" onclick="certApp()">Escolher aplicativo</button>`)}
@@ -9805,7 +9985,7 @@ function renderSettings(){
       <div style="font-size:11px;color:var(--muted);margin:4px 0 12px">O app escurece a tela, destaca cada botão e explica para que serve.</div>
       ${isPlayStore()?'':`<button class="btn outline" onclick="window.open('https://vetflowcare.com.br/tutorial/','_blank')">📚 Tutorial Completo (manual detalhado)</button>
       <div style="font-size:11px;color:var(--muted);margin:4px 0 12px">Manual completo com todos os recursos, dicas e perguntas frequentes.</div>`}
-      <button class="btn sm outline" style="width:100%;display:block;text-align:center" onclick="window.open('https://wa.me/5511912659906?text=' + encodeURIComponent('Oi! Preciso de ajuda com o VetFlowCare.'))">💬 Suporte e Dúvidas (WhatsApp)</button></div></div>
+      <button class="btn sm" style="background:#1DB257;width:100%;display:block;text-align:center" onclick="window.open('https://wa.me/5511912659906?text=' + encodeURIComponent('Oi! Preciso de ajuda com o VetFlowCare.'))">💬 Suporte e Dúvidas (WhatsApp)</button></div></div>
 
   <div class="sec"><div class="sec-h"><span>🛡️ Proteção de Dados</span></div>
     <div class="card" style="cursor:pointer;border-color:${['var(--success)','var(--vac)','var(--warning)','var(--danger)'][nivelRisco()]}" onclick="openCentralProtecao()">
@@ -9854,7 +10034,7 @@ function renderSettings(){
     <div style="font-weight:900;font-size:20px;margin-top:10px">Vet<span style="color:var(--primary)">Flow</span></div>
     <div style="font-family:Georgia,serif;font-style:italic;color:var(--primary);font-size:14px">Care</div>
     <div style="color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600;margin-top:6px">ORGANIZA · CONECTA · CUIDA</div>
-    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.40 · Gestão Veterinária</div>
+    <div style="color:var(--muted);font-size:11px;margin-top:8px">v10.42 · Gestão Veterinária</div>
     <div style="margin-top:26px;padding-top:16px;border-top:1px solid var(--border);text-align:center">
       <button style="background:none;border:none;color:var(--muted);font-size:11px;text-decoration:underline;padding:0;margin-bottom:12px" onclick="viewTermsAgain()">📜 Termos de Uso e Privacidade</button>
       <div style="font-size:12px;font-weight:800;color:var(--text);letter-spacing:.5px">B&amp;G Systems</div>
@@ -10455,6 +10635,7 @@ function bkErroDialog(titulo, err, extra){
     note:'Toque em “Copiar detalhes” e envie ao suporte.', noteColor:'var(--warning)',
     noLabel:'Fechar', yesLabel:'📋 Copiar detalhes', yesBg:'var(--primary)', yes:'bkCopiarErro()'});
 }
+function copiar(t, ok){ try{ navigator.clipboard.writeText(t).then(()=>toast(ok), ()=>toast('⚠ O aparelho não deixou copiar')); }catch(e){ toast('⚠ O aparelho não deixou copiar'); } }
 function bkCopiarErro(){ try{ navigator.clipboard.writeText(window._bkErrDet||'').then(()=>toast('📋 Detalhes copiados'),()=>toast('Não foi possível copiar')); }catch(e){ toast('Não foi possível copiar'); } }
 function bkLiberarEspaco(){
   // chaves auxiliares que podem ser refeitas; os dados e a senha NUNCA são tocados
@@ -11361,6 +11542,7 @@ function savePetForm(petId){
   const birthTxt = val('fBirth');
   const birth = birthTxt ? parseBRDate(birthTxt) : '';
   if(birthTxt && !birth){ toast('⚠ Data de nascimento inválida — use DD/MM/AAAA'); return; }
+  if(dataFutura(birth)) return;
   if(!name || !weight){ toast('⚠ Preencha nome e peso'); return; }
   if(!(weight > 0 && weight <= 500)){ toast('⚠ Peso fora da faixa válida (0,01 a 500 kg)'); return; }
   const _tutorId = resolveTutorId('fTutor');
@@ -11400,8 +11582,12 @@ function openWeightForm(petId){
     `<button class="btn gray" onclick="closeSheet()">Cancelar</button>
      <button class="btn" onclick="saveWeight('${petId}')">💾 Salvar</button>`);
 }
+// o que já aconteceu (peso, vacina aplicada, nascimento) não pode ter data que ainda não chegou
+function dataFutura(d){ if(d && d > todayISO()){ toast('⚠ '+fmtDate(d)+' ainda não chegou. Confira a data.'); return true; } return false; }
 function saveWeight(petId){
   const kg = parseFloat(val('fKg')); if(!kg){ toast('⚠ Informe o peso'); return; }
+  if(!(kg >= 0.01 && kg <= 500)){ toast('⚠ Peso fora da faixa válida (0,01 a 500 kg)'); return; }
+  if(dataFutura(val('fWDate'))) return;
   const pet = DB.pets.find(p=>p.id===petId);
   pet.weightHistory.push({date: val('fWDate')||todayISO(), kg});
   pet.weightHistory.sort((a,b)=>a.date.localeCompare(b.date));
@@ -11471,6 +11657,7 @@ function saveVaccine(petId){
   const name = val('fVName'), applied = val('fVApplied');
   const prot = document.getElementById('fVProt').value || 'anual';
   if(!name || !applied){ toast('⚠ Preencha nome e data'); return; }
+  if(dataFutura(applied)) return;
   let customDays;
   if(prot === 'manual'){
     customDays = parseInt(val('fVManualDays'), 10);
@@ -11504,7 +11691,7 @@ function saveApplyVaccine(petId, vid){
   const pet = DB.pets.find(p=>p.id===petId);
   const v = pet.vaccines.find(x=>x.id===vid);
   if(!v) return;
-  const dt = val('fAVDate') || todayISO();
+  const dt = val('fAVDate') || todayISO(); if(dataFutura(dt)) return;
   v.status = 'aplicada'; v.applied = dt; v.due = dt; v.lot = val('fAVLot'); delete v.pausada; delete v.pausadaEm;
   // Primovacinação (21 ou 30 dias): após a 2ª dose, o reforço passa a ser anual
   const nextProt = (v.protocol === 'primo' || v.protocol === 'primo30') ? 'anual' : v.protocol;
@@ -11544,6 +11731,7 @@ function saveVacDose(petId, vid, aplicada){
   if(!d){ toast('⚠ Data inválida — use DD/MM/AAAA'); return; }
   const pet = DB.pets.find(p=>p.id===petId);
   const v = pet.vaccines.find(x=>x.id===vid);
+  if(aplicada && dataFutura(d)) return;
   if(aplicada){ v.applied = d; v.lot = val('vdLot'); }
   else { v.due = d; }
   save(); closeSheet(); render(); toast('✏️ Vacina corrigida!');
@@ -11961,7 +12149,7 @@ function buildParcelas(){
       <input id="fPParcV${i}" inputmode="numeric" placeholder="R$ 0,00" value="${total?moedaInit(v):''}" data-valor="${total?v:0}" oninput="maskMoeda(this);recalcParcelas()"></div>
       <div style="flex:1"><label>Vencimento</label>
       <input id="fPParcD${i}" placeholder="DD/MM/AAAA" inputmode="numeric" maxlength="10"
-        value="${fmtDate(addDays(todayISO(), 30*(i+1)))}" oninput="maskDate(this)"></div></div>`;
+        value="${fmtDate(addMonths(todayISO(), i+1))}" oninput="maskDate(this)"></div></div>`;
   }
   rows.innerHTML = html;
   recalcParcelas();
@@ -12000,6 +12188,7 @@ function perguntarAgendado(pet, novo){
     noLabel:'Não, é outro', yesLabel:'✓ Sim, finalizar', yesBg:'var(--primary)', yes:`markApptDone('${pet.id}','${ag.id}')`}), 500);
 }
 function saveAppt(petId, force){
+  { const rt = val('fPRetorno'), dt0 = document.getElementById('fPDate')?.value; if(rt && dt0 && rt < dt0){ toast('⚠ O retorno está antes do atendimento. Confira a data.'); return; } }
   if(!voiceSaveAllowed())return;
   const title = val('fPTitle');
   let date = val('fPDate');
@@ -13082,7 +13271,7 @@ function omBlocoHTML(id, b){
     <div style="display:flex;gap:8px;align-items:center"><select class="omPet" style="flex:1;margin:0;min-width:0" onchange="omPetMudou('${id}')">
       ${animals.map(p=>`<option value="${p.id}" ${alvo===p.id?'selected':''}>${petEmoji(p)} ${esc(p.name)}${p.weight?' · '+p.weight+' kg':''}</option>`).join('')}
       <option value="__novo" ${alvo==='__novo'?'selected':''}>✏️ Outro animal (digitar o nome)</option></select>
-      <button type="button" aria-label="Remover animal" style="background:none;color:var(--muted);font-size:17px" onclick="omRemBloco('${id}')">🗑</button></div>
+      <button class="btn sm dangero ic" onclick="omRemBloco('${id}')">🗑</button></div>
     <input class="omNome" placeholder="Nome do animal" value="${esc(nomeNovo)}" style="display:${alvo==='__novo'?'block':'none'};margin-top:8px">
     <div class="omItens">${((b && b.itens && b.itens.length) ? b.itens : [{desc:'',valor:0}]).map(i=>omRowHTML(i.desc,i.valor)).join('')}</div>
     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn sm outline" onclick="omAddRow('${id}')">➕ Serviço</button>
@@ -13899,7 +14088,7 @@ function petSummaryText(pet){
   }
   if(pet.medications.filter(m=>m.active).length){
     t += `\n💊 MEDICAÇÕES:\n`;
-    pet.medications.filter(m=>m.active).forEach(m => t += `• ${m.name} (${m.dosage}) — ${m.freq} às ${m.time}\n`);
+    pet.medications.filter(m=>m.active).forEach(m => t += `• ${m.name} (${m.dosage}) — ${m.freq}${m.time?` às ${m.time}`:''}\n`);
   }
   if(DB.vet.name) t += `\n${DB.vet.name}${crmvFull()?' · '+crmvFull():''}`;
   t += `\n— Gerado pelo VetFlowCare 🐾`;
@@ -13912,7 +14101,7 @@ function sharePet(petId){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <button class="card" style="text-align:center;cursor:pointer" onclick="window.open('https://wa.me/?text='+encodeURIComponent(petSummaryText(DB.pets.find(p=>p.id==='${petId}'))))">
         <div style="font-size:26px">💬</div><b style="font-size:13px">WhatsApp</b></button>
-      <button class="card" style="text-align:center;cursor:pointer" onclick="navigator.clipboard.writeText(petSummaryText(DB.pets.find(p=>p.id==='${petId}'))).then(()=>toast('📋 Copiado!'))">
+      <button class="card" style="text-align:center;cursor:pointer" onclick="copiar(petSummaryText(DB.pets.find(p=>p.id==='${petId}')),'📋 Copiado!')">
         <div style="font-size:26px">📋</div><b style="font-size:13px">Copiar</b></button>
       <button class="card" style="text-align:center;cursor:pointer" onclick="location.href='mailto:?subject=Ficha do ${esc(pet.name)}&body='+encodeURIComponent(petSummaryText(DB.pets.find(p=>p.id==='${petId}')))">
         <div style="font-size:26px">📧</div><b style="font-size:13px">E-mail</b></button>
@@ -14163,6 +14352,7 @@ async function reforcarPersistencia(){
 function bootApp(){
   try{ sessionStorage.removeItem('vfc_tent'); }catch(e){}
   try{ acertarFinalizados(); }catch(e){ console.warn('finalizados', e); }
+  corrigirDatasNoite().catch(e => console.warn('datas da noite', e));
   // Guarda B (independente da A, outro algoritmo): se a trava A foi removida, esta ainda barra a cópia.
   try{
     const _g = s => { let h = 5381; s = [...s].reverse().join(''); for(let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))>>>0; return h.toString(36); };
@@ -14503,7 +14693,7 @@ function avisarInicioTrial(){
         para você — sem nenhuma ação adicional necessária.<br><br>
         Quer nos contar que começou? Adoramos acompanhar cada veterinário nessa jornada.
       </div>
-      <button onclick="doAvisarInicioTrial()" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#25D366,#1da851);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;margin-bottom:11px;box-shadow:0 4px 20px rgba(37,211,102,0.38);text-shadow:0 1px 6px rgba(0,0,0,0.15)">
+      <button onclick="doAvisarInicioTrial()" style="display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(135deg,#1DB257,#1da851);color:#fff;font-size:15.5px;font-weight:700;cursor:pointer;margin-bottom:11px;box-shadow:0 4px 20px rgba(37,211,102,0.38);text-shadow:0 1px 6px rgba(0,0,0,0.15)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Enviar mensagem
       </button>
